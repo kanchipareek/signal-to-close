@@ -1,0 +1,1180 @@
+{
+  "meta": {
+    "product": "Signal to Close",
+    "subtitle": "An account case file",
+    "disclaimer": "Illustrative. Built from public information only. Not Grid Dynamics' real pipeline, and not Tractor Supply's real process.",
+    "seller": "Grid Dynamics",
+    "account": "Tractor Supply",
+    "accountChip": "TSCO",
+    "clock": {
+      "start": "2026-10-26",
+      "end": "2027-01-24",
+      "days": 90
+    }
+  },
+  "rail": [
+    {
+      "id": "icp",
+      "label": "ICP"
+    },
+    {
+      "id": "signal",
+      "label": "Signal"
+    },
+    {
+      "id": "buying-group",
+      "label": "Buying group"
+    },
+    {
+      "id": "contacts",
+      "label": "Contacts"
+    },
+    {
+      "id": "outreach",
+      "label": "Outreach"
+    },
+    {
+      "id": "event",
+      "label": "Event"
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement"
+    },
+    {
+      "id": "close",
+      "label": "Close or retarget"
+    }
+  ],
+  "screens": [
+    {
+      "id": "start",
+      "kind": "start",
+      "stage": null,
+      "eyebrow": "Case file · Grid Dynamics × Tractor Supply",
+      "title": "Tractor Supply, from a press release on 21 Oct to a meeting at NRF on 11 Jan.",
+      "titleBadge": "nrf-meeting",
+      "lede": "GTM (go-to-market) means how a company finds, wins and keeps customers. This is one account, followed all the way.",
+      "cta": "See how it got here",
+      "timeline": [
+        {
+          "date": "21 Oct 2026",
+          "label": "Tractor Supply names a new Chief Technology and Digital Officer",
+          "kind": "real",
+          "src": "tsco-pr"
+        },
+        {
+          "date": "26 Oct 2026",
+          "label": "He starts. The 90-day window opens",
+          "kind": "real",
+          "src": "tsco-pr",
+          "assumed": "window"
+        },
+        {
+          "date": "3 Nov – 3 Dec",
+          "label": "Five touches to four seats in the buying group",
+          "kind": "sim"
+        },
+        {
+          "date": "11 Jan 2027",
+          "label": "Meeting at NRF, Retail's Big Show, New York",
+          "kind": "sim",
+          "assumed": "gd-nrf27"
+        },
+        {
+          "date": "24 Jan 2027",
+          "label": "Window closes",
+          "kind": "assumed",
+          "assumed": "window"
+        }
+      ],
+      "howTo": "Use the rail above, the arrows at the bottom, or your keyboard's arrow keys. Every block is labelled: what runs for real, what is sample data, and what is a guess to check.",
+      "strip": {
+        "happened": "Nothing yet. This is the outcome, shown first.",
+        "acted": "No one. You are about to follow the account from the start.",
+        "next": "The same week done two ways: by hand, and with a connected system."
+      }
+    },
+    {
+      "id": "before-after",
+      "kind": "before-after",
+      "stage": null,
+      "eyebrow": "Why bother",
+      "title": "The same week, two ways.",
+      "body": [
+        "Grid Dynamics sells consulting and engineering work. Deals run around $250,000 {assumed:deal-size} and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to."
+      ],
+      "left": {
+        "label": "Done by hand",
+        "lines": [
+          "An account executive reads retail news when there is time, and sees the 21 Oct release a week later.",
+          "Guesses who else to email from job titles.",
+          "Sends the same deck to everyone on the list.",
+          "Notices the new-leader window after it has closed."
+        ]
+      },
+      "right": {
+        "label": "With a connected system",
+        "lines": [
+          "The press release becomes a scored signal the day it lands, with an owner and an expiry date.",
+          "The buying group is mapped seat by seat, with what each seat needs to see.",
+          "Drafts quote Tractor Supply's own words next to a matching Grid Dynamics proof point.",
+          "A clock shows the days left. The NRF meeting lands inside the window."
+        ]
+      },
+      "note": "No numbers on this screen on purpose. Nothing here is a measured result.",
+      "strip": {
+        "happened": "Two ways of working, side by side.",
+        "acted": "An account executive at Grid Dynamics (a role, not a real person).",
+        "next": "How the list of target accounts gets built: the ICP."
+      }
+    },
+    {
+      "id": "icp",
+      "kind": "icp",
+      "stage": "icp",
+      "storyDate": null,
+      "storyDateLabel": "Set before any signal",
+      "eyebrow": "01 · ICP",
+      "title": "Who is worth chasing at all.",
+      "body": [
+        "An {term:icp} is a written answer to \"which companies should we spend time on?\" Grid Dynamics would build one per service. This one has **one segment, one service, one trigger**.",
+        "Add the filters one at a time. Each one has a reason you can check."
+      ],
+      "terms": [
+        "gtm",
+        "icp"
+      ],
+      "profile": [
+        {
+          "k": "Segment",
+          "v": "US specialty and rural-lifestyle retail"
+        },
+        {
+          "k": "Service",
+          "v": "An AI assistant for store associates"
+        },
+        {
+          "k": "Trigger",
+          "v": "A new technology leader in the last 90 days"
+        }
+      ],
+      "filters": [
+        {
+          "label": "US retailers",
+          "count": 4812,
+          "why": "Retail is Grid Dynamics' second-biggest vertical: 27.2% of Q3 2026 revenue. {src:grid-q3}",
+          "check": "2,602 stores in 49 states",
+          "checkSrc": "tsco-10k"
+        },
+        {
+          "label": "Specialty and rural-lifestyle",
+          "count": 286,
+          "why": "Grid Dynamics says its retail growth (up 13.3% year over year) is \"driven by increased demand from specialty retailers\". {src:grid-q3}",
+          "check": "Rural lifestyle retailer (Tractor Supply and Petsense)",
+          "checkSrc": "tsco-10k"
+        },
+        {
+          "label": "1,000+ stores",
+          "count": 41,
+          "why": "An associate assistant pays off at scale. Grid Dynamics' closest proof point runs across 2,200+ Mattress Firm stores. {src:grid-sleep}",
+          "check": "2,602 stores (2,395 Tractor Supply, 207 Petsense)",
+          "checkSrc": "tsco-10k"
+        },
+        {
+          "label": "New technology leader, last 90 days",
+          "count": 1,
+          "why": "New leaders tend to review priorities and vendors early. {assumed:window}",
+          "check": "Fahim Siddiqui named EVP, Chief Technology and Digital Officer on 21 Oct 2026",
+          "checkSrc": "tsco-pr"
+        }
+      ],
+      "countsBadge": "SIMULATED",
+      "countsNote": "Counts are sample numbers. The checks against Tractor Supply are real facts, each with its source.",
+      "strip": {
+        "happened": "Four filters narrowed the market to one account that fits all of them.",
+        "acted": "Marketing and sales leadership agree the ICP. The system applies it.",
+        "next": "The trigger fires: a press release on 21 Oct."
+      }
+    },
+    {
+      "id": "signal",
+      "kind": "signal",
+      "stage": "signal",
+      "storyDate": "2026-10-21",
+      "eyebrow": "02 · Signal",
+      "title": "21 Oct. The signal fires.",
+      "body": [
+        "A {term:signal} is a public event that says \"this account may be ready to talk now\". This one is a press release from Tractor Supply itself, so the source is as good as it gets.",
+        "The system scores it with four plain rules, sets an owner, and starts a clock. The new CTDO starts on 26 Oct. The window runs 90 days from then {assumed:window}."
+      ],
+      "terms": [
+        "signal"
+      ],
+      "headline": "Tractor Supply Names Fahim Siddiqui Executive Vice President, Chief Technology and Digital Officer",
+      "publisher": "Tractor Supply newsroom · 21 Oct 2026",
+      "facts": [
+        "EVP, Chief Technology and Digital Officer, effective 26 Oct 2026",
+        "Reports to CEO Hal Lawton. Sits on the Executive Committee",
+        "Previously The Home Depot's EVP and CIO, April 2022 to May 2025"
+      ],
+      "row": {
+        "signal": "New CTDO named",
+        "proof": "tsco-pr",
+        "expires": "24 Jan 2027",
+        "owner": "Account executive, retail",
+        "next": "Map the buying group by Tue 27 Oct"
+      },
+      "threshold": 70,
+      "factors": [
+        {
+          "id": "recency",
+          "label": "How recent",
+          "weight": 35,
+          "rule": "Full marks on day one, falls to zero at 90 days."
+        },
+        {
+          "id": "seniority",
+          "label": "How senior",
+          "weight": 25,
+          "rule": "C-level or EVP counts fully. A director counts half."
+        },
+        {
+          "id": "fit",
+          "label": "Fit to the service",
+          "weight": 25,
+          "rule": "Does the change touch store technology? Judged by a person."
+        },
+        {
+          "id": "sourceq",
+          "label": "Source quality",
+          "weight": 15,
+          "rule": "The company's own release counts fully. A job board counts less."
+        }
+      ],
+      "signals": [
+        {
+          "id": "cto",
+          "label": "New CTDO named",
+          "date": "2026-10-21",
+          "src": "tsco-pr",
+          "values": {
+            "seniority": 1,
+            "fit": 0.8,
+            "sourceq": 1
+          },
+          "fitWhy": "Technology and digital both sit with him, and store technology is part of that."
+        },
+        {
+          "id": "sap",
+          "label": "Job posting: Director, IT SAP Platforms",
+          "date": "2025-12-23",
+          "src": "tsco-sap",
+          "values": {
+            "seniority": 0.5,
+            "fit": 0.3,
+            "sourceq": 0.4
+          },
+          "fitWhy": "About an SAP S/4HANA move and \"practical AI capabilities\". Back-office, not store associates.",
+          "stale": true
+        }
+      ],
+      "weightsAssumed": "weights",
+      "breakIt": {
+        "button": "Break it: feed it an old signal",
+        "undo": "Remove the old signal",
+        "alertTitle": "Stale signal. Weight dropped.",
+        "alert": "This posting was shared around 23 Dec 2025, about 300 days before the release, and the page sits on a staging address. The system flags it as stale, drops its weight, and does not let it trigger outreach. A person can still read it as background.",
+        "fixer": "Fixed by: the scoring rules. Checked by: the account executive."
+      },
+      "strip": {
+        "happened": "A public press release became a scored signal with an owner and an expiry date.",
+        "acted": "The system scored it. The account executive was assigned.",
+        "next": "Seller sees a task: map the buying group by Tue 27 Oct. Buyer sees nothing yet."
+      }
+    },
+    {
+      "id": "buying-group",
+      "kind": "buying-group",
+      "stage": "buying-group",
+      "storyDate": "2026-10-27",
+      "eyebrow": "03 · Buying group",
+      "title": "One name is public. The rest are seats.",
+      "body": [
+        "A deal this size is never one person's decision. The {term:buying-group} is everyone who decides, influences or can block it.",
+        "Only the centre seat has a real, public name. Every other seat is a job title, a guess about who would be in the room {assumed:seats}. No invented names.",
+        "Tap a seat to see what that person cares about and what they would need to see."
+      ],
+      "terms": [
+        "buying-group"
+      ],
+      "center": {
+        "id": "ctdo",
+        "title": "Fahim Siddiqui",
+        "role": "EVP, Chief Technology and Digital Officer",
+        "involvement": "Decides",
+        "src": "tsco-pr",
+        "cares": "Where store technology sits in his first-year plan. We do not know yet. That is a question to ask, not a fact.",
+        "needs": "One page: the problem, a proof point at similar scale, and what a pilot would ask of his team.",
+        "real": true
+      },
+      "seats": [
+        {
+          "id": "vp-store-ops",
+          "title": "VP, Store Operations",
+          "involvement": "Influences",
+          "x": 18,
+          "y": 22,
+          "cares": "How long associates take to find an answer, and whether advice is the same in every store.",
+          "needs": "A store-day walkthrough: a customer question, the associate's answer, what training changes."
+        },
+        {
+          "id": "vp-store-tech",
+          "title": "VP, Store Technology",
+          "involvement": "Influences",
+          "x": 50,
+          "y": 8,
+          "cares": "The devices and systems associates already carry. One more app is a hard sell.",
+          "needs": "How it fits the store devices and systems in use today."
+        },
+        {
+          "id": "dir-data-ai",
+          "title": "Director, Data and AI",
+          "involvement": "Influences",
+          "x": 82,
+          "y": 22,
+          "cares": "Where answers come from, how they stay current, what each answer costs.",
+          "needs": "The architecture, the data sources, and how answers get tested before stores see them."
+        },
+        {
+          "id": "tech-eval",
+          "title": "Technical evaluator",
+          "involvement": "Influences",
+          "x": 88,
+          "y": 62,
+          "cares": "Integration work and who maintains it.",
+          "needs": "Integration points and a sandbox to try."
+        },
+        {
+          "id": "security",
+          "title": "Security",
+          "involvement": "Can block",
+          "x": 62,
+          "y": 90,
+          "cares": "Customer and employee data, model access, audit trails.",
+          "needs": "Data-handling rules for an AI tool used in stores."
+        },
+        {
+          "id": "procurement",
+          "title": "Procurement",
+          "involvement": "Can block",
+          "x": 30,
+          "y": 90,
+          "cares": "Vendor terms, pilot scope, references.",
+          "needs": "A short pilot statement of work and two references."
+        },
+        {
+          "id": "finance",
+          "title": "Finance",
+          "involvement": "Influences",
+          "x": 10,
+          "y": 62,
+          "cares": "What the pilot costs against what it saves, and phased spend.",
+          "needs": "A cost model with its assumptions written down."
+        }
+      ],
+      "legend": [
+        {
+          "k": "Decides",
+          "v": "Signs off"
+        },
+        {
+          "k": "Influences",
+          "v": "Shapes the choice"
+        },
+        {
+          "k": "Can block",
+          "v": "Can stop it late"
+        }
+      ],
+      "strip": {
+        "happened": "Eight seats mapped around one public name. Each seat has a reason to care and a thing to see.",
+        "acted": "The account executive, with a solution architect for the technical seats.",
+        "next": "Seller sees: source contacts for the problem owner and the approver first."
+      }
+    },
+    {
+      "id": "contacts",
+      "kind": "contacts",
+      "stage": "contacts",
+      "storyDate": "2026-10-29",
+      "eyebrow": "04 · Contacts",
+      "title": "Source, check, clean. Then it lands in the CRM.",
+      "body": [
+        "The {term:crm} is the shared record of every account and conversation. It is only useful if what goes in is right. So every contact passes the same checks before it lands.",
+        "Run the steps. Watch the change log on the right: new lines are highlighted."
+      ],
+      "terms": [
+        "crm"
+      ],
+      "steps": [
+        {
+          "label": "Pick who first",
+          "text": "The problem owner (VP, Store Operations) and the approver (the CTDO). Not all eight seats at once."
+        },
+        {
+          "label": "Find",
+          "text": "Name and role from public professional profiles. Sample records here, with names withheld."
+        },
+        {
+          "label": "Verify",
+          "text": "Check each email address can receive mail. Results: valid, risky or unknown."
+        },
+        {
+          "label": "De-duplicate",
+          "text": "Two lists returned the same seat with different title spellings. Merge them into one."
+        },
+        {
+          "label": "Land in the CRM",
+          "text": "With the why-now, the proof link, an owner and the signal's expiry date."
+        }
+      ],
+      "contacts": [
+        {
+          "id": "c1",
+          "name": "Fahim Siddiqui",
+          "realName": true,
+          "title": "EVP, Chief Technology and Digital Officer",
+          "seat": "Decides",
+          "email": "address masked",
+          "status": "valid",
+          "step": 1
+        },
+        {
+          "id": "c2",
+          "name": "Name withheld",
+          "title": "VP, Store Operations",
+          "seat": "Influences · problem owner",
+          "email": "address masked",
+          "status": "valid",
+          "step": 1
+        },
+        {
+          "id": "c3",
+          "name": "Name withheld",
+          "title": "Vice President Store Ops",
+          "seat": "Influences",
+          "email": "address masked",
+          "status": "risky",
+          "step": 1,
+          "duplicateOf": "c2"
+        }
+      ],
+      "log": [
+        {
+          "step": 0,
+          "t": "10:02",
+          "action": "Account created",
+          "detail": "Tractor Supply",
+          "by": "System"
+        },
+        {
+          "step": 0,
+          "t": "10:02",
+          "action": "Owner set",
+          "detail": "Account executive, retail",
+          "by": "Territory rule"
+        },
+        {
+          "step": 1,
+          "t": "10:04",
+          "action": "Added",
+          "detail": "Fahim Siddiqui · EVP, CTDO · source linked",
+          "by": "Account executive"
+        },
+        {
+          "step": 1,
+          "t": "10:05",
+          "action": "Added",
+          "detail": "VP, Store Operations · name withheld",
+          "by": "List import"
+        },
+        {
+          "step": 1,
+          "t": "10:05",
+          "action": "Added",
+          "detail": "Vice President Store Ops · name withheld",
+          "by": "Second list import"
+        },
+        {
+          "step": 2,
+          "t": "10:06",
+          "action": "Verified",
+          "detail": "2 valid · 1 risky",
+          "by": "System"
+        },
+        {
+          "step": 3,
+          "t": "10:06",
+          "action": "Merged duplicate",
+          "detail": "\"Vice President Store Ops\" into \"VP, Store Operations\" · kept the valid address",
+          "by": "System, approved by AE"
+        },
+        {
+          "step": 4,
+          "t": "10:07",
+          "action": "Field set",
+          "detail": "Why now: new CTDO named 21 Oct 2026",
+          "by": "System"
+        },
+        {
+          "step": 4,
+          "t": "10:07",
+          "action": "Field set",
+          "detail": "Signal expires: 24 Jan 2027",
+          "by": "System"
+        },
+        {
+          "step": 4,
+          "t": "10:07",
+          "action": "Field set",
+          "detail": "Next step: first touch on Tue 3 Nov",
+          "by": "Account executive"
+        }
+      ],
+      "record": [
+        {
+          "k": "Account",
+          "v": "Tractor Supply Company"
+        },
+        {
+          "k": "Segment",
+          "v": "US specialty and rural-lifestyle retail"
+        },
+        {
+          "k": "Owner",
+          "v": "Account executive, retail"
+        },
+        {
+          "k": "Why now",
+          "v": "New CTDO named 21 Oct 2026",
+          "src": "tsco-pr"
+        },
+        {
+          "k": "Signal strength",
+          "v": "score"
+        },
+        {
+          "k": "Signal expires",
+          "v": "24 Jan 2027",
+          "assumed": "window"
+        },
+        {
+          "k": "Stage",
+          "v": "Researching"
+        },
+        {
+          "k": "Next step",
+          "v": "First touch, Tue 3 Nov"
+        }
+      ],
+      "breakIt": {
+        "button": "Break it: import a contact with no source",
+        "undo": "Remove the bad record",
+        "badRecord": {
+          "name": "Name withheld",
+          "title": "\"Head of Innovation\"",
+          "issue": "no source link, title not found on any public page"
+        },
+        "alertTitle": "Blocked. Not added to the CRM.",
+        "alert": "Rule: no record lands without a proof link. This contact came from a bought list with no source, and the title does not match any public page. It goes to a review queue instead of the account.",
+        "fixer": "Fixed by: the account executive, or deleted after 7 days."
+      },
+      "strip": {
+        "happened": "Three records in, one duplicate merged, two clean contacts landed with their why-now and proof link.",
+        "acted": "The system checked and merged. The account executive approved the merge.",
+        "next": "Seller sees: first touch due Tue 3 Nov. Buyer still sees nothing."
+      }
+    },
+    {
+      "id": "outreach",
+      "kind": "outreach",
+      "stage": "outreach",
+      "storyDate": "2026-12-03",
+      "eyebrow": "05 · Outreach",
+      "title": "The right words, at the right moment.",
+      "body": [
+        "A {term:sequence} is a planned set of touches over weeks. This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.",
+        "Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Switch between what the seller sees and what lands with the buyer."
+      ],
+      "terms": [
+        "sequence"
+      ],
+      "sender": "Account executive, Grid Dynamics",
+      "touches": [
+        {
+          "id": "t0",
+          "date": "22 Oct",
+          "day": -4,
+          "channel": "Task",
+          "to": "Account executive",
+          "sellerOnly": true,
+          "task": "Read the release. Log the signal. No outreach before he starts on 26 Oct: a congratulations in week one gets lost."
+        },
+        {
+          "id": "t1",
+          "date": "Tue 3 Nov",
+          "day": 8,
+          "channel": "LinkedIn",
+          "to": "Fahim Siddiqui",
+          "toRole": "EVP, CTDO",
+          "subject": null,
+          "body": "Fahim, congratulations on joining Tractor Supply. I work with specialty retailers on what store teams use day to day, and I'd be glad to connect.",
+          "why": [
+            {
+              "text": "No pitch in the first touch to a new executive.",
+              "kind": "rule"
+            },
+            {
+              "text": "Named EVP, CTDO on 21 Oct, started 26 Oct",
+              "src": "tsco-pr"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "date": "Thu 5 Nov",
+          "day": 10,
+          "channel": "Email",
+          "to": "VP, Store Operations",
+          "toRole": "name to be sourced",
+          "subject": "Seasoned advice, in 2,602 stores",
+          "body": "Hi [first name],\n\nTractor Supply's annual report credits its team members with giving customers \"friendly, responsive and seasoned advice\". Keeping that consistent across 2,602 stores is hard when products, promos and policies change every week.\n\nWe built SleepExpert.AI with Mattress Firm: an assistant on Google Cloud's Vertex AI and Gemini that gives their 6,000+ Sleep Experts instant answers across 2,200+ stores.\n\nWould 20 minutes on what that could look like for your associates be useful?\n\n[Account executive]\nGrid Dynamics",
+          "bounceable": true,
+          "why": [
+            {
+              "text": "\"friendly, responsive and seasoned advice\"",
+              "src": "tsco-10k"
+            },
+            {
+              "text": "2,602 stores",
+              "src": "tsco-10k"
+            },
+            {
+              "text": "SleepExpert.AI, 6,000+ associates, 2,200+ stores",
+              "src": "grid-sleep"
+            },
+            {
+              "text": "\"Products, promos and policies change every week\" is our framing, not their words",
+              "assumed": "associate-pain"
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "date": "Thu 12 Nov",
+          "day": 17,
+          "channel": "Email",
+          "to": "Director, Data and AI",
+          "toRole": "name to be sourced",
+          "subject": "How the Mattress Firm assistant is built",
+          "body": "Hi [first name],\n\nA short technical note in case it's useful. SleepExpert.AI runs on Google Cloud's Vertex AI and Gemini, and answers store associates' questions in the moment.\n\nIf you're looking at assistants for Tractor Supply's stores, our solution architect can walk your team through how it's put together: where answers come from, how they stay current, and how they're tested.\n\n[Account executive]\nGrid Dynamics",
+          "why": [
+            {
+              "text": "Built on Vertex AI and Gemini",
+              "src": "grid-sleep"
+            },
+            {
+              "text": "Technical seat gets the how, not the why",
+              "kind": "rule"
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "date": "Thu 19 Nov",
+          "day": 24,
+          "channel": "Task",
+          "to": "Account executive",
+          "sellerOnly": true,
+          "task": "Call the VP, Store Operations, only if they replied or clicked. Opens alone don't count."
+        },
+        {
+          "id": "t5",
+          "date": "Thu 3 Dec",
+          "day": 38,
+          "channel": "Email",
+          "to": "Fahim Siddiqui",
+          "toRole": "EVP, CTDO · address masked",
+          "subject": "20 minutes at NRF?",
+          "body": "Fahim,\n\nWe'll be at NRF in New York, 10 to 12 January. If store associate tools are on your list for the year, I'd like to show you in 20 minutes what we built with Mattress Firm and what a small pilot would ask of your team.\n\nWould the 11th work?\n\n[Account executive]\nGrid Dynamics",
+          "why": [
+            {
+              "text": "NRF 2027, 10–12 Jan, Javits Center",
+              "src": "nrf27"
+            },
+            {
+              "text": "Grid Dynamics at NRF 2027",
+              "assumed": "gd-nrf27"
+            },
+            {
+              "text": "\"If store associate tools are on your list\": a question, not a claim",
+              "kind": "rule"
+            }
+          ]
+        }
+      ],
+      "previewStamp": "PREVIEW, NOT SENT",
+      "breakIt": {
+        "button": "Break it: bounce the 5 Nov email",
+        "undo": "Undo the bounce",
+        "alertTitle": "Bounced. Sequence paused for this contact.",
+        "alert": "The address for VP, Store Operations was marked \"risky\" at the verify step, and it bounced. The system marks it invalid, pauses the remaining emails to this seat, and opens a task: re-verify, or reach the same seat on LinkedIn.",
+        "fixer": "Fixed by: the account executive, within 2 working days."
+      },
+      "strip": {
+        "happened": "Five touches to four seats over a month, each tied to a source.",
+        "acted": "The system drafted. The account executive edited and sent each one.",
+        "next": "Buyer sees one short message at a time. Seller sees the next task and the clock."
+      }
+    },
+    {
+      "id": "event",
+      "kind": "event",
+      "stage": "event",
+      "storyDate": "2027-01-11",
+      "eyebrow": "06 · Event",
+      "title": "NRF, 11 Jan. Inside the window.",
+      "body": [
+        "NRF's Retail's Big Show runs 10 to 12 January 2027 at the Javits Center in New York {src:nrf27}. Grid Dynamics exhibited in 2026 {src:grid-nrf26}. Whether it will be there in 2027 is not confirmed {assumed:gd-nrf27}.",
+        "An event is a reason to meet in person. Two paths: the buyer comes, or doesn't."
+      ],
+      "terms": [],
+      "steps": [
+        {
+          "date": "Thu 3 Dec",
+          "label": "Invite sent",
+          "who": "Account executive"
+        },
+        {
+          "date": "Wed 9 Dec",
+          "label": "Meeting booked",
+          "who": "CTDO's office"
+        },
+        {
+          "date": "Mon 11 Jan",
+          "label": "Meeting at NRF",
+          "who": "AE + solution architect"
+        },
+        {
+          "date": "Wed 13 Jan",
+          "label": "Recap sent",
+          "who": "Account executive"
+        }
+      ],
+      "branches": {
+        "attended": {
+          "label": "He came",
+          "subject": "Notes from Monday, and a next step",
+          "body": "Fahim,\n\nThanks for the time at NRF. Three things you asked about:\n\n1. Where the assistant's answers come from.\n2. What a pilot in a few stores would need from your team.\n3. How security reviews worked at Mattress Firm.\n\nCould our architect walk your store technology and data leads through it on Thu 21 Jan?\n\n[Account executive]",
+          "next": "Workshop with the technical seats, Thu 21 Jan. Inside the window.",
+          "crm": "Opportunity created. Stage: Discovery."
+        },
+        "missed": {
+          "label": "He didn't",
+          "subject": "Sorry we missed you at NRF",
+          "body": "Fahim,\n\nSorry we didn't get to meet in New York. Here's a 3-minute video of the assistant we built with Mattress Firm, and the one-page summary I'd have walked you through.\n\nIf useful, 30 minutes by video on Tue 19 Jan?\n\n[Account executive]",
+          "next": "One follow-up, then the account goes to nurture with a date.",
+          "crm": "Stage stays: Engaged. Task: follow up Tue 19 Jan."
+        }
+      },
+      "strip": {
+        "happened": "The invite turned into a meeting at NRF on day 77 of 90.",
+        "acted": "The account executive and a solution architect met the CTDO.",
+        "next": "Buyer gets a recap within two days. Seller logs the meeting and the next step."
+      }
+    },
+    {
+      "id": "engagement",
+      "kind": "engagement",
+      "stage": "engagement",
+      "storyDate": "2027-01-12",
+      "eyebrow": "07 · Engagement",
+      "title": "You are the buyer. React.",
+      "body": [
+        "Every reaction changes the account's score, and every score change tells the seller what to do next. The rules are written in plain words so anyone can argue with them {assumed:weights}.",
+        "Try them in any order."
+      ],
+      "terms": [],
+      "startScore": 20,
+      "bands": [
+        {
+          "min": 0,
+          "label": "Cold",
+          "action": "Stay in the sequence"
+        },
+        {
+          "min": 40,
+          "label": "Warm",
+          "action": "Account executive follows up personally"
+        },
+        {
+          "min": 70,
+          "label": "Sales-ready",
+          "action": "Opportunity opened"
+        }
+      ],
+      "reactions": [
+        {
+          "id": "open",
+          "label": "Opens the email",
+          "delta": 5,
+          "rule": "An open counts a little. Some mail apps load emails automatically, so an open can happen with nobody reading.",
+          "seller": "No action. The sequence stays on schedule."
+        },
+        {
+          "id": "notnow",
+          "label": "Replies \"not now\"",
+          "delta": 15,
+          "rule": "Any reply counts more than an open, even a no.",
+          "seller": "Thank them, ask when to check back, stop the sequence, move the account to nurture with that date."
+        },
+        {
+          "id": "book",
+          "label": "Books a meeting",
+          "delta": 40,
+          "rule": "A booked meeting is the strongest sign. It opens an opportunity in the CRM.",
+          "seller": "Confirm, send a one-page agenda, bring the solution architect."
+        },
+        {
+          "id": "silent",
+          "label": "Goes silent for 14 days",
+          "delta": -10,
+          "rule": "Silence lowers the score, so old interest doesn't look fresh.",
+          "seller": "One last short note, then try another channel or another seat."
+        }
+      ],
+      "strip": {
+        "happened": "Each reaction moved the score and changed the seller's next task.",
+        "acted": "The buyer acted. The system scored. The account executive followed the next step.",
+        "next": "The account closes into a deal, or goes to nurture and waits for the next signal."
+      }
+    },
+    {
+      "id": "close",
+      "kind": "close",
+      "stage": "close",
+      "storyDate": "2027-01-24",
+      "eyebrow": "08 · Close or retarget",
+      "title": "Won, or not now. Both are handled.",
+      "body": [
+        "Most accounts don't close on the first pass. A good system treats \"not now\" as a date, not a dead end. {term:nurture} keeps the account warm until the next signal brings it back."
+      ],
+      "terms": [
+        "nurture"
+      ],
+      "won": {
+        "label": "Won path",
+        "deal": "Tractor Supply · Store associate assistant, pilot",
+        "value": "$250,000",
+        "valueAssumed": "deal-size",
+        "stages": [
+          {
+            "label": "Discovery",
+            "state": "done",
+            "date": "11 Jan"
+          },
+          {
+            "label": "Solution workshop",
+            "state": "done",
+            "date": "21 Jan"
+          },
+          {
+            "label": "Pilot proposal",
+            "state": "current",
+            "date": "Next"
+          },
+          {
+            "label": "Security review",
+            "state": "todo"
+          },
+          {
+            "label": "Procurement",
+            "state": "todo"
+          },
+          {
+            "label": "Signed",
+            "state": "todo"
+          }
+        ],
+        "next": "Next step: pilot proposal to the CTDO and VP, Store Operations. Owner: account executive."
+      },
+      "notnow": {
+        "label": "Not-now path",
+        "steps": [
+          {
+            "label": "\"Not now, maybe after Q2\"",
+            "who": "Buyer"
+          },
+          {
+            "label": "Nurture: one useful note a month (NRF session recap, a store-ops piece)",
+            "who": "Marketing"
+          },
+          {
+            "label": "Watch for new signals on the account",
+            "who": "System"
+          },
+          {
+            "label": "New signal: a public update on the SAP S/4HANA move",
+            "who": "System",
+            "assumed": "sap-update"
+          },
+          {
+            "label": "Back to Signal. Clock restarts",
+            "who": "Account executive"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "k": "Signal to first meeting",
+          "calc": "days",
+          "from": "2026-10-21",
+          "to": "2027-01-11"
+        },
+        {
+          "k": "Meeting inside the window",
+          "calc": "window",
+          "date": "2027-01-11"
+        },
+        {
+          "k": "Stage reached",
+          "v": "Pilot proposal"
+        },
+        {
+          "k": "Touch that worked",
+          "v": "NRF invite, after the Mattress Firm email"
+        }
+      ],
+      "strip": {
+        "happened": "The deal moved to pilot proposal, or the account went to nurture with a date to return.",
+        "acted": "The account executive owns the deal. Marketing owns nurture. The system watches for the next signal.",
+        "next": "What in this demo is real, what is sample data, and what to confirm with Tractor Supply."
+      }
+    },
+    {
+      "id": "whats-real",
+      "kind": "final",
+      "stage": null,
+      "eyebrow": "The fine print, up front",
+      "title": "What's real, simulated and assumed.",
+      "body": [
+        "Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it."
+      ],
+      "working": [
+        "Journey rail, deep links and arrow-key navigation",
+        "ICP filter checks, run against Tractor Supply's sourced facts",
+        "Signal score maths, and the stale-signal flag",
+        "Signal clock countdown",
+        "Buying-group map: tap any seat",
+        "Contact checks: duplicate merge, the no-source block, the change log",
+        "Seller and buyer views of every draft",
+        "Engagement score rules and bands",
+        "Days from signal to first meeting"
+      ],
+      "simulated": [
+        "Account counts at each ICP step",
+        "Contact records (names and addresses withheld)",
+        "Email verification results",
+        "The CRM record and its change log",
+        "Every email and LinkedIn draft. None was sent",
+        "Every date after 26 Oct except the NRF show dates",
+        "Opens, replies and engagement scores",
+        "The NRF meeting and the deal stages"
+      ],
+      "confirmProspect": [
+        "Who owns store associate tools and training, and how decisions on them get made.",
+        "What associates use today to find product, promo and policy answers.",
+        "Where the new CTDO's first-year priorities sit, and whether associate tools are among them.",
+        "Who joins a vendor review: IT, store operations, security, procurement, finance.",
+        "Data and security rules for any AI tool used in stores.",
+        "Whether they'll be at NRF 2027, and who would attend.",
+        "Any existing partners for this kind of work."
+      ],
+      "confirmSeller": [
+        "Whether Grid Dynamics is at NRF 2027.",
+        "Whether Grid Dynamics has any existing relationship with Tractor Supply.",
+        "What CRM and tools Grid Dynamics' sellers use.",
+        "Whether $250k is the right deal size for a pilot like this."
+      ],
+      "strip": {
+        "happened": "You followed one account from the first signal to a deal, or a date to come back.",
+        "acted": "System, account executive, solution architect, marketing, and you as the buyer.",
+        "next": "Confirm the open questions, then build the real version on real data."
+      }
+    }
+  ],
+  "glossary": {
+    "gtm": {
+      "term": "GTM",
+      "def": "Go-to-market. How a company finds, wins and keeps customers."
+    },
+    "icp": {
+      "term": "ICP",
+      "def": "Ideal customer profile. The kind of company most worth selling to, written down so everyone uses the same list."
+    },
+    "signal": {
+      "term": "Signal",
+      "def": "A public event that suggests an account may be ready to talk: a new leader, a funding round, a job posting."
+    },
+    "buying-group": {
+      "term": "Buying group",
+      "def": "Everyone at the customer who decides, influences or can block a purchase."
+    },
+    "crm": {
+      "term": "CRM",
+      "def": "Customer relationship management system. The shared record of accounts, contacts, conversations and deals."
+    },
+    "sequence": {
+      "term": "Sequence",
+      "def": "A planned series of emails, messages and calls to one person, spread over days or weeks."
+    },
+    "nurture": {
+      "term": "Nurture",
+      "def": "Staying useful to an account that isn't ready to buy, until it is."
+    }
+  },
+  "assumptions": {
+    "window": {
+      "label": "90-day window",
+      "confirm": "90 days is a common rule of thumb for a new leader reviewing priorities and vendors, not a measured fact. Confirm how Tractor Supply's new CTDO is actually setting priorities."
+    },
+    "gd-nrf27": {
+      "label": "Grid Dynamics at NRF 2027",
+      "confirm": "Grid Dynamics exhibited at NRF 2026. Nothing public yet for 2027. Confirm with Grid Dynamics."
+    },
+    "nrf-meeting": {
+      "label": "NRF meeting",
+      "confirm": "The meeting on 11 Jan is part of the sample story. It has not happened."
+    },
+    "seats": {
+      "label": "Buying-group seats",
+      "confirm": "Titles only, based on who usually joins a decision like this. Confirm the real people and roles with Tractor Supply."
+    },
+    "weights": {
+      "label": "Scoring rules",
+      "confirm": "The weights and thresholds are example rules. A real team would tune them on its own won and lost deals."
+    },
+    "deal-size": {
+      "label": "$250k deal size",
+      "confirm": "This is the average deal size in the brief, not a quote for this account."
+    },
+    "associate-pain": {
+      "label": "Associate pain point",
+      "confirm": "That associates struggle with changing products, promos and policies is our hypothesis. Confirm what associates use today."
+    },
+    "sap-update": {
+      "label": "Future SAP update",
+      "confirm": "A hypothetical future signal. Nothing has been announced."
+    },
+    "no-relationship": {
+      "label": "No existing relationship",
+      "confirm": "No public relationship between Grid Dynamics and Tractor Supply was found. The story treats it as a cold account."
+    }
+  },
+  "sources": {
+    "tsco-pr": {
+      "title": "Tractor Supply Names Fahim Siddiqui Executive Vice President, Chief Technology and Digital Officer",
+      "publisher": "Tractor Supply newsroom",
+      "date": "21 Oct 2026",
+      "backs": "The trigger: name, title, start date, reporting line, prior role.",
+      "url": "https://corporate.tractorsupply.com/newsroom/news-releases/news-releases-details/2026/Tractor-Supply-Names-Fahim-Siddiqui-Executive-Vice-President-Chief-Technology-and-Digital-Officer/default.aspx"
+    },
+    "tsco-10k": {
+      "title": "Tractor Supply Company, Form 10-K, fiscal 2025",
+      "publisher": "SEC EDGAR",
+      "date": "Period ending 27 Dec 2025",
+      "backs": "2,602 stores in 49 states (2,395 Tractor Supply, 207 Petsense). \"Motivated, well-trained team members\" giving \"friendly, responsive and seasoned advice\".",
+      "url": "https://www.sec.gov/Archives/edgar/data/916365/000091636526000014/tsco-20251227.htm"
+    },
+    "grid-q3": {
+      "title": "Grid Dynamics, Q3 2026 results (Exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "date": "Quarter ending 30 Sep 2026",
+      "backs": "Revenue $114.3M. Retail 27.2% of revenue, up 13.3% year over year, \"driven by increased demand from specialty retailers\". Headcount 4,559.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1743725/000174372526000029/grid-20260930xex991.htm"
+    },
+    "grid-sleep": {
+      "title": "SleepExpert.AI: AI agent for retail sales, Mattress Firm case study",
+      "publisher": "Grid Dynamics",
+      "date": "Case study",
+      "backs": "AI agent on Google Cloud's Vertex AI and Gemini giving 6,000+ Sleep Experts instant answers across 2,200+ stores.",
+      "url": "https://www.griddynamics.com/blog/ai-agent-retail-sales-case-study"
+    },
+    "grid-nrf26": {
+      "title": "Meet Grid Dynamics with NVIDIA and Dell at NRF 2026",
+      "publisher": "Grid Dynamics events",
+      "date": "January 2026",
+      "backs": "Grid Dynamics exhibited at NRF 2026, booth #5921, Javits Center.",
+      "url": "https://www.griddynamics.com/events/meet-grid-dynamics-with-nvidia-dell-at-nrf-2026"
+    },
+    "nrf27": {
+      "title": "NRF 2027: Retail's Big Show",
+      "publisher": "National Retail Federation",
+      "date": "10–12 Jan 2027",
+      "backs": "Show dates and venue: Javits Center, New York.",
+      "url": "https://nrfbigshow.nrf.com/"
+    },
+    "tsco-sap": {
+      "title": "Director, IT SAP Platforms (job posting)",
+      "publisher": "Tractor Supply careers (staging host)",
+      "date": "Shared around 23 Dec 2025",
+      "backs": "The stale signal. Mentions SAP S/4HANA RISE and \"practical AI capabilities\". About a year old; may be filled.",
+      "url": "https://tractorsupply484.sites.stg.paradox.ai/director-it-sap-platforms/job/45477"
+    }
+  },
+  "ui": {
+    "legendTitle": "How to read the labels",
+    "legend": [
+      {
+        "badge": "WORKING",
+        "text": "It runs for real in this app."
+      },
+      {
+        "badge": "SIMULATED",
+        "text": "Sample data acting like the real thing."
+      },
+      {
+        "badge": "ASSUMED",
+        "text": "A reasonable guess. Tap ? to see what to confirm."
+      },
+      {
+        "badge": "SOURCE",
+        "text": "A public fact. Opens the page it came from."
+      }
+    ],
+    "sourcesTitle": "Sources",
+    "sourcesNote": "Every real fact in this demo comes from one of these public pages.",
+    "stripLabels": {
+      "happened": "What just happened",
+      "acted": "Who acted",
+      "next": "What the buyer or seller sees next"
+    },
+    "prev": "Back",
+    "next": "Next",
+    "keys": "← → to move"
+  },
+  "storyboard": {
+    "start": "Full-width moment. Big outcome headline, mini timeline 21 Oct to 24 Jan, one button.",
+    "before-after": "Two uneven columns: four lines done by hand, four lines with the system. No numbers.",
+    "icp": "Right: the ICP card. Filters added one at a time; count shrinks (SIMULATED); each filter shows its check against Tractor Supply with a source.",
+    "signal": "Right: the real press release headline, a score meter with four factors (WORKING maths, ASSUMED weights), the signal row, clock starts. Break-it: add the stale SAP posting.",
+    "buying-group": "Right: a drawn map, CTDO in the centre, seven title-only seats around him. Tap a seat to open cares / needs / decides-influences-blocks.",
+    "contacts": "Right: CRM record plus a change log. Step through find, verify, de-duplicate, land. Break-it: a contact with no source gets blocked.",
+    "outreach": "Right: timeline from 22 Oct to 3 Dec, seller/buyer toggle, each draft stamped PREVIEW, NOT SENT with its why-this-line sources. Break-it: bounce.",
+    "event": "Right: invite, booked, meeting, recap. Branch toggle: he came / he didn't, each with its own recap email and CRM change.",
+    "engagement": "Right: four buyer buttons, a score with bands, a history log, the seller's next step after each click.",
+    "close": "Right: toggle won / not now. Deal card at $250k (ASSUMED), stage track, measures. Not-now: nurture loop back to Signal.",
+    "final": "Three columns: WORKING, SIMULATED, ASSUMED. Then what to confirm with Tractor Supply and with Grid Dynamics. Then all sources."
+  }
+}
