@@ -61,31 +61,37 @@
           "date": "21 Oct 2026",
           "label": "Tractor Supply names a new Chief Technology and Digital Officer",
           "kind": "real",
-          "src": "tsco-pr"
+          "src": "tsco-pr",
+          "from": "2026-10-21"
         },
         {
           "date": "26 Oct 2026",
           "label": "He starts. The 90-day window opens",
           "kind": "real",
           "src": "tsco-pr",
-          "assumed": "window"
+          "assumed": "window",
+          "from": "2026-10-26"
         },
         {
           "date": "3 Nov – 3 Dec",
           "label": "Four touches to three seats in the buying group",
-          "kind": "sim"
+          "kind": "sim",
+          "from": "2026-11-03",
+          "to": "2026-12-03"
         },
         {
           "date": "11 Jan 2027",
           "label": "Meeting at NRF, Retail's Big Show, New York",
           "kind": "sim",
-          "assumed": "gd-nrf27"
+          "assumed": "gd-nrf27",
+          "from": "2027-01-11"
         },
         {
           "date": "24 Jan 2027",
           "label": "Window closes",
           "kind": "assumed",
-          "assumed": "window"
+          "assumed": "window",
+          "from": "2027-01-24"
         }
       ],
       "howTo": "Use the rail above, the arrows at the bottom, or your arrow keys. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.",
@@ -93,7 +99,12 @@
         "happened": "Nothing yet. This is the outcome, shown first.",
         "acted": "No one. You are about to follow the account from the start.",
         "next": "The same week done two ways: by hand, and with a connected system."
-      }
+      },
+      "axis": {
+        "from": "2026-10-21",
+        "to": "2027-01-24"
+      },
+      "short": "Start"
     },
     {
       "id": "before-after",
@@ -127,7 +138,14 @@
         "happened": "Two ways of working, side by side.",
         "acted": "An account executive at Grid Dynamics (a role, not a real person).",
         "next": "How the list of target accounts gets built: the ICP."
-      }
+      },
+      "rowLabels": [
+        "Noticing",
+        "Who to talk to",
+        "What to say",
+        "Timing"
+      ],
+      "short": "Before and after"
     },
     {
       "id": "icp",
@@ -1011,7 +1029,8 @@
         "happened": "You followed one account from the first signal to a deal, or a date to come back.",
         "acted": "System, account executive, solution architect, marketing, and you as the buyer.",
         "next": "Confirm the open questions, then build the real version on real data."
-      }
+      },
+      "short": "What's real"
     }
   ],
   "glossary": {
@@ -1129,7 +1148,7 @@
       "title": "Director, IT SAP Platforms (job posting)",
       "publisher": "Tractor Supply careers (staging host)",
       "date": "Shared around 23 Dec 2025",
-      "backs": "The stale signal. Mentions SAP S/4HANA RISE and \"practical AI capabilities\". About a year old; may be filled.",
+      "backs": "The stale signal. Mentions SAP S/4HANA RISE and \"practical AI capabilities\". Shared around 23 Dec 2025; may be filled now.",
       "url": "https://tractorsupply484.sites.stg.paradox.ai/director-it-sap-platforms/job/45477"
     }
   },

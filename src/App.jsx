@@ -6,9 +6,13 @@ import Signal from './screens/Signal.jsx';
 import BuyingGroup from './screens/BuyingGroup.jsx';
 import Contacts from './screens/Contacts.jsx';
 import Storyboard from './screens/Storyboard.jsx';
+import Start from './screens/Start.jsx';
+import BeforeAfter from './screens/BeforeAfter.jsx';
 
-const BUILT = { icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts };
+const FULL = { start: Start };
+const BUILT = { 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts };
 const { meta, rail, screens, ui, glossary, sources, assumptions } = story;
+const navName = (x) => x.short || rail.find((r) => r.id === x.stage)?.label || x.eyebrow;
 
 function useHash() {
   const read = () => (window.location.hash || '').replace('#', '') || 'start';
@@ -204,8 +208,14 @@ export default function App() {
       </header>
       <div className="disclaimer"><div className="wrap">{meta.disclaimer}</div></div>
       <Rail screen={s} />
-      <div className="wrap"><Clock asOf={s.storyDate} /></div>
+      {s.stage && <div className="wrap"><Clock asOf={s.storyDate} /></div>}
 
+      {FULL[s.id] ? (
+        <main className="wrap screen full" key={s.id}>
+          {React.createElement(FULL[s.id], { s })}
+          <Strip s={s} />
+        </main>
+      ) : (
       <main className="wrap screen" key={s.id}>
         <div className="story">
           <div className="story-text">
@@ -219,11 +229,12 @@ export default function App() {
         <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
         <Strip s={s} />
       </main>
+      )}
 
       <footer className="wrap pager">
-        {prev ? <a className="btn" href={`#${prev.id}`}>← {ui.prev}: {prev.eyebrow.replace(/^\d+ · /, '')}</a> : <span />}
+        {prev ? <a className="btn" href={`#${prev.id}`}>← {ui.prev}: {navName(prev)}</a> : <span />}
         <span className="mono muted keys">{i} / {screens.length - 1} · {ui.keys}</span>
-        {next ? <a className="btn primary" href={`#${next.id}`}>{ui.next}: {next.eyebrow.replace(/^\d+ · /, '')} →</a> : <span />}
+        {next ? <a className="btn primary" href={`#${next.id}`}>{ui.next}: {navName(next)} →</a> : <span />}
       </footer>
       <Drawer open={drawer} onClose={close} />
     </DrawerCtx.Provider>

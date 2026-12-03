@@ -1,0 +1,59 @@
+import React from 'react';
+import story from '../story.json';
+import { Badge, Src, daysBetween, fmt } from '../lib.jsx';
+
+// Screen 0: outcome first. Full width. The timeline is drawn to scale by date.
+function Label({ t }) {
+  return (
+    <span className="tl-badges">
+      {t.kind === 'real' && t.src && <Src id={t.src} />}
+      {t.kind === 'sim' && <Badge kind="simulated" />}
+      {t.assumed && <Badge kind="assumed" id={t.assumed} />}
+    </span>
+  );
+}
+
+export default function Start({ s }) {
+  const span = daysBetween(s.axis.from, s.axis.to);
+  const pos = (iso) => (daysBetween(s.axis.from, iso) / span) * 100;
+  const months = ['2026-11-01', '2026-12-01', '2027-01-01'];
+  const next = story.screens[1];
+
+  return (
+    <div className="start">
+      <div className="eyebrow">{s.eyebrow}</div>
+      <h1 className="start-title">
+        {s.title} <Badge kind="simulated" label="MEETING SIMULATED" />
+      </h1>
+      <p className="lede">{s.lede}</p>
+      <a className="btn primary cta" href={`#${next.id}`}>{s.cta} →</a>
+
+      <div className="panel tl-panel">
+        <div className="tl-axis" aria-hidden>
+          <i className="tl-window" style={{ left: `${pos(story.meta.clock.start)}%`, right: `${100 - pos(story.meta.clock.end)}%` }} />
+          {months.map((m) => (
+            <span key={m} className="tl-month mono" style={{ left: `${pos(m)}%` }}>{fmt(m).split(' ')[1]}</span>
+          ))}
+          {s.timeline.map((t, i) =>
+            t.to ? (
+              <i key={t.from} className="tl-range" style={{ left: `${pos(t.from)}%`, width: `${pos(t.to) - pos(t.from)}%` }} />
+            ) : (
+              <i key={t.from} className={`tl-dot ${t.kind} ${i === 0 ? 'signal' : ''}`} style={{ left: `${pos(t.from)}%` }} />
+            )
+          )}
+        </div>
+        <ol className="tl-list">
+          {s.timeline.map((t) => (
+            <li key={t.from} className={`tl-item ${t.kind}`}>
+              <span className="mono tl-date">{t.date}</span>
+              <span className="tl-label">{t.label}</span>
+              <Label t={t} />
+            </li>
+          ))}
+        </ol>
+        <p className="fine">Drawn to scale. The bar under the axis is the 90-day window after the new CTDO starts.</p>
+      </div>
+      <p className="howto">{s.howTo}</p>
+    </div>
+  );
+}
