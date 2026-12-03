@@ -1,84 +1,76 @@
 # DESIGN.md — read this before touching any code
 
-## The idea in one sentence
+## Direction
 
-**An account case file.** A well-kept dossier someone built for this one deal: paper, ink, stamps,
-margin notes, a timeline. Not a SaaS dashboard.
+**Editorial scrollytelling with a restrained UI.** A visual essay you read top to bottom, one idea per
+screen, with the calm of a well-made product UI. Text does most of the work. Each screen gets at most
+one visual: the product, shown working, framed like a screenshot.
 
-If a screen could belong to any other product, it is wrong.
+Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
 
 ## Type
 
-- Headlines: **Fraunces**, large, used sparingly (one per screen).
-- Body: **IBM Plex Sans**, 17–18px, line length about 65 characters.
-- Data, dates, badges, scores, record fields: **IBM Plex Mono**. Facts should look like records.
-- Size jumps of about 3x between headline and body. Two weights max per font.
-- Banned: Inter, Roboto, Space Grotesk, Poppins, system-ui as the visible face.
+| Use                       | Face                        | Notes                                  |
+|---------------------------|-----------------------------|----------------------------------------|
+| Headlines                 | **Fraunces** 500–600        | One per screen, large                  |
+| Body and UI               | **Inter** 400 / 500 / 600   | Body 18px, line-height 1.6             |
+| Scores, counts, dates     | Inter, `tabular-nums`       | Key stats in the accent                |
+| Command or data output    | **JetBrains Mono** 14px     | Only inside dark terminal blocks       |
 
-## Colour — roles, not shades
+- No tiny all-caps labels. Labels are sentence case, 14–15px, secondary color.
+- Status labels (Working / Simulated / Assumed) are sentence case too.
 
-| Role        | Token          | Value     |
-|-------------|----------------|-----------|
-| Paper       | `--paper`      | `#F3EFE6` |
-| Surface     | `--card`       | `#FAF8F2` |
-| Ink         | `--ink`        | `#1D1C1A` |
-| Ink, quiet  | `--ink-2`      | `#5C574E` |
-| Rule lines  | `--rule`       | `#CFC8B8` |
-| Accent      | `--rust`       | `#B4441C` |
-| Assumed     | `--amber`      | `#A87A12` |
+## Color: one accent, everything else neutral
 
-- Rust is used **only** for the signal and the "you are here" marker (and the signal clock).
-- No gradients. No drop shadows. 1px rules and spacing instead.
-- Never borrow Tractor Supply's or Grid Dynamics' brand colours or logos. It could look official,
-  and the brief says: don't present a concept as the prospect's actual process.
+| Role               | Value     |
+|--------------------|-----------|
+| Background         | `#FAF9F7` |
+| Surface (figures)  | `#FFFFFF` |
+| Text               | `#1A1A1A` |
+| Secondary text     | `#6B6B66` |
+| Borders, dividers  | `#E5E2DC` (always 1px solid) |
+| Accent             | `#5E6AD2` |
+| Terminal block     | `#0D0E12` |
 
-## Badges — shape, not just colour
+- The accent is for **interactive elements and key stats only**: buttons, links, source links, the
+  selected seat, the "you are here" marker, the signal clock, headline numbers. Nothing else gets a color.
+- No gradients, no shadows, no glassmorphism, no emoji as icons, no decorative icons.
+- Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
-| Badge       | Meaning                                    | Look                                         |
-|-------------|--------------------------------------------|----------------------------------------------|
-| WORKING     | It actually runs in this app               | Solid ink fill, paper-coloured mono text     |
-| SIMULATED   | Sample data acting like the real thing     | Dashed 1px ink outline                       |
-| ASSUMED     | A reasonable guess that needs confirming   | Diagonal hatch, amber edge, "?" that opens what to confirm |
+## Labels: told apart by shape, not color
 
-A real, public fact is never badged. It gets a small `source` link that opens the sources drawer.
+| Label      | Meaning                                  | Look                                   |
+|------------|------------------------------------------|----------------------------------------|
+| Working    | It actually runs in this app             | Solid dark fill                        |
+| Simulated  | Sample data acting like the real thing   | Dashed outline                         |
+| Assumed    | A reasonable guess that needs confirming | Grey hatch, solid outline, "?" opens what to confirm |
+| source     | A public fact                            | Accent text link, opens the sources drawer |
 
 ## Layout
 
-- Journey rail across the top, always: ICP → Signal → Buying group → Contacts → Outreach →
-  Event → Engagement → Close or retarget. The account chip slides to the current stage.
-- Each screen: two uneven columns. Story left (~40%), artifact right (~60%): the CRM record,
-  the email, the map.
-- Margin notes for definitions, like a book. Not tooltips everywhere. Tap works on phones.
-- One full-width moment per screen at most. **No 3-card rows.**
-- Bottom strip on every screen: *what just happened · who acted · what the buyer or seller sees next*.
-- Stacks into one column under 900px. 16px side gutters on phones. No horizontal scroll.
+- Text column: max 680px, centered. Figures may run to 880px.
+- 80px+ vertical space between the story, the figure and the "who / what / next" strip.
+- Journey rail across the top, always. The account chip slides to the current stage.
+- The figure is one framed block: 1px `#E5E2DC` border, 8px radius, white surface, nothing else.
+  Sections inside it are separated by 1px dividers, not nested cards.
+- Data as plain tables and simple horizontal bars, labels left-aligned.
+- Data output (the CRM change log) is a dark terminal block.
+- Definitions sit as an aside under the text, not as tooltips.
+- No card grids. Stacks into one column on phones, 16px side gutters, no sideways scroll.
 
 ## Motion
 
-- 150–250ms, ease-out, UI changes only.
-- Two signature moments only: the account chip moving along the rail, and the signal clock draining.
-- `prefers-reduced-motion`: everything instant.
-- No parallax, no scroll-jacking, no confetti.
+- Subtle only: hover states on buttons and toggles, 180–240ms fades.
+- Two moments that explain something: the account chip moving along the rail, the signal clock draining.
+- `prefers-reduced-motion`: everything instant. No parallax, no bounce, no scroll-jacking.
 
-## Copy
+## Copy (unchanged rules)
 
-- Plain words, short lines, real nouns: "Tractor Supply", "21 Oct", "Fahim Siddiqui, CTDO".
-- Every label says what it means for the seller ("Owner: account executive. Next: draft intro by Fri").
+- Plain words, real nouns, every GTM term defined the first time it appears.
 - Banned: unlock, supercharge, seamless, revolutionize, next-gen, game-changer, "AI-powered" as a badge.
-- No emoji. No lorem ipsum. No stock or AI-generated images. No icon kit (no Lucide, no shadcn defaults).
-- Define every GTM word the first time it appears (GTM, ICP, signal, buying group, CRM, sequence, nurture).
-- No invented metrics ("3x pipeline", "40% more replies"). Scores and counts in the app are SIMULATED and badged.
-- No fake people. Buying-group seats other than the one public, sourced name are titles only.
-- No real-looking emails or phone numbers for real people. Mask everything.
-
-## Where things live
-
-- **All words live in `src/story.json`.** Changing wording never touches layout code.
-- Sources, assumptions and the glossary are registries in `story.json`, referenced by id.
-- Inline markup in story text: `**bold**`, `{src:id}` (source link), `{assumed:id}` (ASSUMED badge),
-  `{sim}` (SIMULATED badge), `{term:id}` (defined term, shows in the margin).
+- No invented metrics, no fake people, no real-looking emails or phone numbers.
+- Inline markup in `story.json`: `**bold**`, `{src:id}`, `{assumed:id}`, `{sim}`, `{term:id}`.
 
 ## Every-evening check
 
-Screenshot every screen at desktop (1440px) and phone (390px) width. Look at them side by side.
-Fix anything that reads as a template.
+Screenshot every screen at 1440px and 390px wide and look at them side by side.
