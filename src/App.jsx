@@ -1,121 +1,231 @@
-import React from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import story from './story.json';
+import { DrawerCtx, Badge, Rich, clockState, fmt } from './lib.jsx';
+import Icp from './screens/Icp.jsx';
+import Signal from './screens/Signal.jsx';
+import BuyingGroup from './screens/BuyingGroup.jsx';
+import Contacts from './screens/Contacts.jsx';
+import Storyboard from './screens/Storyboard.jsx';
 
-// Day 1 shell: palette, type, badges, and a storyboard of all 11 screens
-// rendered straight from story.json. Real screens replace this from Day 2.
+const BUILT = { icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts };
+const { meta, rail, screens, ui, glossary, sources, assumptions } = story;
 
-export function Badge({ kind, children }) {
-  const k = kind.toLowerCase();
+function useHash() {
+  const read = () => (window.location.hash || '').replace('#', '') || 'start';
+  const [h, setH] = useState(read);
+  useEffect(() => {
+    const on = () => { setH(read()); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  return h;
+}
+
+function Rail({ screen }) {
+  useEffect(() => {
+    document.querySelector('.rail li.here')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [screen.id]);
+  const idx = rail.findIndex((r) => r.id === screen.stage);
+  const atEnd = screen.id === 'whats-real';
+  const chipIdx = idx >= 0 ? idx : atEnd ? rail.length - 1 : 0;
   return (
-    <span className={`badge ${k}`}>
-      {children || kind.toUpperCase()}
-      {k === 'assumed' && <span className="q" aria-hidden>?</span>}
-    </span>
+    <nav className="rail" aria-label="Journey">
+      <div className="wrap">
+        <ol>
+          {rail.map((r, i) => (
+            <li key={r.id} className={`${i === idx ? 'here' : ''} ${idx >= 0 && i < idx ? 'past' : ''}`}>
+              <a href={`#${r.id}`} aria-current={i === idx ? 'step' : undefined}>
+                <span className="n">{String(i + 1).padStart(2, '0')}</span>{r.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="chip-track" aria-hidden>
+          <span className={`chip mono ${idx >= 0 ? '' : 'idle'}`} style={{ transform: `translateX(${chipIdx * 100}%)` }}>
+            <span>{meta.accountChip}</span>
+          </span>
+        </div>
+      </div>
+    </nav>
   );
 }
 
-// Inline markup from story.json: **bold**, {src:id}, {assumed:id}, {sim}, {term:id}
-export function Rich({ text }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\{[a-z]+(?::[a-z0-9-]+)?\})/g).filter(Boolean);
-  return parts.map((p, i) => {
-    if (p.startsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
-    const m = p.match(/^\{([a-z]+)(?::([a-z0-9-]+))?\}$/);
-    if (!m) return <React.Fragment key={i}>{p}</React.Fragment>;
-    const [, type, id] = m;
-    if (type === 'src') {
-      const s = story.sources[id];
-      return <a key={i} className="src" href={s?.url} target="_blank" rel="noreferrer" title={s?.title}>source</a>;
-    }
-    if (type === 'assumed') return <Badge key={i} kind="assumed" />;
-    if (type === 'sim') return <Badge key={i} kind="simulated" />;
-    if (type === 'term') { const t = story.glossary[id]?.term || ''; return <span key={i} className="term">{t === t.toUpperCase() ? t : t.toLowerCase()}</span>; }
-    return null;
-  });
+function Clock({ asOf }) {
+  const c = clockState(asOf);
+  const label =
+    c.state === 'off' ? 'Signal clock · not started'
+    : c.state === 'pending' ? `Signal clock · starts 26 Oct, in ${c.startsIn} days`
+    : c.state === 'closed' ? 'Signal clock · window closed'
+    : `Signal clock · day ${c.used} of ${c.days} · ${c.left} left`;
+  return (
+    <div className="clock">
+      <span className="mono">{label}</span>
+      <span className="clock-bar" role="img" aria-label={label}>
+        <i style={{ width: `${(c.left / c.days) * 100}%` }} />
+      </span>
+      {asOf && <span className="mono muted">Story date {fmt(asOf, true)}</span>}
+    </div>
+  );
 }
 
-const swatches = [
-  ['Paper', '--paper', '#F3EFE6'], ['Surface', '--card', '#FAF8F2'], ['Ink', '--ink', '#1D1C1A'],
-  ['Ink, quiet', '--ink-2', '#5C574E'], ['Rule', '--rule', '#CFC8B8'], ['Accent · signal only', '--rust', '#B4441C'],
-  ['Assumed', '--amber', '#A87A12'],
-];
+function Drawer({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return;
+    const k = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [open, onClose]);
+  if (!open) return null;
+  const focusSrc = open.type === 'source' ? sources[open.id] : null;
+  const focusAss = open.type === 'assumed' ? assumptions[open.id] : null;
+  return (
+    <div className="drawer-back" onClick={onClose}>
+      <aside className="drawer" role="dialog" aria-label="Details" onClick={(e) => e.stopPropagation()}>
+        <button className="btn close" onClick={onClose}>Close</button>
+        {focusAss && (
+          <section className="focus assumed-focus">
+            <Badge kind="assumed" label="ASSUMED" />
+            <h3>{focusAss.label}</h3>
+            <p><span className="mono k">To confirm</span> {focusAss.confirm}</p>
+          </section>
+        )}
+        {focusSrc && (
+          <section className="focus">
+            <div className="eyebrow">{focusSrc.publisher} · {focusSrc.date}</div>
+            <h3>{focusSrc.title}</h3>
+            <p><span className="mono k">Backs</span> {focusSrc.backs}</p>
+            <a className="btn primary" href={focusSrc.url} target="_blank" rel="noreferrer">Open the page</a>
+          </section>
+        )}
+        {open.type === 'legend' && (
+          <section className="focus">
+            <h3>{ui.legendTitle}</h3>
+            <ul className="legend">
+              {ui.legend.map((l) => (
+                <li key={l.badge}>
+                  <span>{l.badge === 'SOURCE' ? <span className="src">source</span> : <Badge kind={l.badge} id={l.badge === 'ASSUMED' ? 'window' : undefined} />}</span>
+                  <span>{l.text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section>
+          <div className="eyebrow">{ui.sourcesTitle}</div>
+          <p className="fine">{ui.sourcesNote}</p>
+          <ol className="src-list">
+            {Object.entries(sources).map(([id, s]) => (
+              <li key={id} className={open.id === id ? 'on' : ''}>
+                <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+                <span className="mono small">{s.publisher} · {s.date}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+        {open.type !== 'source' && (
+          <section>
+            <div className="eyebrow">Everything labelled ASSUMED</div>
+            <ul className="src-list">
+              {Object.entries(assumptions).map(([id, a]) => (
+                <li key={id} className={open.id === id ? 'on' : ''}><strong>{a.label}.</strong> {a.confirm}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+function Margin({ terms }) {
+  if (!terms?.length) return null;
+  return (
+    <aside className="margin" aria-label="Definitions">
+      {terms.map((t) => (
+        <p key={t}><span className="mono k">{glossary[t].term}</span>{glossary[t].def}</p>
+      ))}
+    </aside>
+  );
+}
+
+function Strip({ s }) {
+  return (
+    <div className="strip">
+      {['happened', 'acted', 'next'].map((k) => (
+        <div key={k}><b>{ui.stripLabels[k]}</b>{s.strip[k]}</div>
+      ))}
+    </div>
+  );
+}
+
+function NotBuilt({ s }) {
+  return (
+    <div className="panel notbuilt">
+      <div className="eyebrow">Not built yet</div>
+      <p>{story.storyboard[s.kind]}</p>
+    </div>
+  );
+}
 
 export default function App() {
-  const { meta, rail, screens, ui, storyboard } = story;
-  const labels = ui.stripLabels;
+  const hash = useHash();
+  const [drawer, setDrawer] = useState(null);
+  const open = useCallback((d) => setDrawer(d), []);
+  const close = useCallback(() => setDrawer(null), []);
+
+  const i = Math.max(0, screens.findIndex((s) => s.id === hash));
+  const s = screens[i];
+  const prev = screens[i - 1];
+  const next = screens[i + 1];
+
+  useEffect(() => {
+    const k = (e) => {
+      if (drawer || e.target.closest?.('input, textarea')) return;
+      if (e.key === 'ArrowRight' && next) window.location.hash = next.id;
+      if (e.key === 'ArrowLeft' && prev) window.location.hash = prev.id;
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [prev, next, drawer]);
+
+  if (hash === 'storyboard') return <DrawerCtx.Provider value={open}><Storyboard /><Drawer open={drawer} onClose={close} /></DrawerCtx.Provider>;
+
+  const Art = BUILT[s.id];
   return (
-    <>
+    <DrawerCtx.Provider value={open}>
       <header className="top">
         <div className="wrap">
-          <div className="brand">{meta.product}<small>{meta.subtitle}</small></div>
-          <span className="eyebrow">Day 1 · storyboard</span>
+          <a className="brand" href="#start">{meta.product}<small>{meta.subtitle}</small></a>
+          <div className="top-actions">
+            <button className="btn ghost" onClick={() => open({ type: 'legend' })}>Labels</button>
+            <button className="btn ghost" onClick={() => open({ type: 'sources' })}>Sources</button>
+          </div>
         </div>
       </header>
       <div className="disclaimer"><div className="wrap">{meta.disclaimer}</div></div>
-      <nav className="rail" aria-label="Journey">
-        <div className="wrap">
-          <ol>
-            {rail.map((r, i) => (
-              <li key={r.id} className={i === 1 ? 'here' : ''}><span className="n">{String(i + 1).padStart(2, '0')}</span>{r.label}</li>
-            ))}
-          </ol>
-        </div>
-      </nav>
+      <Rail screen={s} />
+      <div className="wrap"><Clock asOf={s.storyDate} /></div>
 
-      <main className="wrap">
-        <section className="section">
-          <p className="eyebrow">Fonts, palette, labels</p>
-          <h2>A case file, not a dashboard.</h2>
-          <p className="lead">The rail above is the journey every screen shares. Rust marks only the signal and where you are.</p>
-          <div className="specimen">
-            <div>
-              <div className="type-big">Fahim Siddiqui, CTDO. Named 21 Oct.</div>
-              <p className="type-body">IBM Plex Sans for the story. Short lines, real nouns. <span className="mono">IBM Plex Mono · 24 Jan 2027 · score 94</span> for facts, so they read like records.</p>
-            </div>
-            <div>
-              <div className="swatches">
-                {swatches.map(([n, v, hex]) => (
-                  <div className="swatch" key={v}><i style={{ background: `var(${v})` }} />{n}<br />{hex}</div>
-                ))}
-              </div>
-              <ul className="legend">
-                {ui.legend.map((l) => (
-                  <li key={l.badge}>
-                    <span>{l.badge === 'SOURCE' ? <a className="src" href="#">source</a> : <Badge kind={l.badge} />}</span>
-                    <span>{l.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <main className="wrap screen" key={s.id}>
+        <div className="story">
+          <div className="story-text">
+            <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}</div>
+            <h1>{s.title}</h1>
+            {s.lede && <p className="lede">{s.lede}</p>}
+            {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
           </div>
-        </section>
-
-        <section className="section board">
-          <p className="eyebrow">Storyboard · all {screens.length} screens · words from story.json</p>
-          <h2>One account, start to finish.</h2>
-          <p className="lead">Left is the story, as it will read. Right describes what the screen shows. Check the wording here before any screen is built.</p>
-          {screens.map((s, i) => (
-            <article className={`frame ${s.stage ? 'on' : ''}`} key={s.id} id={s.id}>
-              <div className="num">{String(i).padStart(2, '0')}</div>
-              <div className="body">
-                <div className="eyebrow">{s.eyebrow}{s.storyDate ? ` · ${s.storyDate}` : ''}</div>
-                <h3>{s.title} {s.titleBadge && <Badge kind="simulated" />}</h3>
-                {s.lede && <p>{s.lede}</p>}
-                {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
-              </div>
-              <div className="art">
-                <div className="eyebrow">#{s.id}</div>
-                {storyboard[s.kind]}
-              </div>
-              <div className="strip">
-                {['happened', 'acted', 'next'].map((k) => (
-                  <div key={k}><b>{labels[k]}</b>{s.strip[k]}</div>
-                ))}
-              </div>
-            </article>
-          ))}
-        </section>
+          <Margin terms={s.terms} />
+        </div>
+        <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
+        <Strip s={s} />
       </main>
-      <footer className="foot"><div className="wrap">{Object.keys(story.sources).length} public sources · {Object.keys(story.assumptions).length} labelled assumptions</div></footer>
-    </>
+
+      <footer className="wrap pager">
+        {prev ? <a className="btn" href={`#${prev.id}`}>← {ui.prev}: {prev.eyebrow.replace(/^\d+ · /, '')}</a> : <span />}
+        <span className="mono muted keys">{i} / {screens.length - 1} · {ui.keys}</span>
+        {next ? <a className="btn primary" href={`#${next.id}`}>{ui.next}: {next.eyebrow.replace(/^\d+ · /, '')} →</a> : <span />}
+      </footer>
+      <Drawer open={drawer} onClose={close} />
+    </DrawerCtx.Provider>
   );
 }

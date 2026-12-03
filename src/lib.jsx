@@ -1,0 +1,91 @@
+import React, { createContext, useContext } from 'react';
+import story from './story.json';
+
+export const DrawerCtx = createContext(() => {});
+export const useDrawer = () => useContext(DrawerCtx);
+
+// ---------- dates ----------
+const DAY = 86400000;
+export const toDate = (iso) => new Date(iso + 'T12:00:00Z');
+export const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fmt = (iso, year = false) => {
+  const d = toDate(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ' ' + d.getUTCFullYear() : ''}`;
+};
+
+// Signal clock: WORKING maths on the story's dates.
+export function clockState(asOf) {
+  const { start, end, days } = story.meta.clock;
+  if (!asOf) return { state: 'off', used: 0, left: days, days };
+  const used = daysBetween(start, asOf);
+  if (used < 0) return { state: 'pending', startsIn: -used, used: 0, left: days, days };
+  if (used > days) return { state: 'closed', used: days, left: 0, days };
+  return { state: 'running', used, left: days - used, days, end };
+}
+
+// Signal score: WORKING maths, ASSUMED weights (story.json).
+export function scoreSignal(sig, asOf) {
+  const factors = story.screens.find((s) => s.id === 'signal').factors;
+  const age = Math.max(0, daysBetween(sig.date, asOf));
+  const values = { ...sig.values, recency: Math.max(0, 1 - age / 90) };
+  const parts = factors.map((f) => ({ ...f, value: values[f.id], points: values[f.id] * f.weight }));
+  parts.forEach((p) => { p.points = Math.round(p.points * 10) / 10; });
+  const total = Math.round(parts.reduce((a, p) => a + p.points, 0));
+  return { age, parts, total, stale: age > 90 };
+}
+
+// ---------- labels ----------
+export function Badge({ kind, id, label }) {
+  const open = useDrawer();
+  const k = kind.toLowerCase();
+  if (k === 'assumed') {
+    return (
+      <button type="button" className="badge assumed" onClick={() => open({ type: 'assumed', id })}
+        aria-label={`Assumed${id ? ': ' + story.assumptions[id]?.label : ''}. Show what to confirm`}>
+        {label || 'ASSUMED'}<span className="q" aria-hidden>?</span>
+      </button>
+    );
+  }
+  return <span className={`badge ${k}`}>{label || kind.toUpperCase()}</span>;
+}
+
+export function Src({ id, children }) {
+  const open = useDrawer();
+  return (
+    <button type="button" className="src" onClick={() => open({ type: 'source', id })} title={story.sources[id]?.title}>
+      {children || 'source'}
+    </button>
+  );
+}
+
+export function Term({ id }) {
+  const t = story.glossary[id]?.term || '';
+  return <span className="term">{t === t.toUpperCase() ? t : t.toLowerCase()}</span>;
+}
+
+// Inline markup from story.json: **bold**, {src:id}, {assumed:id}, {sim}, {term:id}
+export function Rich({ text }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\{[a-z]+(?::[a-z0-9-]+)?\})/g).filter(Boolean);
+  return parts.map((p, i) => {
+    if (p.startsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
+    const m = p.match(/^\{([a-z]+)(?::([a-z0-9-]+))?\}$/);
+    if (!m) return <React.Fragment key={i}>{p}</React.Fragment>;
+    const [, type, id] = m;
+    if (type === 'src') return <Src key={i} id={id} />;
+    if (type === 'assumed') return <Badge key={i} kind="assumed" id={id} />;
+    if (type === 'sim') return <Badge key={i} kind="simulated" />;
+    if (type === 'term') return <Term key={i} id={id} />;
+    return null;
+  });
+}
+
+// Small helper for a panel heading with its label(s)
+export function PanelHead({ title, children }) {
+  return (
+    <div className="panel-head">
+      <span className="eyebrow">{title}</span>
+      <span className="panel-badges">{children}</span>
+    </div>
+  );
+}
