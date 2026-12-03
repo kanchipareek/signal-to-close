@@ -124,7 +124,7 @@ function Drawer({ open, onClose }) {
         </section>
         {open.type !== 'source' && (
           <section>
-            <div className="eyebrow">Everything labelled ASSUMED</div>
+            <div className="eyebrow">Everything labeled ASSUMED</div>
             <ul className="src-list">
               {Object.entries(assumptions).map(([id, a]) => (
                 <li key={id} className={open.id === id ? 'on' : ''}><strong>{a.label}.</strong> {a.confirm}</li>

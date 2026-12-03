@@ -72,7 +72,7 @@
         },
         {
           "date": "3 Nov – 3 Dec",
-          "label": "Five touches to four seats in the buying group",
+          "label": "Four touches to three seats in the buying group",
           "kind": "sim"
         },
         {
@@ -88,7 +88,7 @@
           "assumed": "window"
         }
       ],
-      "howTo": "Use the rail above, the arrows at the bottom, or your keyboard's arrow keys. Every block is labelled: what runs for real, what is sample data, and what is a guess to check.",
+      "howTo": "Use the rail above, the arrows at the bottom, or your arrow keys. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.",
       "strip": {
         "happened": "Nothing yet. This is the outcome, shown first.",
         "acted": "No one. You are about to follow the account from the start.",
@@ -284,7 +284,7 @@
         "button": "Break it: feed it an old signal",
         "undo": "Remove the old signal",
         "alertTitle": "Stale signal. Weight dropped.",
-        "alert": "This posting was shared around 23 Dec 2025, about 300 days before the release, and the page sits on a staging address. The system flags it as stale, drops its weight, and does not let it trigger outreach. A person can still read it as background.",
+        "alert": "This posting was shared around 23 Dec 2025, so it is about a year old, and the page sits on a staging address. The system flags it as stale, drops its weight, and does not let it trigger outreach. A person can still read it as background.",
         "fixer": "Fixed by: the scoring rules. Checked by: the account executive."
       },
       "strip": {
@@ -302,7 +302,7 @@
       "title": "One name is public. The rest are seats.",
       "body": [
         "A deal this size is never one person's decision. The {term:buying-group} is everyone who decides, influences or can block it.",
-        "Only the centre seat has a real, public name. Every other seat is a job title, a guess about who would be in the room {assumed:seats}. No invented names.",
+        "Only the center seat has a real, public name. Every other seat is a job title, a guess about who would be in the room {assumed:seats}. No invented names.",
         "Tap a seat to see what that person cares about and what they would need to see."
       ],
       "terms": [
@@ -602,7 +602,7 @@
       "stage": "outreach",
       "storyDate": "2026-12-03",
       "eyebrow": "05 · Outreach",
-      "title": "The right words, at the right moment.",
+      "title": "Four touches. Every one sourced.",
       "body": [
         "A {term:sequence} is a planned set of touches over weeks. This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.",
         "Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Switch between what the seller sees and what lands with the buyer."
@@ -649,7 +649,7 @@
           "to": "VP, Store Operations",
           "toRole": "name to be sourced",
           "subject": "Seasoned advice, in 2,602 stores",
-          "body": "Hi [first name],\n\nTractor Supply's annual report credits its team members with giving customers \"friendly, responsive and seasoned advice\". Keeping that consistent across 2,602 stores is hard when products, promos and policies change every week.\n\nWe built SleepExpert.AI with Mattress Firm: an assistant on Google Cloud's Vertex AI and Gemini that gives their 6,000+ Sleep Experts instant answers across 2,200+ stores.\n\nWould 20 minutes on what that could look like for your associates be useful?\n\n[Account executive]\nGrid Dynamics",
+          "body": "Hi [first name],\n\nTractor Supply's annual report credits its team members with giving customers \"friendly, responsive and seasoned advice\". Keeping that consistent across 2,602 stores is hard when products, promos and policies change every week.\n\nWe built SleepExpert.AI with Mattress Firm: an assistant on Google Cloud's Vertex AI and Gemini that gives their 6,000+ Sleep Experts instant answers across 2,200+ stores.\n\nWorth 20 minutes to see what it could look like for your associates?\n\n[Account executive]\nGrid Dynamics",
           "bounceable": true,
           "why": [
             {
@@ -733,7 +733,7 @@
         "fixer": "Fixed by: the account executive, within 2 working days."
       },
       "strip": {
-        "happened": "Five touches to four seats over a month, each tied to a source.",
+        "happened": "Four touches to three seats over a month, each tied to a source.",
         "acted": "The system drafted. The account executive edited and sent each one.",
         "next": "Buyer sees one short message at a time. Seller sees the next task and the clock."
       }
@@ -974,7 +974,7 @@
       "working": [
         "Journey rail, deep links and arrow-key navigation",
         "ICP filter checks, run against Tractor Supply's sourced facts",
-        "Signal score maths, and the stale-signal flag",
+        "Signal score math, and the stale-signal flag",
         "Signal clock countdown",
         "Buying-group map: tap any seat",
         "Contact checks: duplicate merge, the no-source block, the change log",
@@ -1168,8 +1168,8 @@
     "start": "Full-width moment. Big outcome headline, mini timeline 21 Oct to 24 Jan, one button.",
     "before-after": "Two uneven columns: four lines done by hand, four lines with the system. No numbers.",
     "icp": "Right: the ICP card. Filters added one at a time; count shrinks (SIMULATED); each filter shows its check against Tractor Supply with a source.",
-    "signal": "Right: the real press release headline, a score meter with four factors (WORKING maths, ASSUMED weights), the signal row, clock starts. Break-it: add the stale SAP posting.",
-    "buying-group": "Right: a drawn map, CTDO in the centre, seven title-only seats around him. Tap a seat to open cares / needs / decides-influences-blocks.",
+    "signal": "Right: the real press release headline, a score meter with four factors (WORKING math, ASSUMED weights), the signal row, clock starts. Break-it: add the stale SAP posting.",
+    "buying-group": "Right: a drawn map, CTDO in the center, seven title-only seats around him. Tap a seat to open cares / needs / decides-influences-blocks.",
     "contacts": "Right: CRM record plus a change log. Step through find, verify, de-duplicate, land. Break-it: a contact with no source gets blocked.",
     "outreach": "Right: timeline from 22 Oct to 3 Dec, seller/buyer toggle, each draft stamped PREVIEW, NOT SENT with its why-this-line sources. Break-it: bounce.",
     "event": "Right: invite, booked, meeting, recap. Branch toggle: he came / he didn't, each with its own recap email and CRM change.",

@@ -71,7 +71,7 @@ export default function Signal({ s }) {
 
       <div className="panel">
         <PanelHead title="How strong is it?">
-          <Badge kind="working" label="MATHS WORKING" />
+          <Badge kind="working" label="MATH WORKING" />
           <Badge kind="assumed" id="weights" label="WEIGHTS ASSUMED" />
         </PanelHead>
         <ScoreCard sig={cto} s={s} asOf={asOf} live />
