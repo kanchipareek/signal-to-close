@@ -559,9 +559,6 @@ touches:
         text: EVP and CIO at The Home Depot, 2022 to 2025
         source: Tractor Supply newsroom
         match: your Home Depot run
-      -
-        text: Specialty retailers: Grid Dynamics' retail growth is "driven by increased demand from specialty retailers"
-        source: SEC EDGAR
   -
     date: Thu 5 Nov
     day: 10
@@ -606,7 +603,7 @@ touches:
         
         2 things made me send this:
         
-        1. You own data and AI while a new CTO sets his first-year plan - so every tool decision is probably getting re-looked right now?
+        1. You own data and AI while a new CTDO sets his first-year plan - so every tool decision is probably getting re-looked right now?
         
         2. Usually that means proving value fast. We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI - live in 2,200+ stores, answers product, promo and SOP questions in seconds.
         

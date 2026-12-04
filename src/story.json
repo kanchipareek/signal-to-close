@@ -821,10 +821,6 @@
               "text": "EVP and CIO at The Home Depot, 2022 to 2025",
               "src": "tsco-pr",
               "match": "your Home Depot run"
-            },
-            {
-              "text": "Specialty retailers: Grid Dynamics' retail growth is \"driven by increased demand from specialty retailers\"",
-              "src": "grid-q3"
             }
           ]
         },
@@ -869,7 +865,7 @@
           "to": "Director, Data and AI",
           "toRole": "name to be sourced",
           "subject": "Two things",
-          "body": "Hey [first name],\n\n2 things made me send this:\n\n1. You own data and AI while a new CTO sets his first-year plan - so every tool decision is probably getting re-looked right now?\n\n2. Usually that means proving value fast. We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI - live in 2,200+ stores, answers product, promo and SOP questions in seconds.\n\nCould we talk about what that could look like at Tractor Supply?",
+          "body": "Hey [first name],\n\n2 things made me send this:\n\n1. You own data and AI while a new CTDO sets his first-year plan - so every tool decision is probably getting re-looked right now?\n\n2. Usually that means proving value fast. We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI - live in 2,200+ stores, answers product, promo and SOP questions in seconds.\n\nCould we talk about what that could look like at Tractor Supply?",
           "why": [
             {
               "text": "Built on Vertex AI and Gemini",
