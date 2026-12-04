@@ -20,7 +20,7 @@ clock:
 eyebrow: Case file · Grid Dynamics × Tractor Supply
 title: Tractor Supply, from a press release on 21 Oct to a meeting at NRF on 11 Jan.
 ASSUMED: NRF meeting
-lede: GTM (go-to-market) means how a company finds, wins and keeps customers. This is one account, followed all the way.
+lede: One account, followed all the way from a press release to a meeting.
 cta: See how it got here
 timeline:
   -
@@ -88,7 +88,7 @@ storyDateLabel: Set before any signal
 eyebrow: 01 · ICP
 title: Who is worth chasing at all.
 body:
-  - An ICP is a written answer to "which companies should we spend time on?" Grid Dynamics would build one per service. This one has **one segment, one service, one trigger**.
+  - **One segment, one service, one trigger.**
   - Add the filters one at a time. Each one has a reason you can check.
 terms:
   - gtm
@@ -137,7 +137,7 @@ strip:
 eyebrow: 02 · Signal
 title: 21 Oct. The signal fires.
 body:
-  - A Signal is a public event that says "this account may be ready to talk now". This one is a press release from Tractor Supply itself, so the source is as good as it gets.
+  - This one is a press release from Tractor Supply itself, so the source is as good as it gets.
   - The system scores it with four plain rules, sets an owner, and starts a clock. The new CTDO starts on 26 Oct. The window runs 90 days from then  [ASSUMED: 90-day window].
 terms:
   - signal
@@ -197,7 +197,7 @@ strip:
 eyebrow: 03 · Buying group
 title: One name is public. The rest are seats.
 body:
-  - A deal this size is never one person's decision. The Buying group is everyone who decides, influences or can block it.
+  - A deal this size is never one person's decision.
   - Only the center seat has a real, public name. Every other seat is a job title, a guess about who would be in the room  [ASSUMED: Buying-group seats]. No invented names.
   - Tap a seat to see what that person cares about and what they would need to see.
 terms:
@@ -266,7 +266,7 @@ strip:
 eyebrow: 04 · Contacts
 title: Source, check, clean. Then it lands in the CRM.
 body:
-  - The CRM is the shared record of every account and conversation. It is only useful if what goes in is right. So every contact passes the same checks before it lands.
+  - It is only useful if what goes in is right. So every contact passes the same checks before it lands.
   - Run the steps. Watch the change log below: new lines are highlighted.
 terms:
   - crm
@@ -405,7 +405,7 @@ strip:
 eyebrow: 05 · Outreach
 title: Four touches. Each one has a reason.
 body:
-  - A Sequence is a planned set of touches over weeks. This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.
+  - This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.
   - Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Switch between what the seller sees and what lands with the buyer.
 terms:
   - sequence
@@ -423,7 +423,7 @@ touches:
     channel: LinkedIn
     to: Fahim Siddiqui
     toRole: EVP, CTDO
-    body: Fahim, congratulations on joining Tractor Supply. I work with specialty retailers on what store teams use day to day, and I'd be glad to connect.
+    body: Fahim, congratulations on joining Tractor Supply. I work with specialty retailers on what store teams use day to day, and would love to show you what we built for Mattress Firm once you're settled in.
     why:
       -
         text: No pitch in the first touch to a new executive.
