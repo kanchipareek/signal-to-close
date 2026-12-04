@@ -51,7 +51,7 @@ export default function Start({ s }) {
         <PanelHead title="The account's 90 days, to scale" />
         <div className="tl-axis" aria-hidden>
           <i className="tl-window" style={{ left: `${pos(story.meta.clock.start)}%`, right: `${100 - pos(story.meta.clock.end)}%` }} />
-          {months.filter((m) => !showToday || Math.abs(pos(m) - pos(today)) > 6).map((m) => (
+          {months.filter((m) => !showToday || Math.abs(pos(m) - pos(today)) > 9).map((m) => (
             <span key={m} className="tl-month mono" style={{ left: `${pos(m)}%` }}>{fmt(m).split(' ')[1]}</span>
           ))}
           {s.timeline.map((t, i) =>
@@ -61,7 +61,7 @@ export default function Start({ s }) {
               <i key={t.from} className={`tl-dot ${t.kind} ${i === 0 ? 'signal' : ''}`} style={{ left: `${pos(t.from)}%` }} />
             )
           )}
-          {showToday && <span className="tl-today" style={{ left: `${pos(today)}%` }}><b>Today</b></span>}
+          {showToday && <span className="tl-today" style={{ left: `${pos(today)}%` }}><b>Today · {fmt(today)}</b></span>}
         </div>
         <ol className="tl-list">
           {rows.map((t) => t.today ? (

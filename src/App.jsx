@@ -34,26 +34,13 @@ function useHash() {
 
 const THEME_KEY = 'stc-theme';
 const root = document.documentElement;
+// Dark by default. The viewer can flip to light; the choice is remembered on this device.
 // The theme lives on our own attribute (data-stc), never on color-scheme or data-theme, which a host page can set.
-// Until the viewer flips the switch it follows the host's theme if it states one, else the system.
-const hostTheme = () => {
-  const h = root.dataset.theme;
-  if (h === 'light' || h === 'dark') return h;
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
 const storedTheme = () => { try { const v = localStorage.getItem(THEME_KEY); return v === 'light' || v === 'dark' ? v : null; } catch { return null; } };
 
 function useTheme() {
-  const [theme, setTheme] = useState(() => root.dataset.stc || storedTheme() || hostTheme());
+  const [theme, setTheme] = useState(() => root.dataset.stc || storedTheme() || 'dark');
   useEffect(() => { root.dataset.stc = theme; }, [theme]);
-  useEffect(() => {
-    const follow = () => { if (!storedTheme()) setTheme(hostTheme()); };
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    mq?.addEventListener('change', follow);
-    const mo = new MutationObserver(follow);
-    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => { mq?.removeEventListener('change', follow); mo.disconnect(); };
-  }, []);
   const toggle = useCallback(() => {
     setTheme((cur) => {
       const next = cur === 'dark' ? 'light' : 'dark';

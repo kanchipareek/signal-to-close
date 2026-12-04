@@ -3,49 +3,58 @@
 ## Direction
 
 **A deal desk walking a founder through one account.** The page behaves like a transit line: the
-account is a token moving along eight stations inside a 90-day window. A sticky band at the top (white in
-light, oxford blue in dark) holds the brand, the 90-day clock and the route. Each step below is the story on the left (sticky)
+account is a token moving along eight stations inside a 90-day window. A sticky band at the top holds the brand, the 90-day clock and the route. Each step below is the story on the left (sticky)
 next to the live product screen on the right, so the interactive part is always on screen.
 
 Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
 
+## The rule
+
+**No gradients, no drop shadows, no rounded-xl cards - hairline borders and spacing do the separating.
+Headings in a distinctive font, dates and numbers in monospace.** (Also in `CLAUDE.md`.) The only
+`repeating-linear-gradient` left is the hatch on "Assumed" labels: it carries meaning, not decoration.
+
 ## What we avoid, on purpose
 
 Research on machine-made pages (see the 2026 "AI slop" guides) lists the same tells. None of them are here:
-indigo/purple accents and glows, Inter everywhere, tiny tracked uppercase mono labels, a small line above
-every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, centred everything.
+purple accents and glows, Inter everywhere, tiny tracked uppercase mono labels, a small line above every
+headline, `01 / 02 / 03` numbering, soft shadows, gradient washes, big rounded cards, centred everything.
 
-## Type: one family, three cuts
+## Type: serif headlines, sans text, mono figures
 
 | Style       | Face                     | Used for                                                  |
 |-------------|--------------------------|-----------------------------------------------------------|
-| Headlines   | **Red Hat Display** 700  | 38px steps, 52px start, -0.02em, big result numbers       |
-| Everything else | **Red Hat Text** 400/500/600 | Body 16.5px / 1.6, product screens 14px, labels 12–13px sentence case |
-| Figures     | **Red Hat Mono** 400/500 | Dates, scores and figures only; never words               |
+| Headlines   | **Instrument Serif** 400 | 66px start, 46px steps, the brand, the clipping headline  |
+| Everything else | **Red Hat Text** 400/500/600 | Body 16.5px / 1.6, product screens 14px, labels 12-13px sentence case |
+| Figures     | **Red Hat Mono** 400/500 | Dates, scores, counts and the clock; never words          |
 
-## Color: both themes, same idea
+## Color: cool near-black, one pink
 
-Depth comes from layering, not decoration: the page is one step darker than the panels in both themes, panels
-carry a soft shadow, and a faint blue and magenta wash sits behind the top of the page.
+Dark is the default. The palette follows the cool near-black used by well-known dark SaaS products (Linear's
+publicly reported `#08090A` canvas, `#F7F8F8` ink, `#D0D6E0` / `#8A8F98` text levels). Those values come
+from third-party write-ups, not an official spec. Light mode is the same idea, cool and neutral.
 
-| Role                     | Light       | Dark        |
-|--------------------------|-------------|-------------|
-| Ground                   | `#F3F5F9` + soft wash at the top | `#070F26` + soft wash |
-| Panels                   | `#FFFFFF` + 1px line | `#0D1833` + 1px line |
-| Ink (headlines, strong)  | `#0B1430`   | `#F2F4FA`   |
-| Content text             | `#1B2337`   | `#DCE1EE`   |
-| Secondary (the only other level) | `#566079` | `#9BA6C0` |
-| Band (masthead)          | `#FFFFFF` + 1px line | `#0B1F4B` |
-| Magenta: "now" and the result number | `#C8175F` | `#FF6A9A` |
-| Blue: sources and selection | `#1F45B5` | `#93B2FF`   |
-| Primary button           | oxford fill, white text | near-white fill, oxford text |
+| Role                     | Dark (default) | Light     |
+|--------------------------|----------------|-----------|
+| Ground and panels        | `#08090A`      | `#FBFBFC` |
+| Sunken areas             | `#0F1011`      | `#F3F4F6` |
+| Selected row or column   | `#191A1B`      | `#ECEDF0` |
+| Ink (headlines, strong)  | `#F7F8F8`      | `#0F1011` |
+| Content text             | `#D0D6E0`      | `#26282C` |
+| Secondary                | `#8A8F98`      | `#5F636B` |
+| Hairline / strong line   | `#222326` / `#34363B` | `#E4E5E9` / `#C9CBD1` |
+| Links (sources)          | `#9BA3EE`      | `#4450C4` |
+| Pink: Today and the active step only | `#FF4F8B` | `#C8105A` |
+| Primary button           | ink fill, ground text | ink fill, ground text |
 
-- Magenta means one thing: where the account is now, or the number that matters. Never decoration.
+- Separation is a 1px hairline or spacing. No `box-shadow` anywhere; radius is 4px.
+- Pink means "now": the Today notch on the timeline, the Today row, the Today line on the swimlanes, the
+  current station on the route. Never a background, never decoration. Selection and results are ink.
+- The signature detail is the timeline's pink Today notch. Keep it.
 - Every text pairing passes WCAG AA in both themes (checked by script).
-- The theme lives on our own attribute, `data-stc`, set before first paint. Colors never depend on `color-scheme`
-  or `data-theme`, because a host page (claude.ai) can set those. Until the viewer flips the switch it follows the
-  host's `data-theme`, else the system; once flipped, the choice is remembered on that device and wins.
-- Every screen has exactly one filled primary button. Once its point is made, it becomes "Next: …".
+- The theme lives on our own attribute, `data-stc`, set before first paint. Colors never depend on
+  `color-scheme` or `data-theme`. Dark until the viewer flips the switch; the choice is remembered on that device.
+- Every screen has exactly one filled primary button. Once its point is made, it becomes "Next: ...".
 - Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
 ## Labels: told apart by shape, sentence case
