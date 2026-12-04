@@ -21,28 +21,32 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 
 ## Figure density (Linear)
 
-- Figure base text 13px / 18px. Rows about 32px. Hairline row borders (`#EFEDE9`).
+- Figure base text 13px / 18px. Rows about 32px. Hairline row borders (ink at 8%).
 - Generous padding inside the figure (24–28px), zero wasted space inside rows.
 - Tables never look like HTML tables: no browser borders, no bold header cells, left-aligned labels.
 - Every number in a figure is mono.
 
-## Color: dark, one accent, everything else neutral
+## Color: light, one accent, everything else neutral
+
+Light, but not cream. Warm beige and cream grounds have become a tell of AI-built sites, and pure
+white everywhere glares and gives cards nothing to lift off. So: a neutral near-white canvas with a
+hair of cool (it sits with the indigo), pure white cards, near-black ink.
 
 | Role                    | Value                      |
 |-------------------------|----------------------------|
-| Background              | `#0D0E12`                  |
-| Headlines               | `#FFFFFF` (the only pure white) |
-| Body text               | `#E6E6E6`                  |
-| Secondary text          | `#8E8E8E` (neutral grey, no purple cast) |
-| Borders and hairlines   | white at 8% opacity        |
-| Cards                   | white at 4% fill           |
-| Map seats, drawer       | `#1D1E22` (opaque, so lines don't show through) |
-| Accent                  | `#5E6AD2`                  |
-| Terminal block          | `#0D0E12`, unchanged       |
+| Canvas                  | `#F6F7F9`, with a faint indigo glow at the top and behind each figure |
+| Cards, drawer, seats    | `#FFFFFF`, hairline border, soft two-layer shadow |
+| Headlines               | `#0E0F14`                  |
+| Content text            | `#1C1D22`                  |
+| Labels, dates, not-yet states | `#5E6068` (the only other text level) |
+| Borders and hairlines   | ink `rgba(16,18,27,.09)`   |
+| Accent (buttons, bars)  | `#5E6AD2`                  |
+| Accent as text (links, key numbers) | `#4C58C2` (6.3:1 on white) |
+| Terminal / change log   | stays dark: `#15161B`      |
 
-- The accent is for **interactive elements and key stats only**: buttons, links, source links, the
-  selected seat, the progress line, the signal clock, headline numbers. Nothing else gets a color.
-- No `#000` anywhere. No gradients, no shadows, no glassmorphism, no emoji, no decorative icons.
+- Two text levels only: bright for content, medium for labels. No third grey.
+- Every screen has exactly one filled primary button. Once its point is made, it becomes "Next: …".
+- No `#000` anywhere. No glassmorphism, no emoji, no decorative icons.
 - Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
 ## Labels: told apart by shape, not color
@@ -57,7 +61,7 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 ## Layout
 
 - Text column max 680px, centered. Figures may run to 880px. Sections are 160px apart.
-- The figure is one framed block: 1px hairline border (white 8%), 8px radius, white 4% fill. Sections inside it
+- The figure is one framed block: white card, 1px hairline border, 8px radius, soft shadow. Sections inside it
   are separated by 1px dividers, not nested cards.
 - The signal clock sits inline at the top of each stage section.
 - The CRM change log is a dark terminal block.
