@@ -430,6 +430,9 @@ touches:
       -
         text: Named EVP, CTDO on 21 Oct, started 26 Oct
         source: Tractor Supply newsroom
+      -
+        text: EVP and CIO at The Home Depot, 2022 to 2025
+        source: Tractor Supply newsroom
   -
     date: Thu 5 Nov
     day: 10
