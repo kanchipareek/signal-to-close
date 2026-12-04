@@ -2,23 +2,30 @@
 
 ## Direction
 
-**Editorial scrollytelling with a restrained UI.** A visual essay you read top to bottom, one idea per
-screen, with the calm of a well-made product UI. Text does most of the work. Each screen gets at most
-one visual: the product, shown working, framed like a screenshot.
+**One continuous scroll, like a visual essay, with figures as dense as a well-made product UI.**
+The whole case file is a single article: story text, then the figure, then the text that follows it.
+The only navigation is a 2px progress line fixed at the very top, with a marker for each of the 8
+stages (`01 ICP`, `02 Signal` ...). No tab bar, no back/next footer.
 
 Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
 
-## Type
+## Type: exactly three styles
 
-| Use                       | Face                        | Notes                                  |
-|---------------------------|-----------------------------|----------------------------------------|
-| Headlines                 | **Fraunces** 500–600        | One per screen, large                  |
-| Body and UI               | **Inter** 400 / 500 / 600   | Body 18px, line-height 1.6             |
-| Scores, counts, dates     | Inter, `tabular-nums`       | Key stats in the accent                |
-| Command or data output    | **JetBrains Mono** 14px     | Only inside dark terminal blocks       |
+| Style                | Face               | Used for                                             |
+|----------------------|--------------------|------------------------------------------------------|
+| Headline             | **Fraunces** 500   | h1, h2, h3 and the masthead. Nothing else.           |
+| Body                 | **Inter** 400–600  | Story text (18px / 1.6), figure text (13px), buttons |
+| Data and labels      | **JetBrains Mono** | Numbers, dates, code, terminal output, every label   |
 
-- No tiny all-caps labels. Labels are sentence case, 14–15px, secondary color.
-- Status labels (Working / Simulated / Assumed) are sentence case too.
+- Labels: 11px, uppercase, tracked 0.08em, secondary color. One treatment everywhere.
+- Status labels (WORKING / SIMULATED / ASSUMED) use the same mono label style.
+
+## Figure density (Linear)
+
+- Figure base text 13px / 18px. Rows about 32px. Hairline row borders (`#EFEDE9`).
+- Generous padding inside the figure (24–28px), zero wasted space inside rows.
+- Tables never look like HTML tables: no browser borders, no bold header cells, left-aligned labels.
+- Every number in a figure is mono.
 
 ## Color: one accent, everything else neutral
 
@@ -48,20 +55,20 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 
 ## Layout
 
-- Text column: max 680px, centered. Figures may run to 880px.
-- 80px+ vertical space between the story, the figure and the "who / what / next" strip.
-- Journey rail across the top, always. The account chip slides to the current stage.
-- The figure is one framed block: 1px `#E5E2DC` border, 8px radius, white surface, nothing else.
-  Sections inside it are separated by 1px dividers, not nested cards.
-- Data as plain tables and simple horizontal bars, labels left-aligned.
-- Data output (the CRM change log) is a dark terminal block.
+- Text column max 680px, centered. Figures may run to 880px. Sections are 160px apart.
+- The figure is one framed block: 1px `#E5E2DC` border, 8px radius, white surface. Sections inside it
+  are separated by 1px dividers, not nested cards.
+- The signal clock sits inline at the top of each stage section.
+- The CRM change log is a dark terminal block.
 - Definitions sit as an aside under the text, not as tooltips.
-- No card grids. Stacks into one column on phones, 16px side gutters, no sideways scroll.
+- Deep links (`#signal`) scroll to the section. Left/right arrow keys jump between sections.
+- One column on phones, 16px side gutters, no sideways scroll. On phones the progress line shows
+  only the current stage's label.
 
 ## Motion
 
 - Subtle only: hover states on buttons and toggles, 180–240ms fades.
-- Two moments that explain something: the account chip moving along the rail, the signal clock draining.
+- The progress line fills as you scroll. The signal clock drains from stage to stage.
 - `prefers-reduced-motion`: everything instant. No parallax, no bounce, no scroll-jacking.
 
 ## Copy (unchanged rules)

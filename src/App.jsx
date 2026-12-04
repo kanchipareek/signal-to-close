@@ -12,44 +12,64 @@ import BeforeAfter from './screens/BeforeAfter.jsx';
 const FULL = { start: Start };
 const BUILT = { 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts };
 const { meta, rail, screens, ui, glossary, sources, assumptions } = story;
-const navName = (x) => x.short || rail.find((r) => r.id === x.stage)?.label || x.eyebrow;
+const readHash = () => (window.location.hash || '').replace('#', '');
 
 function useHash() {
-  const read = () => (window.location.hash || '').replace('#', '') || 'start';
-  const [h, setH] = useState(read);
+  const [h, setH] = useState(readHash);
   useEffect(() => {
-    const on = () => { setH(read()); window.scrollTo(0, 0); };
+    const on = () => setH(readHash());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
   return h;
 }
 
-function Rail({ screen }) {
+// The only navigation: a 2px line fixed at the top that fills as you scroll.
+// Every section is an even step along the line, so the stage markers never collide.
+function Progress() {
+  const [state, setState] = useState({ fill: 0, active: 0 });
   useEffect(() => {
-    document.querySelector('.rail li.here')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [screen.id]);
-  const idx = rail.findIndex((r) => r.id === screen.stage);
-  const atEnd = screen.id === 'whats-real';
-  const chipIdx = idx >= 0 ? idx : atEnd ? rail.length - 1 : 0;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const els = screens.map((x) => document.getElementById(x.id));
+      if (els.some((e) => !e)) return;
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      const tops = els.map((e) => e.getBoundingClientRect().top + window.scrollY);
+      const end = document.documentElement.scrollHeight - window.innerHeight * 0.65;
+      const n = tops.length;
+      let active = 0;
+      for (let k = 0; k < n; k++) if (probe >= tops[k]) active = k;
+      const segEnd = active + 1 < n ? tops[active + 1] : end;
+      const within = Math.min(1, Math.max(0, (probe - tops[active]) / Math.max(1, segEnd - tops[active])));
+      const fill = window.scrollY <= 0 ? 0 : Math.min(100, ((active + within) / n) * 100);
+      setState({ fill, active });
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, []);
+  const n = screens.length;
+  const activeStage = screens[state.active]?.stage;
   return (
-    <nav className="rail" aria-label="Journey">
-      <div className="wrap">
-        <ol>
-          {rail.map((r, i) => (
-            <li key={r.id} className={`${i === idx ? 'here' : ''} ${idx >= 0 && i < idx ? 'past' : ''}`}>
-              <a href={`#${r.id}`} aria-current={i === idx ? 'step' : undefined}>
-                <span className="n">{String(i + 1).padStart(2, '0')}</span>{r.label}
+    <nav className="progress" aria-label="Progress through the case file">
+      <div className="progress-fill" style={{ width: `${state.fill}%` }} />
+      <ol className="progress-marks">
+        {screens.map((x, k) => {
+          const r = rail.findIndex((st) => st.id === x.stage);
+          if (r < 0) return null;
+          return (
+            <li key={x.id} className={`progress-mark ${x.stage === activeStage ? 'on' : ''} ${k < state.active ? 'past' : ''}`}
+              style={{ left: `${(k / n) * 100}%` }}>
+              <a href={`#${x.id}`} aria-current={x.stage === activeStage ? 'step' : undefined}>
+                {String(r + 1).padStart(2, '0')} {rail[r].label}
               </a>
             </li>
-          ))}
-        </ol>
-        <div className="chip-track" aria-hidden>
-          <span className={`chip mono ${idx >= 0 ? '' : 'idle'}`} style={{ transform: `translateX(${chipIdx * 100}%)` }}>
-            <span>{meta.accountChip}</span>
-          </span>
-        </div>
-      </div>
+          );
+        })}
+      </ol>
     </nav>
   );
 }
@@ -171,32 +191,68 @@ function NotBuilt({ s }) {
   );
 }
 
+function Section({ s }) {
+  if (FULL[s.id]) {
+    return (
+      <section className="wrap screen full" id={s.id}>
+        {React.createElement(FULL[s.id], { s })}
+        <Strip s={s} />
+      </section>
+    );
+  }
+  const Art = BUILT[s.id];
+  return (
+    <section className="wrap screen" id={s.id}>
+      <div className="story">
+        <div className="story-text">
+          {s.stage && <Clock asOf={s.storyDate} />}
+          <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}</div>
+          <h1>{s.title}</h1>
+          {s.lede && <p className="lede">{s.lede}</p>}
+          {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
+        </div>
+        <Margin terms={s.terms} />
+      </div>
+      <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
+      <Strip s={s} />
+    </section>
+  );
+}
+
 export default function App() {
   const hash = useHash();
   const [drawer, setDrawer] = useState(null);
   const open = useCallback((d) => setDrawer(d), []);
   const close = useCallback(() => setDrawer(null), []);
 
-  const i = Math.max(0, screens.findIndex((s) => s.id === hash));
-  const s = screens[i];
-  const prev = screens[i - 1];
-  const next = screens[i + 1];
+  // Deep links (#signal, #buying-group ...) scroll to that section on load.
+  useEffect(() => {
+    if (!hash || hash === 'storyboard') return;
+    const go = () => document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
+    go();
+    // Web fonts change line heights after first paint; land again once they are in.
+    document.fonts?.ready.then(() => requestAnimationFrame(go));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Presenter keys: left / right jump between sections. Up / down scroll as normal.
   useEffect(() => {
     const k = (e) => {
       if (drawer || e.target.closest?.('input, textarea')) return;
-      if (e.key === 'ArrowRight' && next) window.location.hash = next.id;
-      if (e.key === 'ArrowLeft' && prev) window.location.hash = prev.id;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const tops = screens.map((x) => document.getElementById(x.id)?.getBoundingClientRect().top ?? 0);
+      const cur = tops.reduce((acc, t, idx) => (t <= window.innerHeight * 0.35 ? idx : acc), 0);
+      const to = screens[cur + (e.key === 'ArrowRight' ? 1 : -1)];
+      if (to) { e.preventDefault(); document.getElementById(to.id)?.scrollIntoView({ behavior: 'smooth' }); }
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
-  }, [prev, next, drawer]);
+  }, [drawer]);
 
   if (hash === 'storyboard') return <DrawerCtx.Provider value={open}><Storyboard /><Drawer open={drawer} onClose={close} /></DrawerCtx.Provider>;
 
-  const Art = BUILT[s.id];
   return (
     <DrawerCtx.Provider value={open}>
+      <Progress />
       <header className="top">
         <div className="wrap">
           <a className="brand" href="#start">{meta.product}<small>{meta.subtitle}</small></a>
@@ -207,34 +263,12 @@ export default function App() {
         </div>
       </header>
       <div className="disclaimer"><div className="wrap">{meta.disclaimer}</div></div>
-      <Rail screen={s} />
-      {s.stage && <div className="wrap"><Clock asOf={s.storyDate} /></div>}
-
-      {FULL[s.id] ? (
-        <main className="wrap screen full" key={s.id}>
-          {React.createElement(FULL[s.id], { s })}
-          <Strip s={s} />
-        </main>
-      ) : (
-      <main className="wrap screen" key={s.id}>
-        <div className="story">
-          <div className="story-text">
-            <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}</div>
-            <h1>{s.title}</h1>
-            {s.lede && <p className="lede">{s.lede}</p>}
-            {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
-          </div>
-          <Margin terms={s.terms} />
-        </div>
-        <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
-        <Strip s={s} />
+      <main className="article">
+        {screens.map((s) => <Section key={s.id} s={s} />)}
       </main>
-      )}
-
-      <footer className="wrap pager">
-        {prev ? <a className="btn" href={`#${prev.id}`}>← {ui.prev}: {navName(prev)}</a> : <span />}
-        <span className="mono muted keys">{i} / {screens.length - 1} · {ui.keys}</span>
-        {next ? <a className="btn primary" href={`#${next.id}`}>{ui.next}: {navName(next)} →</a> : <span />}
+      <footer className="wrap colophon">
+        <p>{meta.disclaimer}</p>
+        <button className="btn ghost" onClick={() => open({ type: 'sources' })}>All sources and assumptions</button>
       </footer>
       <Drawer open={drawer} onClose={close} />
     </DrawerCtx.Provider>
