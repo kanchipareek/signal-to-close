@@ -614,7 +614,8 @@ touches:
         source: Grid Dynamics
         match: We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI
       -
-        text: Technical seat gets the how, not the why
+        text: Speaks to timing: a new CTDO means tools get re-looked
+        match: a new CTDO sets his first-year plan - so every tool decision is probably getting re-looked right now?
       -
         text: Live in 2,200+ stores
         source: Grid Dynamics
