@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Badge, PanelHead, daysBetween, clockState } from '../lib.jsx';
+import story from '../story.json';
+import { Badge, PanelHead, daysBetween, clockState, NextLink } from '../lib.jsx';
 
 // Screen 9: won, or not now. Both paths are handled; the measures are calculated from the story dates.
 function Measure({ m }) {
@@ -65,6 +66,11 @@ export default function Close({ s }) {
             </ol>
           </>
         )}
+        <div className="actions">
+          {path === 'won'
+            ? <button className="btn primary" onClick={() => setPath('notnow')}>{story.ui.otherPath}: {notnow.label} →</button>
+            : <NextLink from={s.id} />}
+        </div>
       </div>
 
       <div className="panel">

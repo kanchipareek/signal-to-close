@@ -1194,7 +1194,11 @@
     },
     "prev": "Back",
     "next": "Next",
-    "keys": "← → to move"
+    "keys": "← → to move",
+    "nextSeat": "Next seat",
+    "nextTouch": "Next touch",
+    "otherPath": "See the other path",
+    "backToStart": "Back to the start"
   },
   "storyboard": {
     "start": "Full-width moment. Big outcome headline, mini timeline 21 Oct to 24 Jan, one button.",

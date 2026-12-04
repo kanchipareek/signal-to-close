@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Badge, Src, PanelHead } from '../lib.jsx';
+import story from '../story.json';
+import { Badge, Src, PanelHead, NextLink } from '../lib.jsx';
 
 const lineClass = (inv) => (inv === 'Decides' ? 'decides' : inv === 'Can block' ? 'blocks' : 'influences');
 
@@ -7,6 +8,8 @@ export default function BuyingGroup({ s }) {
   const [sel, setSel] = useState('ctdo');
   const all = [s.center, ...s.seats];
   const seat = all.find((x) => x.id === sel);
+  const idx = all.findIndex((x) => x.id === sel);
+  const nextSeat = all[idx + 1];
 
   return (
     <div className="art-stack">
@@ -39,6 +42,11 @@ export default function BuyingGroup({ s }) {
             <li key={l.k}><i className={`swatch-line ${lineClass(l.k)}`} />{l.k}: {l.v}</li>
           ))}
         </ul>
+        <div className="actions">
+          {nextSeat
+            ? <button className="btn primary" onClick={() => setSel(nextSeat.id)}>{story.ui.nextSeat}: {nextSeat.title} →</button>
+            : <NextLink from={s.id} />}
+        </div>
       </div>
 
       <div className="panel seat-detail" aria-live="polite">

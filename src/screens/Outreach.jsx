@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Badge, Src, PanelHead } from '../lib.jsx';
+import story from '../story.json';
+import { Badge, Src, PanelHead, NextLink } from '../lib.jsx';
 
 // Screen 6: the sequence, seen two ways. Seller sees tasks, drafts and why each line is there.
 // Buyer sees only the message that lands. Nothing is ever sent.
@@ -26,6 +27,7 @@ export default function Outreach({ s }) {
   const [sel, setSel] = useState('t2');
   const [bounced, setBounced] = useState(false);
   const t = s.touches.find((x) => x.id === sel);
+  const nextT = s.touches[s.touches.findIndex((x) => x.id === sel) + 1];
   const bounceTouch = s.touches.find((x) => x.bounceable);
   const isBounced = (x) => bounced && x.id === bounceTouch.id;
   const status = (x) => (isBounced(x) ? 'Bounce' : x.sellerOnly ? 'Task' : 'Preview');
@@ -54,6 +56,11 @@ export default function Outreach({ s }) {
             </li>
           ))}
         </ol>
+        <div className="actions">
+          {nextT
+            ? <button className="btn primary" onClick={() => setSel(nextT.id)}>{story.ui.nextTouch}: {nextT.date} →</button>
+            : <NextLink from={s.id} />}
+        </div>
       </div>
 
       <div className="panel" aria-live="polite">

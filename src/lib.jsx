@@ -89,3 +89,11 @@ export function PanelHead({ title, children }) {
     </div>
   );
 }
+
+// The primary action once a screen has made its point: go to the next screen.
+export function NextLink({ from }) {
+  const i = story.screens.findIndex((x) => x.id === from);
+  const n = story.screens[i + 1];
+  if (!n) return null;
+  return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {n.eyebrow} ↓</a>;
+}

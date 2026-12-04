@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, Src, PanelHead, scoreSignal, fmt } from '../lib.jsx';
+import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink } from '../lib.jsx';
 
 function ScoreCard({ sig, s, asOf, live }) {
   const r = scoreSignal(sig, asOf);
@@ -87,9 +87,10 @@ export default function Signal({ s }) {
           </>
         )}
         <div className="actions">
-          <button className="btn break" onClick={() => setBroken(!broken)}>
+          <button className={broken ? 'btn break' : 'btn primary'} onClick={() => setBroken(!broken)}>
             {broken ? s.breakIt.undo : s.breakIt.button}
           </button>
+          {broken && <NextLink from={s.id} />}
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, Rich, Src, PanelHead } from '../lib.jsx';
+import { Badge, Rich, Src, PanelHead, NextLink } from '../lib.jsx';
 
 export default function Icp({ s }) {
   const [applied, setApplied] = useState(1);
@@ -51,11 +51,11 @@ export default function Icp({ s }) {
         </ol>
 
         <div className="actions">
-          {!done && (
+          {!done ? (
             <button className="btn primary" onClick={() => setApplied(applied + 1)}>
               Add filter: {nextF.label}
             </button>
-          )}
+          ) : <NextLink from={s.id} />}
           {applied > 1 && <button className="btn" onClick={() => setApplied(1)}>Start over</button>}
         </div>
         <p className="fine">{s.countsNote}</p>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import story from '../story.json';
-import { Badge, PanelHead } from '../lib.jsx';
+import { Badge, PanelHead, NextLink } from '../lib.jsx';
 
 const STAMP = story.screens.find((x) => x.id === 'outreach').previewStamp;
 
@@ -47,6 +47,11 @@ export default function Event({ s }) {
           <div><dt>Next step</dt><dd>{br.next}</dd></div>
           <div><dt>CRM change</dt><dd>{br.crm}</dd></div>
         </dl>
+        <div className="actions">
+          {b === keys[0]
+            ? <button className="btn primary" onClick={() => setB(keys[1])}>{story.ui.otherPath}: {s.branches[keys[1]].label} →</button>
+            : <NextLink from={s.id} />}
+        </div>
       </div>
     </div>
   );

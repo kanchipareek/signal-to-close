@@ -1,5 +1,5 @@
 import React from 'react';
-import { PanelHead } from '../lib.jsx';
+import { PanelHead, NextLink } from '../lib.jsx';
 
 // Screen 1: the same week, two ways. Rows are paired so each line compares like with like.
 export default function BeforeAfter({ s }) {
@@ -22,6 +22,7 @@ export default function BeforeAfter({ s }) {
           ))}
         </div>
         <p className="fine">{s.note}</p>
+        <div className="actions"><NextLink from={s.id} /></div>
       </div>
     </div>
   );

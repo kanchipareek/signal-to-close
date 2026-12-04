@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, PanelHead } from '../lib.jsx';
+import { Badge, PanelHead, NextLink } from '../lib.jsx';
 
 // Screen 8: the viewer plays the buyer. Each reaction moves the score by a written rule,
 // and the score band tells the seller what to do next.
@@ -12,6 +12,10 @@ export default function Engagement({ s }) {
   const band = bandOf(score);
   const last = hist[hist.length - 1];
 
+  const top = s.bands[s.bands.length - 1];
+  const ready = score >= top.min;
+  // The story's main line: the buyer books the meeting. Until the account is sales-ready, that is the primary action.
+  const lead = s.reactions.reduce((a, r) => (r.delta > a.delta ? r : a));
   const react = (r) => setHist([...hist, { r, before: score, after: clamp(score + r.delta) }]);
 
   return (
@@ -40,13 +44,16 @@ export default function Engagement({ s }) {
         <div className="eyebrow why-head">You are the buyer</div>
         <div className="reactions">
           {s.reactions.map((r) => (
-            <button key={r.id} className="btn" onClick={() => react(r)}>
+            <button key={r.id} className={!ready && r.id === lead.id ? 'btn primary' : 'btn'} onClick={() => react(r)}>
               {r.label}<span className="mono delta-tag">{r.delta > 0 ? `+${r.delta}` : r.delta}</span>
             </button>
           ))}
         </div>
         {hist.length > 0 && (
-          <div className="actions"><button className="btn break" onClick={() => setHist([])}>Reset to {s.startScore}</button></div>
+          <div className="actions">
+            {ready && <NextLink from={s.id} />}
+            <button className="btn break" onClick={() => setHist([])}>Reset to {s.startScore}</button>
+          </div>
         )}
       </div>
 

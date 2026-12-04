@@ -824,3 +824,7 @@ stripLabels:
 prev: Back
 next: Next
 keys: ← → to move
+nextSeat: Next seat
+nextTouch: Next touch
+otherPath: See the other path
+backToStart: Back to the start

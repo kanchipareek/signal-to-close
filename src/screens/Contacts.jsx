@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import story from '../story.json';
-import { Badge, Src, PanelHead, scoreSignal, fmt } from '../lib.jsx';
+import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink } from '../lib.jsx';
 
 export default function Contacts({ s }) {
   const [step, setStep] = useState(0); // 0 = nothing run yet, 1..5 = steps done
@@ -32,9 +32,9 @@ export default function Contacts({ s }) {
           ))}
         </ol>
         <div className="actions">
-          {step < s.steps.length && (
+          {step < s.steps.length ? (
             <button className="btn primary" onClick={() => setStep(step + 1)}>Run step {step + 1}: {s.steps[step].label}</button>
-          )}
+          ) : <NextLink from={s.id} />}
           {step > 0 && <button className="btn" onClick={() => { setStep(0); setBroken(false); }}>Start over</button>}
         </div>
       </div>
