@@ -13,9 +13,10 @@ import Event from './screens/Event.jsx';
 import Engagement from './screens/Engagement.jsx';
 import Close from './screens/Close.jsx';
 import Final from './screens/Final.jsx';
+import Journey from './screens/Journey.jsx';
 
 const FULL = { start: Start };
-const BUILT = { 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts,
+const BUILT = { journey: Journey, 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts,
   outreach: Outreach, event: Event, engagement: Engagement, close: Close, 'whats-real': Final };
 const { meta, rail, screens, ui, glossary, sources, assumptions } = story;
 const readHash = () => (window.location.hash || '').replace('#', '');

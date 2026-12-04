@@ -47,15 +47,115 @@ howTo: Scroll to follow the account. The line at the top shows where you are, an
 strip:
   happened: Nothing yet. This is the outcome, shown first.
   acted: No one. You are about to follow the account from the start.
-  next: The same week done two ways: by hand, and with a connected system.
+  next: The whole journey on one page: eight steps, who acts at each, and what each side sees.
 
 
-## Screen 1 · Why bother
+## Screen 1 · The whole journey
+
+eyebrow: The whole journey
+title: Eight steps, one account. Who acts at each.
+body:
+  - Read this page and you have the whole story. Each step below opens into its own screen with the detail.
+steps:
+  -
+    to: icp
+    when: Before any signal
+    does: Four filters narrow the market to specialty retailers with a large store workforce. Tractor Supply fits all four.
+    who:
+      - Marketing
+      - Sales leadership
+      - System
+    seller: A short list of accounts worth watching.
+    piece: Fit rules
+  -
+    to: signal
+    when: 21 Oct
+    does: A press release names a new CTDO. The system scores it, assigns an owner and starts a 90-day clock from 26 Oct.
+    who:
+      - System
+      - Account executive
+    seller: A task: map the buying group by 27 Oct.
+    piece: Signal scoring
+  -
+    to: buying-group
+    when: 27 Oct
+    does: One public name, seven seats around it. Each seat gets a reason to care and something to see.
+    who:
+      - Account executive
+      - Solution architect
+    seller: Which seats to source first: the problem owner and the approver.
+    piece: Account map
+  -
+    to: contacts
+    when: 29 Oct
+    does: Three records come in and each is checked. A duplicate is merged. Two clean contacts land in the CRM with a why-now.
+    who:
+      - System
+      - Account executive
+    seller: First touch due 3 Nov.
+    piece: Verification and CRM
+  -
+    to: outreach
+    when: 3 Nov to 3 Dec
+    does: Four touches to three seats. The system drafts each with a stated reason, and a person edits it.
+    who:
+      - System
+      - Account executive
+    seller: The next touch and the clock.
+    buyer: One short message at a time.
+    piece: Sequencer
+  -
+    to: event
+    when: 11 Jan
+    does: An invite to NRF becomes a meeting on day 77 of 90.
+    who:
+      - Account executive
+      - Solution architect
+      - Buyer
+    seller: Log the meeting and send the recap.
+    buyer: A recap within two days.
+    piece: Event follow-up
+  -
+    to: engagement
+    when: Every reaction
+    does: Each thing the buyer does moves the account's score and changes the seller's next task.
+    who:
+      - Buyer
+      - System
+      - Account executive
+    seller: The next step for that reaction.
+    buyer: A response that matches what they did.
+    piece: Engagement scoring
+  -
+    to: close
+    when: 21 Jan
+    does: The deal moves to a pilot proposal. Or "not now" becomes nurture with a date to come back.
+    who:
+      - Account executive
+      - Marketing
+      - System
+    seller: A proposal to write, or a date to return.
+    buyer: A proposal, or one useful note a month.
+    piece: Pipeline and nurture
+nothing: Nothing yet
+cols:
+  step: Step
+  does: What happens and who acts
+  seller: Seller sees
+  buyer: Buyer sees
+note: The buyer sees nothing for the first four steps. The work happens before the first message. The grey tag under each step is the kind of tool doing that job, not a named product  [ASSUMED: Kinds of tool, not products].
+strip:
+  happened: 
+  acted: 
+  next: Why it's worth doing: the same week, by hand and with a connected system.
+
+
+## Screen 2 · Why bother
 
 eyebrow: Why bother
 title: The same week, two ways.
 body:
-  - Deals run around $250,000  [ASSUMED: $250k deal size] and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to.
+  - Deals average about $250,000 and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to.
 left:
   label: Done by hand
   lines:
@@ -82,7 +182,7 @@ rowLabels:
   - Timing
 
 
-## Screen 2 · 01 · ICP
+## Screen 3 · 01 · ICP
 
 storyDateLabel: Set before any signal
 eyebrow: 01 · ICP
@@ -132,7 +232,7 @@ strip:
   next: The trigger fires: a press release on 21 Oct.
 
 
-## Screen 3 · 02 · Signal
+## Screen 4 · 02 · Signal
 
 eyebrow: 02 · Signal
 title: 21 Oct. The signal fires.
@@ -192,7 +292,7 @@ strip:
   next: Seller sees a task: map the buying group by Tue 27 Oct. Buyer sees nothing yet.
 
 
-## Screen 4 · 03 · Buying group
+## Screen 5 · 03 · Buying group
 
 eyebrow: 03 · Buying group
 title: One name is public. The rest are seats.
@@ -261,7 +361,7 @@ strip:
   next: Seller sees: source contacts for the problem owner and the approver first.
 
 
-## Screen 5 · 04 · Contacts
+## Screen 6 · 04 · Contacts
 
 eyebrow: 04 · Contacts
 title: Source, check, clean. Then it lands in the CRM.
@@ -400,7 +500,7 @@ strip:
   next: Seller sees: first touch due Tue 3 Nov. Buyer still sees nothing.
 
 
-## Screen 6 · 05 · Outreach
+## Screen 7 · 05 · Outreach
 
 eyebrow: 05 · Outreach
 title: Four touches. Each one has a reason.
@@ -536,7 +636,7 @@ strip:
   next: Buyer sees one short message at a time. Seller sees the next task and the clock.
 
 
-## Screen 7 · 06 · Event
+## Screen 8 · 06 · Event
 
 eyebrow: 06 · Event
 title: NRF, 11 Jan. Inside the window.
@@ -597,7 +697,7 @@ strip:
   next: Buyer gets a recap within two days. Seller logs the meeting and the next step.
 
 
-## Screen 8 · 07 · Engagement
+## Screen 9 · 07 · Engagement
 
 eyebrow: 07 · Engagement
 title: You are the buyer. React.
@@ -646,7 +746,7 @@ strip:
   next: The account closes into a deal, or goes to nurture and waits for the next signal.
 
 
-## Screen 9 · 08 · Close or retarget
+## Screen 10 · 08 · Close or retarget
 
 eyebrow: 08 · Close or retarget
 title: Won, or not now. Both are handled.
@@ -658,7 +758,7 @@ won:
   label: Won path
   deal: Tractor Supply · Store associate assistant, pilot
   value: $250,000
-  ASSUMED: $250k deal size
+  ASSUMED: $250k for this pilot
   stages:
     -
       label: Discovery
@@ -713,7 +813,7 @@ strip:
   next: What in this demo is real, what is sample data, and what to confirm with Tractor Supply.
 
 
-## Screen 10 · The fine print, up front
+## Screen 11 · The fine print, up front
 
 eyebrow: The fine print, up front
 title: What's real, simulated and assumed.
@@ -750,7 +850,7 @@ confirmSeller:
   - Whether Grid Dynamics is at NRF 2027.
   - Whether Grid Dynamics has any existing relationship with Tractor Supply.
   - What CRM and tools Grid Dynamics' sellers use.
-  - Whether $250k is the right deal size for a pilot like this.
+  - Whether a first pilot like this would land near the $250k average deal, or start smaller.
 strip:
   happened: You followed one account from the first signal to a deal, or a date to come back.
   acted: System, account executive, solution architect, marketing, and you as the buyer.
@@ -775,10 +875,11 @@ strip:
 - **NRF meeting**: The meeting on 11 Jan is part of the sample story. It has not happened.
 - **Buying-group seats**: Titles only, based on who usually joins a decision like this. Confirm the real people and roles with Tractor Supply.
 - **Scoring rules**: The weights and thresholds are example rules. A real team would tune them on its own won and lost deals.
-- **$250k deal size**: This is the average deal size in the brief, not a quote for this account.
+- **$250k for this pilot**: $250k is the average deal in the starting profile. Whether a store associate pilot at Tractor Supply would land near it is a guess.
 - **Associate pain point**: That associates struggle with changing products, promos and policies is our hypothesis. Confirm what associates use today.
 - **Future SAP update**: A hypothetical future signal. Nothing has been announced.
 - **No existing relationship**: No public relationship between Grid Dynamics and Tractor Supply was found. The story treats it as a cold account.
+- **Kinds of tool, not products**: Which CRM, sequencer, enrichment and scoring tools Grid Dynamics' sellers use today.
 
 
 ## Sources

@@ -583,3 +583,29 @@ body { background: transparent; }
 .drawer { box-shadow: -24px 0 48px -24px rgba(16, 24, 40, .25); }
 .alert { background: #F3F4F6; }
 .btn.primary .delta-tag { color: rgba(255, 255, 255, .85); }
+
+/* ---------- Journey: the whole story on one page ---------- */
+.jr { font-size: 13px; line-height: 19px; }
+.jr-row { display: grid; grid-template-columns: 148px minmax(0, 1fr) 150px 140px; gap: 20px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.jr-head { padding: 0 0 8px; border-top: 0; color: var(--text-2); font-size: 12px; }
+.jr-step { display: flex; flex-direction: column; gap: 3px; }
+.jr-step a { font-weight: 600; color: var(--head); text-decoration: none; }
+.jr-step a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.jr-n { color: var(--accent-text); margin-right: 8px; font-size: 12px; }
+.jr-when { color: var(--text-2); }
+.jr-piece { align-self: flex-start; margin-top: 4px; font-size: 11px; line-height: 18px; padding: 0 7px; border-radius: 4px; background: #EEF0F3; color: var(--text-2); }
+.jr-does { color: var(--text); }
+.jr-who { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.who-chip { font-size: 11px; line-height: 18px; padding: 0 7px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); background: #fff; }
+.who-chip.buyer { border-color: var(--accent); color: var(--accent-text); }
+.jr-side { color: var(--text); }
+.jr-side.none { color: var(--text-2); }
+.jr-m { display: none; }
+@media (max-width: 760px) {
+  .jr-head { display: none; }
+  .jr-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+  .jr-step { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .jr-piece { margin-top: 0; }
+  .jr-m { display: block; font-size: 12px; color: var(--text-2); }
+  .jr-side { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+}
