@@ -266,7 +266,7 @@ strip:
 eyebrow: 04 · Contacts
 title: Source, check, clean. Then it lands in the CRM.
 body:
-  - It is only useful if what goes in is right. So every contact passes the same checks before it lands.
+  - The CRM is only useful if what goes in is right. So every contact passes the same checks before it lands.
   - Run the steps. Watch the change log below: new lines are highlighted.
 terms:
   - crm
@@ -423,7 +423,7 @@ touches:
     channel: LinkedIn
     to: Fahim Siddiqui
     toRole: EVP, CTDO
-    body: Fahim, congratulations on joining Tractor Supply. I work with specialty retailers on what store teams use day to day, and would love to show you what we built for Mattress Firm once you're settled in.
+    body: Congratulations on joining Tractor Supply, Fahim. I work with specialty retailers on what store teams use day to day, and your Home Depot run makes this one worth following.
     why:
       -
         text: No pitch in the first touch to a new executive.
@@ -523,7 +523,7 @@ breakIt:
   fixer: Fixed by: the account executive, within 2 working days.
 strip:
   happened: Four touches to three seats over a month, each with a stated reason.
-  acted: The system drafted. The account executive edited and sent each one.
+  acted: The system drafted. The account executive edited each one.
   next: Buyer sees one short message at a time. Seller sees the next task and the clock.
 
 
