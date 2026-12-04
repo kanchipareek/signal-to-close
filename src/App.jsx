@@ -32,7 +32,7 @@ function useHash() {
   return h;
 }
 
-const THEME_KEY = 'stc-theme';
+const THEME_KEY = 'stc-theme-2'; // renamed so earlier saved choices reset: everyone starts on dark
 const root = document.documentElement;
 // Dark by default. The viewer can flip to light; the choice is remembered on this device.
 // The theme lives on our own attribute (data-stc), never on color-scheme or data-theme, which a host page can set.
