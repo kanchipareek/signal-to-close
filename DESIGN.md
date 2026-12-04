@@ -9,16 +9,15 @@ stages (`01 ICP`, `02 Signal` ...). No tab bar, no back/next footer.
 
 Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
 
-## Type: exactly three styles
+## Type: two typefaces, Linear-style
 
-| Style                | Face               | Used for                                             |
-|----------------------|--------------------|------------------------------------------------------|
-| Headline             | **Fraunces** 500   | h1, h2, h3 and the masthead. Nothing else.           |
-| Body                 | **Inter** 400–600  | Story text (18px / 1.6), figure text (13px), buttons |
-| Data and labels      | **JetBrains Mono** | Numbers, dates, code, terminal output, every label   |
+| Style            | Face                    | Used for                                                     |
+|------------------|-------------------------|--------------------------------------------------------------|
+| Everything       | **Inter** 400 / 500 / 600 | Headlines (600, -0.02em, 40–48px desktop), body (18px / 1.6), figure text (13px), buttons |
+| Numbers and labels | **JetBrains Mono**    | Numbers, code, terminal output, tiny labels                  |
 
-- Labels: 11px, uppercase, tracked 0.08em, secondary color. One treatment everywhere.
-- Status labels (WORKING / SIMULATED / ASSUMED) use the same mono label style.
+- No serif anywhere. No third face.
+- Tiny labels: 11px, uppercase, tracked 0.08em, secondary grey. One treatment everywhere.
 
 ## Figure density (Linear)
 
@@ -27,28 +26,30 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 - Tables never look like HTML tables: no browser borders, no bold header cells, left-aligned labels.
 - Every number in a figure is mono.
 
-## Color: one accent, everything else neutral
+## Color: dark, one accent, everything else neutral
 
-| Role               | Value     |
-|--------------------|-----------|
-| Background         | `#FAF9F7` |
-| Surface (figures)  | `#FFFFFF` |
-| Text               | `#1A1A1A` |
-| Secondary text     | `#6B6B66` |
-| Borders, dividers  | `#E5E2DC` (always 1px solid) |
-| Accent             | `#5E6AD2` |
-| Terminal block     | `#0D0E12` |
+| Role                    | Value                      |
+|-------------------------|----------------------------|
+| Background              | `#0D0E12`                  |
+| Headlines               | `#FFFFFF` (the only pure white) |
+| Body text               | `#E6E6E6`                  |
+| Secondary text          | `#8E8E8E` (neutral grey, no purple cast) |
+| Borders and hairlines   | white at 8% opacity        |
+| Cards                   | white at 4% fill           |
+| Map seats, drawer       | `#1D1E22` (opaque, so lines don't show through) |
+| Accent                  | `#5E6AD2`                  |
+| Terminal block          | `#0D0E12`, unchanged       |
 
 - The accent is for **interactive elements and key stats only**: buttons, links, source links, the
-  selected seat, the "you are here" marker, the signal clock, headline numbers. Nothing else gets a color.
-- No gradients, no shadows, no glassmorphism, no emoji as icons, no decorative icons.
+  selected seat, the progress line, the signal clock, headline numbers. Nothing else gets a color.
+- No `#000` anywhere. No gradients, no shadows, no glassmorphism, no emoji, no decorative icons.
 - Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
 ## Labels: told apart by shape, not color
 
 | Label      | Meaning                                  | Look                                   |
 |------------|------------------------------------------|----------------------------------------|
-| Working    | It actually runs in this app             | Solid dark fill                        |
+| Working    | It actually runs in this app             | Solid light fill, dark text            |
 | Simulated  | Sample data acting like the real thing   | Dashed outline                         |
 | Assumed    | A reasonable guess that needs confirming | Grey hatch, solid outline, "?" opens what to confirm |
 | source     | A public fact                            | Accent text link, opens the sources drawer |
@@ -56,7 +57,7 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 ## Layout
 
 - Text column max 680px, centered. Figures may run to 880px. Sections are 160px apart.
-- The figure is one framed block: 1px `#E5E2DC` border, 8px radius, white surface. Sections inside it
+- The figure is one framed block: 1px hairline border (white 8%), 8px radius, white 4% fill. Sections inside it
   are separated by 1px dividers, not nested cards.
 - The signal clock sits inline at the top of each stage section.
 - The CRM change log is a dark terminal block.
