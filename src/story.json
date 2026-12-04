@@ -801,11 +801,11 @@
           "id": "t1",
           "date": "Tue 3 Nov",
           "day": 8,
-          "channel": "InMail",
+          "channel": "LinkedIn",
           "to": "Fahim Siddiqui",
           "toRole": "EVP, CTDO",
           "subject": null,
-          "body": "Hi Fahim - congrats on the Tractor Supply move. I work with specialty retailers on what store teams actually use day to day, and given your Home Depot run I'm curious how you're thinking about store tech in the first 90 days. No pitch, always useful to hear how a new CTO reads the room. Good luck with the first 100.",
+          "body": "Hi Fahim - congrats on the move. Given your Home Depot run, curious how you're thinking about store tech in the first 90 days. No pitch, promise.",
           "why": [
             {
               "text": "No pitch in the first touch to a new executive.",
@@ -815,7 +815,7 @@
             {
               "text": "Named EVP, CTDO on 21 Oct, started 26 Oct",
               "src": "tsco-pr",
-              "match": "congrats on the Tractor Supply move"
+              "match": "congrats on the move"
             },
             {
               "text": "EVP and CIO at The Home Depot, 2022 to 2025",
@@ -824,8 +824,7 @@
             },
             {
               "text": "Specialty retailers: Grid Dynamics' retail growth is \"driven by increased demand from specialty retailers\"",
-              "src": "grid-q3",
-              "match": "specialty retailers"
+              "src": "grid-q3"
             }
           ]
         },
