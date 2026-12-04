@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import story from './story.json';
 
 export const DrawerCtx = createContext(() => {});
@@ -108,4 +108,54 @@ export function NextLink({ from }) {
   const n = story.screens[i + 1];
   if (!n) return null;
   return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {screenName(n)} ↓</a>;
+}
+
+// ---------- motion ----------
+export const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// True once the element has been on screen. Without IntersectionObserver it is true at once.
+export function useSeen(ref, threshold = 0.3) {
+  const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined');
+  useEffect(() => {
+    if (seen || !ref.current) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [seen, ref, threshold]);
+  return seen;
+}
+
+// A number that counts up from zero the first time it is seen, then glides to each new value.
+export function useCountUp(value, ref, ms = 900) {
+  const seen = useSeen(ref);
+  const [n, setN] = useState(() => (reducedMotion() ? value : 0));
+  const cur = useRef(n);
+  useEffect(() => {
+    if (!seen) return undefined;
+    if (reducedMotion()) { cur.current = value; setN(value); return undefined; }
+    const from = cur.current;
+    const dur = from === 0 ? ms : 420;
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const v = from + (value - from) * (1 - (1 - k) ** 3);
+      cur.current = v; setN(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, seen, ms]);
+  return n;
+}
+
+// The animated figure is for the eye; screen readers get the real value once.
+export function CountUp({ value, format = (x) => String(x), className }) {
+  const ref = useRef(null);
+  const n = useCountUp(value, ref);
+  return (
+    <span ref={ref} className={className}>
+      <span aria-hidden="true">{format(Math.round(n))}</span><span className="sr-only">{format(value)}</span>
+    </span>
+  );
 }

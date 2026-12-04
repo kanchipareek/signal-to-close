@@ -25,9 +25,12 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
 
 ## Color: both themes, same idea
 
+Depth comes from layering, not decoration: the page is one step darker than the panels in both themes, panels
+carry a soft shadow, and a faint blue and magenta wash sits behind the top of the page.
+
 | Role                     | Light       | Dark        |
 |--------------------------|-------------|-------------|
-| Ground                   | `#FFFFFF`   | `#070F26`   |
+| Ground                   | `#F3F5F9` + soft wash at the top | `#070F26` + soft wash |
 | Panels                   | `#FFFFFF` + 1px line | `#0D1833` + 1px line |
 | Ink (headlines, strong)  | `#0B1430`   | `#F2F4FA`   |
 | Content text             | `#1B2337`   | `#DCE1EE`   |
@@ -59,7 +62,9 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
 - Content up to 1400px with `max(4vw, 16px)` gutters. Story column 380px, product screen takes the rest.
 - Below 1180px the story stacks above the screen. Below 760px the band slims: dots only, current step named.
 - The journey and the fine-print screens are wide tables, so they stack (story above, table full width).
-- "What happens / who acts / what each side sees next" lives in the journey table, once, for every step.
+- "What happens / who acts / what each side sees next" lives in the journey swimlanes, once, for every step:
+  steps across, people down, a filled dot where someone acts, an open dot where the buyer only receives,
+  and a Today line. Picking a step opens what the seller and the buyer each see.
   Each step repeats only "Who acts", as one line under its story. The buyer view shows what the buyer sees.
 - The CRM change log is a dark terminal block in both themes.
 
@@ -94,6 +99,12 @@ today are "what the system would have done by now"; steps after are the plan.
 
 ## Motion
 
+- Sections rise and fade in once as they reach the screen (story first, product screen 120ms later). Anything on
+  screen at load, or landed on by a deep link, is never hidden. The state is a `data-reveal` attribute, not a
+  class, because React rewrites `className` when the active step changes.
+- Scores, counts and the deal value count up the first time they are seen, then glide to each new value; the
+  bars fill with them. The real value is always in the page for screen readers.
+- The start timeline draws its 90-day bar, then drops in the Today line.
 - The token slides between stations and the clock bar fills; hover states on buttons, seats and rows.
 - `prefers-reduced-motion`: everything instant. No parallax, no scroll-jacking.
 

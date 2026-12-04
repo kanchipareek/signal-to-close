@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, Rich, Src, PanelHead, NextLink } from '../lib.jsx';
+import { Badge, Rich, Src, PanelHead, NextLink, CountUp } from '../lib.jsx';
 
 export default function Icp({ s }) {
   const [applied, setApplied] = useState(1);
@@ -25,7 +25,7 @@ export default function Icp({ s }) {
         </PanelHead>
 
         <div className="count-row" aria-live="polite">
-          <span className="count mono">{current.count.toLocaleString('en-US')}</span>
+          <CountUp className="count mono" value={current.count} format={(x) => x.toLocaleString('en-US')} />
           <span className="count-label">{current.count === 1 ? 'account fits all four' : 'accounts left'}</span>
         </div>
 

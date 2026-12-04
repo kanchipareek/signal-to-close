@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import story from '../story.json';
-import { Badge, PanelHead, daysBetween, clockState, NextLink } from '../lib.jsx';
+import { Badge, PanelHead, daysBetween, clockState, NextLink, CountUp } from '../lib.jsx';
 
 // Screen 9: won, or not now. Both paths are handled; the measures are calculated from the story dates.
 function Measure({ m }) {
@@ -34,7 +34,9 @@ export default function Close({ s }) {
             </PanelHead>
             <h3>{won.deal}</h3>
             <div className="deal-value">
-              <span className="mono">{won.value}</span>
+              {/^\$[\d,]+$/.test(won.value)
+                ? <CountUp className="mono" value={Number(won.value.replace(/\D/g, ''))} format={(x) => `$${x.toLocaleString('en-US')}`} />
+                : <span className="mono">{won.value}</span>}
               <Badge kind="assumed" id={won.valueAssumed} label="Profile average, not a quote" />
             </div>
             <ol className="stages">

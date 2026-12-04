@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import story from './story.json';
-import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer, daysBetween, todayISO } from './lib.jsx';
+import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer, daysBetween, todayISO, reducedMotion } from './lib.jsx';
 import BuyerInbox from './screens/BuyerInbox.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
@@ -356,6 +356,24 @@ export default function App() {
   const [presenting, setPresenting] = useState(false);
   useEffect(() => { document.documentElement.classList.toggle('presenting', presenting); }, [presenting]);
   useEffect(() => { document.documentElement.dataset.lens = lens; }, [lens]);
+
+  // Sections fade and rise into place as they come on screen, once each. Anything on screen at load is
+  // never hidden, so the first view, deep links and screenshots always show finished content.
+  useEffect(() => {
+    if (reducedMotion() || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.dataset.reveal = 'in'; io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.04 });
+    const t0 = setTimeout(() => {
+      document.querySelectorAll('section.screen').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) return;
+        el.dataset.reveal = 'wait'; // a data attribute, because React rewrites className when the active step changes
+        io.observe(el);
+      });
+    }, 60);
+    return () => { clearTimeout(t0); io.disconnect(); };
+  }, []);
 
   // Deep links (#signal, #buying-group ...) scroll to that section on load.
   useEffect(() => {

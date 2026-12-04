@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Badge, PanelHead, NextLink } from '../lib.jsx';
+import React, { useRef, useState } from 'react';
+import { Badge, PanelHead, NextLink, useCountUp } from '../lib.jsx';
 
 // Screen 8: the viewer plays the buyer. Each reaction moves the score by a written rule,
 // and the score band tells the seller what to do next.
@@ -11,6 +11,8 @@ export default function Engagement({ s }) {
   const bandOf = (n) => [...s.bands].reverse().find((b) => n >= b.min);
   const band = bandOf(score);
   const last = hist[hist.length - 1];
+  const meter = useRef(null);
+  const shown = useCountUp(score, meter);
 
   const top = s.bands[s.bands.length - 1];
   const ready = score >= top.min;
@@ -26,15 +28,15 @@ export default function Engagement({ s }) {
           <Badge kind="simulated" label="Scores simulated" />
           <Badge kind="assumed" id="weights" label="Weights assumed" />
         </PanelHead>
-        <div className="eng-top" aria-live="polite">
-          <span className="mono eng-score">{score}</span>
+        <div className="eng-top" aria-live="polite" ref={meter}>
+          <span className="mono eng-score"><span aria-hidden="true">{Math.round(shown)}</span><span className="sr-only">{score}</span></span>
           <span className="eng-band">
             <span className="mono eng-band-label">{band.label}</span>
             <span>{band.action}</span>
           </span>
         </div>
         <div className="eng-bar" role="img" aria-label={`Score ${score} of 100, band ${band.label}`}>
-          <i className="fill" style={{ width: `${score}%` }} />
+          <i className="fill" style={{ width: `${shown}%` }} />
           {s.bands.filter((b) => b.min > 0).map((b) => (
             <span key={b.min} className="eng-tick" style={{ left: `${b.min}%` }}><span className="mono">{b.min}</span></span>
           ))}

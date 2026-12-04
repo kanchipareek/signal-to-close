@@ -1,23 +1,25 @@
-import React, { useState } from 'react';
-import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink, addDays, daysBetween, todayISO } from '../lib.jsx';
+import React, { useRef, useState } from 'react';
+import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink, addDays, daysBetween, todayISO, useCountUp } from '../lib.jsx';
 
 function ScoreCard({ sig, s, asOf, live }) {
   const r = scoreSignal(sig, asOf);
   const passes = r.total >= s.threshold && !r.stale;
+  const ref = useRef(null);
+  const shown = useCountUp(r.total, ref);
   return (
-    <div className={`score-card ${r.stale ? 'stale' : ''} ${live ? 'live' : ''}`}>
+    <div ref={ref} className={`score-card ${r.stale ? 'stale' : ''} ${live ? 'live' : ''}`}>
       <div className="score-top">
         <div>
           <div className="eyebrow">{sig.label}</div>
           <div className="mono small">Dated {fmt(sig.date, true)} · {r.age} days old on {fmt(asOf)} <Src id={sig.src} /></div>
         </div>
         <div className="score-total">
-          <span className="mono big">{r.total}</span>
+          <span className="mono big"><span aria-hidden="true">{Math.round(shown)}</span><span className="sr-only">{r.total}</span></span>
           <span className="mono small">/ 100</span>
         </div>
       </div>
       <div className="meter" role="img" aria-label={`Score ${r.total} out of 100, threshold ${s.threshold}`}>
-        <i className="fill" style={{ width: `${r.total}%` }} />
+        <i className="fill" style={{ width: `${shown}%` }} />
         <i className="threshold" style={{ left: `${s.threshold}%` }} />
       </div>
       <table className="factors">

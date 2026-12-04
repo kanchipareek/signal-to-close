@@ -58,7 +58,7 @@ scaleNote: Drawn to scale. The bar under the axis is the 90-day window after the
 eyebrow: The whole journey
 title: Eight steps, one account. Who acts at each.
 body:
-  - Read this page and you have the whole story. Each step below opens into its own screen with the detail.
+  - Steps run across, the people who act run down. Pick a step to see what the seller and the buyer each see. The buyer's lane stays empty for the first four steps: the work happens before the first message.
 steps:
   -
     to: icp
@@ -143,15 +143,26 @@ steps:
 nothing: Nothing yet
 cols:
   step: Step
-  does: What happens and who acts
+  does: What happens
   seller: Seller sees
   buyer: Buyer sees
-note: The buyer sees nothing for the first four steps. The work happens before the first message. The grey tag under each step is the kind of tool doing that job, not a named product  [ASSUMED: Kinds of tool, not products].
+note: The grey tag on each step is the kind of tool doing that job, not a named product  [ASSUMED: Kinds of tool, not products].
 strip:
   happened: 
   acted: 
   next: Why it's worth doing: the same week, by hand and with a connected system.
 layout: stack
+lanes:
+  - Marketing
+  - Sales leadership
+  - Account executive
+  - Solution architect
+  - System
+  - Buyer
+keyActs: Acts at this step
+keyGets: Receives something, does nothing yet
+open: Open this step
+nextStep: Next step
 
 
 ## Screen 2 · Why bother
