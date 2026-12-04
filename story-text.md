@@ -543,17 +543,18 @@ touches:
   -
     date: Tue 3 Nov
     day: 8
-    channel: LinkedIn
+    channel: InMail
     to: Fahim Siddiqui
     toRole: EVP, CTDO
-    body: Congratulations on joining Tractor Supply, Fahim. I work with specialty retailers on what store teams use day to day, and your Home Depot run makes this one worth following.
+    body: Hi Fahim - congrats on the Tractor Supply move. I work with specialty retailers on what store teams actually use day to day, and given your Home Depot run I'm curious how you're thinking about store tech in the first 90 days. No pitch, always useful to hear how a new CTO reads the room. Good luck with the first 100.
     why:
       -
         text: No pitch in the first touch to a new executive.
+        match: No pitch
       -
         text: Named EVP, CTDO on 21 Oct, started 26 Oct
         source: Tractor Supply newsroom
-        match: Congratulations on joining Tractor Supply
+        match: congrats on the Tractor Supply move
       -
         text: EVP and CIO at The Home Depot, 2022 to 2025
         source: Tractor Supply newsroom
@@ -568,23 +569,20 @@ touches:
     channel: Email
     to: VP, Store Operations
     toRole: name to be sourced
-    subject: Seasoned advice, in 2,602 stores
+    subject: Seasoned advice, 2,602 stores
     body:
-        Hi [first name],
+        Hey [first name],
         
-        Tractor Supply's annual report credits its team members with giving customers "friendly, responsive and seasoned advice". Keeping that consistent across 2,602 stores is hard when products, promos and policies change every week.
+        Tractor Supply's annual report credits its team members with giving customers 'friendly, responsive and seasoned advice' - keeping that consistent across 2,602 stores is the hard part.
         
-        We built SleepExpert.AI with Mattress Firm: an assistant on Google Cloud's Vertex AI and Gemini that gives their 6,000+ Sleep Experts instant answers across 2,200+ stores.
+        We build AI assistants that give store teams instant answers on products, promos and policies. Mattress Firm's 6,000+ Sleep Experts use one across 2,200+ stores.
         
-        Worth 20 minutes to see what it could look like for your associates?
-        
-        [Account executive]
-        Grid Dynamics
+        Could we talk about what that looks like for your associates?
     why:
       -
         text: "friendly, responsive and seasoned advice"
         source: SEC EDGAR
-        match: "friendly, responsive and seasoned advice"
+        match: 'friendly, responsive and seasoned advice'
       -
         text: 2,602 stores
         source: SEC EDGAR
@@ -592,41 +590,53 @@ touches:
       -
         text: SleepExpert.AI, 6,000+ Sleep Experts, 2,200+ stores
         source: Grid Dynamics
-        match: 6,000+ Sleep Experts instant answers across 2,200+ stores
+        match: Mattress Firm's 6,000+ Sleep Experts use one across 2,200+ stores
       -
-        text: "Products, promos and policies change every week" is our framing, not their words
+        text: "Products, promos and policies" is our framing, not their words or the case study's
         ASSUMED: Associate pain point
-        match: when products, promos and policies change every week
+        match: instant answers on products, promos and policies
   -
     date: Thu 12 Nov
     day: 17
     channel: Email
     to: Director, Data and AI
     toRole: name to be sourced
-    subject: How the Mattress Firm assistant is built
+    subject: Two things
     body:
-        Hi [first name],
+        Hey [first name],
         
-        A short technical note in case it's useful. SleepExpert.AI runs on Google Cloud's Vertex AI and Gemini, and answers store associates' questions in the moment.
+        2 things made me send this:
         
-        If you're looking at assistants for Tractor Supply's stores, our solution architect can walk your team through how it's put together: where answers come from, how they stay current, and how they're tested.
+        1. You own data and AI while a new CTO sets his first-year plan - so every tool decision is probably getting re-looked right now?
         
-        [Account executive]
-        Grid Dynamics
+        2. Usually that means proving value fast. We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI - live in 2,200+ stores, answers product, promo and SOP questions in seconds.
+        
+        Could we talk about what that could look like at Tractor Supply?
     why:
       -
         text: Built on Vertex AI and Gemini
         source: Grid Dynamics
-        match: Vertex AI and Gemini
+        match: We built SleepExpert.AI with Mattress Firm on Google Cloud's Vertex AI
       -
         text: Technical seat gets the how, not the why
-        match: how it's put together
+      -
+        text: Live in 2,200+ stores
+        source: Grid Dynamics
+        match: live in 2,200+ stores
+      -
+        text: "Product, promo and SOP questions in seconds": the case study says fast, accurate answers, not these topics
+        ASSUMED: What the assistant answers
+        match: answers product, promo and SOP questions in seconds
+      -
+        text: That this seat owns data and AI is a guess from the title
+        ASSUMED: Buying-group seats
+        match: You own data and AI
   -
     date: Thu 19 Nov
     day: 24
     channel: Task
     to: Account executive
-    task: Call the VP, Store Operations, only if they replied or clicked. Opens alone don't count.
+    task: Prep the NRF invite - one page: the problem, Mattress Firm proof, what a pilot asks of his team.
   -
     date: Thu 3 Dec
     day: 38
@@ -635,30 +645,27 @@ touches:
     toRole: EVP, CTDO · address masked
     subject: 20 minutes at NRF?
     body:
-        Fahim,
+        Hey Fahim,
         
-        We'll be at NRF in New York, 10 to 12 January. If store associate tools are on your list for the year, I'd like to show you in 20 minutes what we built with Mattress Firm and what a small pilot would ask of your team.
+        A month in, your first-year plan is taking shape.
         
-        Would the 11th work?
-        
-        [Account executive]
-        Grid Dynamics
+        Mattress Firm gave 6,000+ store associates instant answers across 2,200+ stores - worth 20 minutes at NRF to walk through how, and whether it fits your plan? We'll be there Jan 11.
     why:
       -
         text: NRF 2027, 10–12 Jan, Javits Center
         source: National Retail Federation
-        match: NRF in New York, 10 to 12 January
+        match: 20 minutes at NRF
       -
         text: Grid Dynamics at NRF 2027
         ASSUMED: Grid Dynamics at NRF 2027
-        match: We'll be at NRF
+        match: We'll be there Jan 11
       -
         text: What we built with Mattress Firm: SleepExpert.AI
         source: Grid Dynamics
-        match: what we built with Mattress Firm
+        match: Mattress Firm gave 6,000+ store associates instant answers across 2,200+ stores
       -
-        text: "If store associate tools are on your list": a question, not a claim
-        match: If store associate tools are on your list for the year
+        text: "Whether it fits your plan": a question, not a claim
+        match: whether it fits your plan?
 previewStamp: Preview, not sent
 breakIt:
   button: Break it: bounce the 5 Nov email
@@ -917,6 +924,7 @@ layout: stack
 - **Future SAP update**: A hypothetical future signal. Nothing has been announced.
 - **No existing relationship**: No public relationship between Grid Dynamics and Tractor Supply was found. The story treats it as a cold account.
 - **Kinds of tool, not products**: Which CRM, sequencer, enrichment and scoring tools Grid Dynamics' sellers use today.
+- **What the assistant answers**: The Mattress Firm case study and Bain's write-up describe fast, accurate, conversational answers from a large knowledge base. Confirm with Grid Dynamics that it covers products, promos and store procedures, and how fast.
 
 
 ## Sources

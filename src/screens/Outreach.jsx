@@ -97,7 +97,7 @@ export default function Outreach({ s }) {
           ) : (
             <>
               <div className="pane-head">
-                <strong>{view === 'seller' ? `${t.channel} draft` : t.channel === 'LinkedIn' ? 'LinkedIn connection request' : 'In their inbox'}</strong>
+                <strong>{view === 'seller' ? `${t.channel} draft` : t.channel === 'InMail' ? 'LinkedIn InMail' : 'In their inbox'}</strong>
                 <span className="stamp-inline">{s.previewStamp}</span>
               </div>
               <dl className="msg-meta">
