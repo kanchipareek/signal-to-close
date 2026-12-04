@@ -20,7 +20,7 @@ clock:
 eyebrow: Case file · Grid Dynamics × Tractor Supply
 title: Tractor Supply, from a press release on 21 Oct to a meeting at NRF on 11 Jan.
 ASSUMED: NRF meeting
-lede: One account, followed all the way from a press release to a meeting.
+lede: A new CTDO sets priorities early. Arrive after that and you're pitching against a plan already made.
 cta: See how it got here
 timeline:
   -
@@ -55,7 +55,7 @@ strip:
 eyebrow: Why bother
 title: The same week, two ways.
 body:
-  - Grid Dynamics sells consulting and engineering work. Deals run around $250,000  [ASSUMED: $250k deal size] and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to.
+  - Deals run around $250,000  [ASSUMED: $250k deal size] and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to.
 left:
   label: Done by hand
   lines:
@@ -74,7 +74,7 @@ note: No numbers on this screen on purpose. Nothing here is a measured result.
 strip:
   happened: Two ways of working, side by side.
   acted: An account executive at Grid Dynamics (a role, not a real person).
-  next: How the list of target accounts gets built: the ICP.
+  next: 
 rowLabels:
   - Noticing
   - Who to talk to
@@ -433,6 +433,9 @@ touches:
       -
         text: EVP and CIO at The Home Depot, 2022 to 2025
         source: Tractor Supply newsroom
+      -
+        text: Specialty retailers: Grid Dynamics' retail growth is "driven by increased demand from specialty retailers"
+        source: SEC EDGAR
   -
     date: Thu 5 Nov
     day: 10
@@ -459,7 +462,7 @@ touches:
         text: 2,602 stores
         source: SEC EDGAR
       -
-        text: SleepExpert.AI, 6,000+ associates, 2,200+ stores
+        text: SleepExpert.AI, 6,000+ Sleep Experts, 2,200+ stores
         source: Grid Dynamics
       -
         text: "Products, promos and policies change every week" is our framing, not their words
@@ -516,13 +519,16 @@ touches:
         text: Grid Dynamics at NRF 2027
         ASSUMED: Grid Dynamics at NRF 2027
       -
+        text: What we built with Mattress Firm: SleepExpert.AI
+        source: Grid Dynamics
+      -
         text: "If store associate tools are on your list": a question, not a claim
 previewStamp: PREVIEW, NOT SENT
 breakIt:
   button: Break it: bounce the 5 Nov email
   undo: Undo the bounce
-  alertTitle: Bounced. Sequence paused for this contact.
-  alert: The address for VP, Store Operations was marked "risky" at the verify step, and it bounced. The system marks it invalid, pauses the remaining emails to this seat, and opens a task: re-verify, or reach the same seat on LinkedIn.
+  alertTitle: Bounces when sent. Sequence paused for this contact.
+  alert: The address for VP, Store Operations was marked "risky" at the verify step, so the email would bounce. The system marks it invalid, pauses the remaining emails to this seat, and opens a task: re-verify, or reach the same seat on LinkedIn.
   fixer: Fixed by: the account executive, within 2 working days.
 strip:
   happened: Four touches to three seats over a month, each with a stated reason.
@@ -536,12 +542,12 @@ eyebrow: 06 · Event
 title: NRF, 11 Jan. Inside the window.
 body:
   - NRF's Retail's Big Show runs 10 to 12 January 2027 at the Javits Center in New York  [source: National Retail Federation]. Grid Dynamics exhibited in 2026  [source: Grid Dynamics events]. Whether it will be there in 2027 is not confirmed  [ASSUMED: Grid Dynamics at NRF 2027].
-  - An event is a reason to meet in person. Two paths: the buyer comes, or doesn't.
+  - Two paths: the buyer comes, or doesn't.
 terms:
 steps:
   -
     date: Thu 3 Dec
-    label: Invite sent
+    label: Invite out
     who: Account executive
   -
     date: Wed 9 Dec
@@ -553,7 +559,7 @@ steps:
     who: AE + solution architect
   -
     date: Wed 13 Jan
-    label: Recap sent
+    label: Recap drafted
     who: Account executive
 branches:
   attended:
@@ -562,11 +568,10 @@ branches:
     body:
         Fahim,
         
-        Thanks for the time at NRF. Three things you asked about:
+        Thanks for the time at NRF. Two things you asked about:
         
         1. Where the assistant's answers come from.
         2. What a pilot in a few stores would need from your team.
-        3. How security reviews worked at Mattress Firm.
         
         Could our architect walk your store technology and data leads through it on Thu 21 Jan?
         
@@ -646,7 +651,7 @@ strip:
 eyebrow: 08 · Close or retarget
 title: Won, or not now. Both are handled.
 body:
-  - Most accounts don't close on the first pass. A good system treats "not now" as a date, not a dead end. Nurture keeps the account warm until the next signal brings it back.
+  - Most accounts don't close on the first pass. A good system treats "not now" as a date, not a dead end.
 terms:
   - nurture
 won:

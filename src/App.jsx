@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import story from './story.json';
-import { DrawerCtx, Badge, Rich, clockState, fmt } from './lib.jsx';
+import { DrawerCtx, Badge, Rich, clockState, fmt, useDrawer } from './lib.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
 import BuyingGroup from './screens/BuyingGroup.jsx';
@@ -108,6 +108,7 @@ function Drawer({ open, onClose }) {
   if (!open) return null;
   const focusSrc = open.type === 'source' ? sources[open.id] : null;
   const focusAss = open.type === 'assumed' ? assumptions[open.id] : null;
+  const focusTerm = open.type === 'term' ? glossary[open.id] : null;
   return (
     <div className="drawer-back" onClick={onClose}>
       <aside className="drawer" role="dialog" aria-label="Details" onClick={(e) => e.stopPropagation()}>
@@ -117,6 +118,23 @@ function Drawer({ open, onClose }) {
             <Badge kind="assumed" label="ASSUMED" />
             <h3>{focusAss.label}</h3>
             <p><span className="mono k">To confirm</span> {focusAss.confirm}</p>
+          </section>
+        )}
+        {focusTerm && (
+          <section className="focus">
+            <div className="eyebrow">Term</div>
+            <h3>{focusTerm.term}</h3>
+            <p>{focusTerm.def}</p>
+          </section>
+        )}
+        {open.type === 'term' && (
+          <section>
+            <div className="eyebrow">All terms</div>
+            <ul className="src-list">
+              {Object.entries(glossary).map(([id, g]) => (
+                <li key={id} className={open.id === id ? 'on' : ''}><strong>{g.term}.</strong> {g.def}</li>
+              ))}
+            </ul>
           </section>
         )}
         {focusSrc && (
@@ -152,7 +170,7 @@ function Drawer({ open, onClose }) {
             ))}
           </ol>
         </section>
-        {open.type !== 'source' && (
+        {open.type !== 'source' && open.type !== 'term' && (
           <section>
             <div className="eyebrow">Everything labeled ASSUMED</div>
             <ul className="src-list">
@@ -167,14 +185,19 @@ function Drawer({ open, onClose }) {
   );
 }
 
-function Margin({ terms }) {
+// Glossary terms stay off the page; each is one tap away in the drawer.
+function TermTaps({ terms }) {
+  const open = useDrawer();
   if (!terms?.length) return null;
   return (
-    <aside className="margin" aria-label="Definitions">
+    <span className="term-taps">
       {terms.map((t) => (
-        <p key={t}><span className="mono k">{glossary[t].term}</span>{glossary[t].def}</p>
+        <button key={t} type="button" className="term-tap" onClick={() => open({ type: 'term', id: t })}
+          aria-label={`What ${glossary[t].term} means`}>
+          {glossary[t].term}<span className="q" aria-hidden>?</span>
+        </button>
       ))}
-    </aside>
+    </span>
   );
 }
 
@@ -182,7 +205,7 @@ function Strip({ s }) {
   return (
     <div className="strip">
       {['happened', 'acted', 'next'].map((k) => (
-        <div key={k}><b>{ui.stripLabels[k]}</b>{s.strip[k]}</div>
+        s.strip[k] ? <div key={k}><b>{ui.stripLabels[k]}</b>{s.strip[k]}</div> : null
       ))}
     </div>
   );
@@ -211,13 +234,12 @@ function Section({ s }) {
     <section className="wrap screen" id={s.id}>
       <div className="story">
         <div className="story-text">
-          {s.stage && <Clock asOf={s.storyDate} />}
-          <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}</div>
+          {s.stage && !s.noClock && <Clock asOf={s.storyDate} />}
+          <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}<TermTaps terms={s.terms} /></div>
           <h1>{s.title}</h1>
           {s.lede && <p className="lede">{s.lede}</p>}
           {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
         </div>
-        <Margin terms={s.terms} />
       </div>
       <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
       <Strip s={s} />

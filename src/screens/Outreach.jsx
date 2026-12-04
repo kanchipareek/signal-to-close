@@ -28,7 +28,7 @@ export default function Outreach({ s }) {
   const t = s.touches.find((x) => x.id === sel);
   const bounceTouch = s.touches.find((x) => x.bounceable);
   const isBounced = (x) => bounced && x.id === bounceTouch.id;
-  const status = (x) => (isBounced(x) ? 'Bounced' : x.sellerOnly ? 'Task' : 'Preview');
+  const status = (x) => (isBounced(x) ? 'Bounce' : x.sellerOnly ? 'Task' : 'Preview');
 
   return (
     <div className="art-stack">
@@ -85,7 +85,7 @@ export default function Outreach({ s }) {
         ) : isBounced(t) ? (
           <>
             <PanelHead title={`What the buyer sees · ${t.date}`} />
-            <p className="task-text muted">Nothing. The email bounced and was never delivered.</p>
+            <p className="task-text muted">Nothing. This email would bounce, so it never arrives.</p>
           </>
         ) : (
           <>
@@ -102,10 +102,10 @@ export default function Outreach({ s }) {
 
         {bounced && (
           <div className="alert" role="status">
-            <div className="stamp">Bounced</div>
+            <div className="stamp">Would bounce</div>
             <strong>{s.breakIt.alertTitle}</strong>
             <p>{s.breakIt.alert}</p>
-            <p className="small">{s.breakIt.fixer}</p>
+            <p className="mono small">{s.breakIt.fixer}</p>
           </div>
         )}
         <div className="actions">

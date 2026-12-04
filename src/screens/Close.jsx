@@ -58,7 +58,7 @@ export default function Close({ s }) {
                   <span className="mono n">{String(i + 1).padStart(2, '0')}</span>
                   <span className="event-row">
                     <span className="ev-label">{st.label} {st.assumed && <Badge kind="assumed" id={st.assumed} />}</span>
-                    <span className="mono ev-who">{st.who}</span>
+                    <span className="ev-who">{st.who}</span>
                   </span>
                 </li>
               ))}

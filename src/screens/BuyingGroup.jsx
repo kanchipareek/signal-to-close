@@ -46,7 +46,7 @@ export default function BuyingGroup({ s }) {
           {seat.real ? <Src id={seat.src} /> : <Badge kind="assumed" id="seats" />}
         </PanelHead>
         <h3>{seat.title}</h3>
-        {seat.real && <p className="mono small">{seat.role}</p>}
+        {seat.real && <p className="center-role">{seat.role}</p>}
         <dl className="record">
           <div><dt>How involved</dt><dd>{seat.involvement} {seat.real && <Badge kind="assumed" id="seats" label="ROLE ASSUMED" />}</dd></div>
           <div><dt>Cares about</dt><dd>{seat.cares}</dd></div>

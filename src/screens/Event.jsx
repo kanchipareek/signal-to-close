@@ -24,7 +24,7 @@ export default function Event({ s }) {
               <span className="event-row">
                 <span className="mono ev-date">{st.date}</span>
                 <span className="ev-label">{st.label}</span>
-                <span className="mono ev-who">{st.who}</span>
+                <span className="ev-who">{st.who}</span>
               </span>
             </li>
           ))}
