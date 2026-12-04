@@ -61,6 +61,18 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
   the brief's own sentence.
 - The CRM change log is a dark terminal block in both themes.
 
+## Three ways to drive it
+
+- **Seller / Buyer switch** in the band. In buyer view every step's screen becomes Tractor Supply's inbox
+  and calendar on that step's date, built from the same drafts (`src/screens/BuyerInbox.jsx`), with a tally:
+  steps done by the seller against messages the buyer has had. The first four steps read "Nothing yet".
+  Engagement keeps its screen: it is already the buyer's side.
+- **Presenter mode**: P or the Present button. Story text and strips hide, each step fills the screen, and
+  the right arrow runs the screen's filled button until it becomes "Next", then moves on. Esc exits.
+  The whole demo walks with the right arrow alone (34 presses, checked by script).
+- **The action to click**: on the step you are reading, the filled button carries a soft magenta ring.
+  It stops on hover, and is a still ring under reduced motion.
+
 ## Motion
 
 - The token slides between stations and the clock bar fills; hover states on buttons, seats and rows.

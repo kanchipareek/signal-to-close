@@ -3,6 +3,9 @@ import story from './story.json';
 
 export const DrawerCtx = createContext(() => {});
 export const useDrawer = () => useContext(DrawerCtx);
+// Whose view the whole demo is in: the seller's (default) or the buyer's.
+export const LensCtx = createContext('seller');
+export const useLens = () => useContext(LensCtx);
 
 // ---------- dates ----------
 const DAY = 86400000;

@@ -1130,7 +1130,7 @@
         "Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it."
       ],
       "working": [
-        "The route, the 90-day clock, deep links, arrow keys and the light and dark themes",
+        "The route, the 90-day clock, deep links, arrow keys, presenter mode, the buyer view and the light and dark themes",
         "ICP filter checks, run against Tractor Supply's sourced facts",
         "Signal score math, and the stale-signal flag",
         "Signal clock countdown",
@@ -1330,7 +1330,24 @@
     "nextSeat": "Next seat",
     "nextTouch": "Next touch",
     "otherPath": "See the other path",
-    "backToStart": "Back to the start"
+    "backToStart": "Back to the start",
+    "present": "Present",
+    "presenting": "Presenting",
+    "presentKeys": [
+      [
+        "→",
+        "next action"
+      ],
+      [
+        "←",
+        "back"
+      ],
+      [
+        "Esc",
+        "exit"
+      ]
+    ],
+    "exit": "Exit"
   },
   "storyboard": {
     "start": "Full-width moment. Big outcome headline, mini timeline 21 Oct to 24 Jan, one button.",
@@ -1345,5 +1362,49 @@
     "close": "Right: toggle won / not now. Deal card at $250k (ASSUMED), stage track, measures. Not-now: nurture loop back to Signal.",
     "final": "Three columns: WORKING, SIMULATED, ASSUMED. Then what to confirm with Tractor Supply and with Grid Dynamics. Then all sources.",
     "journey": "Full table: eight steps as rows. What happens, who acts, seller sees, buyer sees. Each step links to its screen."
+  },
+  "buyerLens": {
+    "switchLabel": "Whose view",
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "title": "What Tractor Supply sees",
+    "asOf": "as of",
+    "before": "before any signal",
+    "sellerCount": "steps done by the seller",
+    "buyerCount": "messages and meetings with Grid Dynamics",
+    "emptyTitle": "Nothing from Grid Dynamics yet.",
+    "emptyBody": "The work happens before the first message. On the seller side, this is already done:",
+    "inboxNote": "Every message here is a preview built from the drafts. None was sent.",
+    "from": "Account executive, Grid Dynamics",
+    "open": "Read",
+    "close": "Hide",
+    "engagementNote": "This step is already the buyer's side: you react, and the seller's next task changes with you.",
+    "extras": [
+      {
+        "iso": "2026-12-09",
+        "kind": "Calendar",
+        "to": "Fahim Siddiqui",
+        "subject": "Accepted: 20 minutes with Grid Dynamics at NRF, Mon 11 Jan",
+        "by": "CTDO's office"
+      },
+      {
+        "iso": "2027-01-11",
+        "kind": "Calendar",
+        "to": "Fahim Siddiqui",
+        "subject": "Meeting at NRF, Javits Center: account executive and solution architect"
+      },
+      {
+        "iso": "2027-01-13",
+        "kind": "Email",
+        "to": "Fahim Siddiqui",
+        "ref": "event-recap"
+      },
+      {
+        "iso": "2027-01-21",
+        "kind": "Calendar",
+        "to": "Fahim Siddiqui and VP, Store Operations",
+        "subject": "Solution workshop with Grid Dynamics"
+      }
+    ]
   }
 }

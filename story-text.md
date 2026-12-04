@@ -821,7 +821,7 @@ title: What's real, simulated and assumed.
 body:
   - Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it.
 working:
-  - The route, the 90-day clock, deep links, arrow keys and the light and dark themes
+  - The route, the 90-day clock, deep links, arrow keys, presenter mode, the buyer view and the light and dark themes
   - ICP filter checks, run against Tractor Supply's sourced facts
   - Signal score math, and the stale-signal flag
   - Signal clock countdown
@@ -931,3 +931,13 @@ nextSeat: Next seat
 nextTouch: Next touch
 otherPath: See the other path
 backToStart: Back to the start
+present: Present
+presenting: Presenting
+presentKeys:
+    - →
+    - next action
+    - ←
+    - back
+    - Esc
+    - exit
+exit: Exit

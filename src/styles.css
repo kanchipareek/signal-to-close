@@ -520,3 +520,61 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .clock-main { font-family: var(--sans); font-weight: 600; font-variant-numeric: tabular-nums; }
 .screen.full { scroll-margin-top: var(--hdr); }
 .screen { scroll-margin-top: calc(var(--hdr) - 48px); }
+
+/* ---------- Whose view: seller or buyer, in the band ---------- */
+.lens-switch { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--band-line); border-radius: 8px; }
+.lens-switch button { height: 26px; padding: 0 11px; border: 0; border-radius: 6px; background: transparent; color: var(--band-text-2); font-size: 13px; font-weight: 600; cursor: pointer; }
+.lens-switch button:hover { color: var(--band-text); }
+.lens-switch button[aria-pressed="true"] { background: var(--band-text); color: var(--band); }
+:root[data-lens="buyer"] .lens-switch button[aria-pressed="true"] { background: #C8175F; color: #fff; }
+@media (max-width: 760px) { .hide-sm { display: none; } }
+
+.art-stack.buyer { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 0 0 3px var(--accent-soft), 0 16px 36px -24px var(--shadow-c2); }
+.lens-tally { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lens-tally > div { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px; background: var(--panel); font-size: 14px; color: var(--text-2); }
+.lens-n { font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.lens-tally .buyer-side .lens-n { color: var(--accent); }
+.lens-empty { font-size: 24px; line-height: 1.2; margin: 2px 0 6px; }
+.lens-sub { color: var(--text-2); }
+.lens-done { list-style: none; margin: 14px 0 0; padding: 0; }
+.lens-done li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.lens-done strong { color: var(--ink); }
+.lens-inbox { list-style: none; margin: 0; padding: 0; }
+.lens-inbox li + li { border-top: 1px solid var(--line); }
+.lens-msg { display: grid; grid-template-columns: 64px 76px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: calc(100% + 20px); margin: 0 -10px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text); text-align: left; font-size: 14px; cursor: pointer; }
+.lens-msg:hover:not(:disabled) { background: var(--panel-2); }
+.lens-msg:disabled { cursor: default; }
+.lens-inbox li.open .lens-msg { background: var(--tint); }
+.lens-date { font-size: 12px; color: var(--text-2); }
+.lens-kind { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.lens-subj { display: flex; flex-direction: column; gap: 2px; }
+.lens-to { font-size: 12px; color: var(--text-2); }
+.lens-open { font-size: 13px; font-weight: 600; color: var(--link); }
+.lens-inbox .msg-body { margin: 6px 0 12px; }
+.lens-note { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink); }
+@media (max-width: 600px) {
+  .lens-msg { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .lens-kind { display: none; }
+  .lens-subj { grid-column: 1 / -1; }
+  .lens-done li { grid-template-columns: 1fr; gap: 2px; }
+  .lens-n { font-size: 32px; }
+  .lens-tally > div { flex-direction: column; gap: 4px; }
+}
+
+/* ---------- The one action to click: a soft ring on the current screen ---------- */
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); } }
+.screen.is-active .artifact button.btn.primary { animation: ring 2.2s ease-out infinite; }
+.screen.is-active .artifact button.btn.primary:hover, .screen.is-active .artifact button.btn.primary:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .screen.is-active .artifact button.btn.primary { animation: none; box-shadow: 0 0 0 3px var(--accent-soft); } }
+
+/* ---------- Presenter mode: the screen does the talking ---------- */
+.presenting .story p, .presenting .term-taps, .presenting .screen > .strip, .presenting .colophon, .presenting .start .howto { display: none; }
+.presenting .screen { min-height: calc(100vh - var(--hdr)); padding-top: 48px; padding-bottom: 48px; scroll-margin-top: var(--hdr); }
+.presenting .screen.split { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+.presenting .story h1 { font-size: 34px; }
+.presenting .screen.split .story { top: calc(var(--hdr) + 48px); }
+.present-bar { position: fixed; left: max(4vw, 16px); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 35; display: flex; flex-direction: column; gap: 8px; width: 280px; padding: 12px 14px; border-radius: 12px; background: var(--band); color: var(--band-text-2); font-size: 13px; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .5); }
+.present-top { display: flex; justify-content: space-between; align-items: center; }
+.present-keys { display: flex; gap: 14px; white-space: nowrap; }
+.present-bar strong { color: var(--band-text); }
+.present-bar kbd { display: inline-block; min-width: 22px; padding: 0 5px; border: 1px solid var(--band-line); border-radius: 5px; font-family: var(--mono); font-size: 12px; line-height: 20px; text-align: center; color: var(--band-text); }

@@ -1,6 +1,7 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import story from './story.json';
-import { DrawerCtx, Badge, Rich, clockState, fmt, useDrawer } from './lib.jsx';
+import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer } from './lib.jsx';
+import BuyerInbox from './screens/BuyerInbox.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
 import BuyingGroup from './screens/BuyingGroup.jsx';
@@ -18,7 +19,7 @@ import Journey from './screens/Journey.jsx';
 const FULL = { start: Start };
 const BUILT = { journey: Journey, 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts,
   outreach: Outreach, event: Event, engagement: Engagement, close: Close, 'whats-real': Final };
-const { meta, rail, screens, ui, glossary, sources, assumptions } = story;
+const { meta, rail, screens, ui, glossary, sources, assumptions, buyerLens } = story;
 const readHash = () => (window.location.hash || '').replace('#', '');
 
 function useHash() {
@@ -139,20 +140,41 @@ function ThemeToggle({ theme, onToggle }) {
   );
 }
 
-function Masthead({ active, theme, onTheme, open }) {
+function LensSwitch({ lens, onLens }) {
+  return (
+    <div className="lens-switch" role="group" aria-label={buyerLens.switchLabel}>
+      {['seller', 'buyer'].map((k) => (
+        <button key={k} type="button" aria-pressed={lens === k} onClick={() => onLens(k)}>{buyerLens[k]}</button>
+      ))}
+    </div>
+  );
+}
+
+function Masthead({ active, theme, onTheme, open, lens, onLens, onPresent }) {
   return (
     <header className="mast">
       <div className="wrap mast-top">
         <a className="brand" href="#start">{meta.product}<span>{meta.seller} × {meta.account}</span></a>
         <Clock active={active} />
         <div className="mast-actions">
-          <button className="btn band" onClick={() => open({ type: 'legend' })}>Labels</button>
-          <button className="btn band" onClick={() => open({ type: 'sources' })}>Sources</button>
+          <LensSwitch lens={lens} onLens={onLens} />
+          <button className="btn band hide-sm" onClick={() => open({ type: 'legend' })}>Labels</button>
+          <button className="btn band hide-sm" onClick={() => open({ type: 'sources' })}>Sources</button>
+          <button className="btn band hide-sm" onClick={onPresent} title="Presenter mode (P)">{ui.present}</button>
           <ThemeToggle theme={theme} onToggle={onTheme} />
         </div>
       </div>
       <div className="wrap"><Route active={active} /></div>
     </header>
+  );
+}
+
+function PresentBar({ onExit }) {
+  return (
+    <div className="present-bar" role="status">
+      <div className="present-top"><strong>{ui.presenting}</strong><button className="btn band" onClick={onExit}>{ui.exit}</button></div>
+      <div className="present-keys">{ui.presentKeys.map(([k, v]) => <span key={k}><kbd>{k}</kbd> {v}</span>)}</div>
+    </div>
   );
 }
 
@@ -278,25 +300,30 @@ function NotBuilt({ s }) {
   );
 }
 
-function Section({ s }) {
+function Section({ s, isActive, lens }) {
   if (FULL[s.id]) {
     return (
-      <section className="wrap screen full" id={s.id}>
+      <section className={`wrap screen full ${isActive ? 'is-active' : ''}`} id={s.id}>
         {React.createElement(FULL[s.id], { s })}
         <Strip s={s} />
       </section>
     );
   }
   const Art = BUILT[s.id];
+  // In the buyer's view every step shows Tractor Supply's inbox on that date. Engagement already is the buyer's side.
+  const buyerSide = lens === 'buyer' && s.stage && s.id !== 'engagement';
   return (
-    <section className={`wrap screen ${s.layout === 'stack' ? 'stack' : 'split'}`} id={s.id}>
+    <section className={`wrap screen ${s.layout === 'stack' ? 'stack' : 'split'} ${isActive ? 'is-active' : ''}`} id={s.id}>
       <div className="story">
         <h1>{s.title}</h1>
         {s.lede && <p className="lede">{s.lede}</p>}
         {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
         <TermTaps terms={s.terms} />
       </div>
-      <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
+      <div className="artifact">
+        {lens === 'buyer' && s.id === 'engagement' && <p className="lens-note">{buyerLens.engagementNote}</p>}
+        {buyerSide ? <BuyerInbox s={s} /> : Art ? <Art s={s} /> : <NotBuilt s={s} />}
+      </div>
       <Strip s={s} />
     </section>
   );
@@ -309,6 +336,21 @@ export default function App() {
   const close = useCallback(() => setDrawer(null), []);
   const [theme, toggleTheme] = useTheme();
   const active = useActive();
+  const [lens, setLensRaw] = useState('seller');
+  // Switching view changes heights; keep the section you are reading where it was on screen.
+  const anchor = useRef(null);
+  const setLens = useCallback((v) => {
+    const el = document.getElementById(screens[active]?.id);
+    anchor.current = el ? { el, top: el.getBoundingClientRect().top } : null;
+    setLensRaw(v);
+  }, [active]);
+  useLayoutEffect(() => {
+    const a = anchor.current; anchor.current = null;
+    if (a) window.scrollBy(0, a.el.getBoundingClientRect().top - a.top);
+  }, [lens]);
+  const [presenting, setPresenting] = useState(false);
+  useEffect(() => { document.documentElement.classList.toggle('presenting', presenting); }, [presenting]);
+  useEffect(() => { document.documentElement.dataset.lens = lens; }, [lens]);
 
   // Deep links (#signal, #buying-group ...) scroll to that section on load.
   useEffect(() => {
@@ -319,33 +361,45 @@ export default function App() {
     document.fonts?.ready.then(() => requestAnimationFrame(go));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Presenter keys: left / right jump between sections. Up / down scroll as normal.
+  // Arrow keys move between sections. In presenter mode, right first runs the screen's main action
+  // (the one filled button), and only moves on once that button has become "Next".
   useEffect(() => {
     const k = (e) => {
-      if (drawer || e.target.closest?.('input, textarea')) return;
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (drawer || e.target.closest?.('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'p' || e.key === 'P') { setPresenting((v) => !v); return; }
+      if (e.key === 'Escape' && presenting) { setPresenting(false); return; }
+      const fwd = e.key === 'ArrowRight' || (presenting && e.key === 'PageDown');
+      const back = e.key === 'ArrowLeft' || (presenting && e.key === 'PageUp');
+      if (!fwd && !back) return;
       const tops = screens.map((x) => document.getElementById(x.id)?.getBoundingClientRect().top ?? 0);
       const cur = tops.reduce((acc, t, idx) => (t <= window.innerHeight * 0.35 ? idx : acc), 0);
-      const to = screens[cur + (e.key === 'ArrowRight' ? 1 : -1)];
+      if (fwd && presenting) {
+        const btn = document.getElementById(screens[cur].id)?.querySelector('.artifact button.btn.primary');
+        if (btn) { e.preventDefault(); btn.click(); btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+      }
+      const to = screens[cur + (fwd ? 1 : -1)];
       if (to) { e.preventDefault(); document.getElementById(to.id)?.scrollIntoView({ behavior: 'smooth' }); }
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
-  }, [drawer]);
+  }, [drawer, presenting]);
 
   if (hash === 'storyboard') return <DrawerCtx.Provider value={open}><Storyboard /><Drawer open={drawer} onClose={close} /></DrawerCtx.Provider>;
 
   return (
     <DrawerCtx.Provider value={open}>
-      <Masthead active={active} theme={theme} onTheme={toggleTheme} open={open} />
+     <LensCtx.Provider value={lens}>
+      <Masthead active={active} theme={theme} onTheme={toggleTheme} open={open} lens={lens} onLens={setLens} onPresent={() => setPresenting(true)} />
       <main className="article">
-        {screens.map((s) => <Section key={s.id} s={s} />)}
+        {screens.map((s, k) => <Section key={s.id} s={s} isActive={k === active} lens={lens} />)}
       </main>
       <footer className="wrap colophon">
         <p>{meta.disclaimer}</p>
         <button className="btn ghost" onClick={() => open({ type: 'sources' })}>All sources and assumptions</button>
       </footer>
+      {presenting && <PresentBar onExit={() => setPresenting(false)} />}
       <Drawer open={drawer} onClose={close} />
+     </LensCtx.Provider>
     </DrawerCtx.Provider>
   );
 }
