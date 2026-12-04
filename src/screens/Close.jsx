@@ -1,0 +1,80 @@
+import React, { useState } from 'react';
+import { Badge, PanelHead, daysBetween, clockState } from '../lib.jsx';
+
+// Screen 9: won, or not now. Both paths are handled; the measures are calculated from the story dates.
+function Measure({ m }) {
+  if (m.calc === 'days') {
+    return <dd><span className="mono">{daysBetween(m.from, m.to)} days</span> <Badge kind="working" label="CALCULATED" /></dd>;
+  }
+  if (m.calc === 'window') {
+    const c = clockState(m.date);
+    const inside = c.state === 'running';
+    return <dd><span className="mono">{inside ? `Yes · day ${c.used} of ${c.days}` : 'No'}</span> <Badge kind="working" label="CALCULATED" /></dd>;
+  }
+  return <dd>{m.v} <Badge kind="simulated" /></dd>;
+}
+
+export default function Close({ s }) {
+  const [path, setPath] = useState('won');
+  const { won, notnow } = s;
+
+  return (
+    <div className="art-stack">
+      <div className="panel" aria-live="polite">
+        <div className="seg" role="group" aria-label="Which path">
+          <button aria-pressed={path === 'won'} onClick={() => setPath('won')}>{won.label}</button>
+          <button aria-pressed={path === 'notnow'} onClick={() => setPath('notnow')}>{notnow.label}</button>
+        </div>
+
+        {path === 'won' ? (
+          <>
+            <PanelHead title="Opportunity">
+              <Badge kind="simulated" label="STAGES SIMULATED" />
+            </PanelHead>
+            <h3>{won.deal}</h3>
+            <div className="deal-value">
+              <span className="mono">{won.value}</span>
+              <Badge kind="assumed" id={won.valueAssumed} label="BRIEF'S AVERAGE, NOT A QUOTE" />
+            </div>
+            <ol className="stages">
+              {won.stages.map((st) => (
+                <li key={st.label} className={`stage ${st.state}`}>
+                  <span className="mono stage-mark">{st.state === 'done' ? '✓' : st.state === 'current' ? '●' : '○'}</span>
+                  <span className="stage-label">{st.label}</span>
+                  {st.date && <span className="mono stage-date">{st.date}</span>}
+                </li>
+              ))}
+            </ol>
+            <p className="task-text">{won.next}</p>
+          </>
+        ) : (
+          <>
+            <PanelHead title="Nurture, then back to signal">
+              <Badge kind="simulated" />
+            </PanelHead>
+            <ol className="steps">
+              {notnow.steps.map((st, i) => (
+                <li key={st.label} className="done">
+                  <span className="mono n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="event-row">
+                    <span className="ev-label">{st.label} {st.assumed && <Badge kind="assumed" id={st.assumed} />}</span>
+                    <span className="mono ev-who">{st.who}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </div>
+
+      <div className="panel">
+        <PanelHead title="What gets measured" />
+        <dl className="record measures">
+          {s.measures.map((m) => (
+            <div key={m.k}><dt>{m.k}</dt><Measure m={m} /></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}

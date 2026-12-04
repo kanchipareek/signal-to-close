@@ -94,7 +94,7 @@
           "from": "2027-01-24"
         }
       ],
-      "howTo": "Use the rail above, the arrows at the bottom, or your arrow keys. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.",
+      "howTo": "Scroll to follow the account. The line at the top shows where you are, and the left and right arrow keys jump between steps. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.",
       "strip": {
         "happened": "Nothing yet. This is the outcome, shown first.",
         "acted": "No one. You are about to follow the account from the start.",
@@ -430,7 +430,7 @@
       "title": "Source, check, clean. Then it lands in the CRM.",
       "body": [
         "The {term:crm} is the shared record of every account and conversation. It is only useful if what goes in is right. So every contact passes the same checks before it lands.",
-        "Run the steps. Watch the change log on the right: new lines are highlighted."
+        "Run the steps. Watch the change log below: new lines are highlighted."
       ],
       "terms": [
         "crm"
@@ -751,7 +751,7 @@
         "fixer": "Fixed by: the account executive, within 2 working days."
       },
       "strip": {
-        "happened": "Four touches to three seats over a month, each tied to a source.",
+        "happened": "Four touches to three seats over a month, each with a stated reason.",
         "acted": "The system drafted. The account executive edited and sent each one.",
         "next": "Buyer sees one short message at a time. Seller sees the next task and the clock."
       }
@@ -990,7 +990,7 @@
         "Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it."
       ],
       "working": [
-        "Journey rail, deep links and arrow-key navigation",
+        "Progress line, deep links and arrow-key navigation",
         "ICP filter checks, run against Tractor Supply's sourced facts",
         "Signal score math, and the stale-signal flag",
         "Signal clock countdown",
