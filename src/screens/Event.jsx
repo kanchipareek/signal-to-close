@@ -14,8 +14,8 @@ export default function Event({ s }) {
     <div className="art-stack">
       <div className="panel">
         <PanelHead title="NRF 2027 · Javits Center, New York">
-          <Badge kind="simulated" label="MEETING SIMULATED" />
-          <Badge kind="assumed" id="gd-nrf27" label="GRID DYNAMICS AT NRF" />
+          <Badge kind="simulated" label="Meeting simulated" />
+          <Badge kind="assumed" id="gd-nrf27" label="Grid Dynamics at NRF" />
         </PanelHead>
         <ol className="steps event-steps">
           {s.steps.map((st, i) => (

@@ -21,7 +21,7 @@ export default function Final({ s }) {
             <PanelHead title="Guesses to check"><Badge kind="assumed" id="window" /></PanelHead>
             <ul className="final-list">
               {assumed.map(([id, a]) => (
-                <li key={id}><span>{a.label}</span> <Badge kind="assumed" id={id} label="?" /></li>
+                <li key={id}><span>{a.label}</span> <Badge kind="assumed" id={id} label="Check" /></li>
               ))}
             </ul>
           </section>

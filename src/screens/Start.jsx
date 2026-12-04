@@ -1,6 +1,6 @@
 import React from 'react';
 import story from '../story.json';
-import { Badge, Src, daysBetween, fmt } from '../lib.jsx';
+import { Badge, Src, PanelHead, daysBetween, fmt } from '../lib.jsx';
 
 // Screen 0: outcome first. Full width. The timeline is drawn to scale by date.
 function Label({ t }) {
@@ -21,14 +21,19 @@ export default function Start({ s }) {
 
   return (
     <div className="start">
-      <div className="eyebrow">{s.eyebrow}</div>
-      <h1 className="start-title">
-        {s.title} <Badge kind="simulated" label="MEETING SIMULATED" />
-      </h1>
-      <p className="lede">{s.lede}</p>
-      <a className="btn primary cta" href={`#${next.id}`}>{s.cta} →</a>
+      <div className="start-copy">
+        <h1 className="start-title">{s.title}</h1>
+        <p className="lede">{s.lede}</p>
+        <div className="start-cta">
+          <a className="btn primary cta" href={`#${next.id}`}>{s.cta} ↓</a>
+          <Badge kind="simulated" label="Meeting simulated" />
+        </div>
+        <p className="howto">{s.howTo}</p>
+        <p className="fine">{story.meta.disclaimer}</p>
+      </div>
 
       <div className="panel tl-panel">
+        <PanelHead title="The account's 90 days, to scale" />
         <div className="tl-axis" aria-hidden>
           <i className="tl-window" style={{ left: `${pos(story.meta.clock.start)}%`, right: `${100 - pos(story.meta.clock.end)}%` }} />
           {months.map((m) => (
@@ -53,7 +58,6 @@ export default function Start({ s }) {
         </ol>
         <p className="fine">Drawn to scale. The bar under the axis is the 90-day window after the new CTDO starts.</p>
       </div>
-      <p className="howto">{s.howTo}</p>
     </div>
   );
 }

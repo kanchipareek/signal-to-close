@@ -43,11 +43,11 @@ export function Badge({ kind, id, label }) {
     return (
       <button type="button" className="badge assumed" onClick={() => open({ type: 'assumed', id })}
         aria-label={`Assumed${id ? ': ' + story.assumptions[id]?.label : ''}. Show what to confirm`}>
-        {label || 'ASSUMED'}<span className="q" aria-hidden>?</span>
+        {label || 'Assumed'}<span className="q" aria-hidden>?</span>
       </button>
     );
   }
-  return <span className={`badge ${k}`}>{label || kind.toUpperCase()}</span>;
+  return <span className={`badge ${k}`}>{label || k.charAt(0).toUpperCase() + k.slice(1)}</span>;
 }
 
 export function Src({ id, children }) {
@@ -90,10 +90,13 @@ export function PanelHead({ title, children }) {
   );
 }
 
+// A screen's short name: its step on the route, or its own short label.
+export const screenName = (x) => story.rail.find((r) => r.id === x.stage)?.label || x.short || x.eyebrow;
+
 // The primary action once a screen has made its point: go to the next screen.
 export function NextLink({ from }) {
   const i = story.screens.findIndex((x) => x.id === from);
   const n = story.screens[i + 1];
   if (!n) return null;
-  return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {n.eyebrow} ↓</a>;
+  return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {screenName(n)} ↓</a>;
 }

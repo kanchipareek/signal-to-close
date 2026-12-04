@@ -5,12 +5,12 @@ import { Badge, PanelHead, daysBetween, clockState, NextLink } from '../lib.jsx'
 // Screen 9: won, or not now. Both paths are handled; the measures are calculated from the story dates.
 function Measure({ m }) {
   if (m.calc === 'days') {
-    return <dd><span className="mono">{daysBetween(m.from, m.to)} days</span> <Badge kind="working" label="CALCULATED" /></dd>;
+    return <dd><span className="mono">{daysBetween(m.from, m.to)} days</span> <Badge kind="working" label="Calculated" /></dd>;
   }
   if (m.calc === 'window') {
     const c = clockState(m.date);
     const inside = c.state === 'running';
-    return <dd><span className="mono">{inside ? `Yes · day ${c.used} of ${c.days}` : 'No'}</span> <Badge kind="working" label="CALCULATED" /></dd>;
+    return <dd><span className="mono">{inside ? `Yes · day ${c.used} of ${c.days}` : 'No'}</span> <Badge kind="working" label="Calculated" /></dd>;
   }
   return <dd>{m.v} <Badge kind="simulated" /></dd>;
 }
@@ -30,12 +30,12 @@ export default function Close({ s }) {
         {path === 'won' ? (
           <>
             <PanelHead title="Opportunity">
-              <Badge kind="simulated" label="STAGES SIMULATED" />
+              <Badge kind="simulated" label="Stages simulated" />
             </PanelHead>
             <h3>{won.deal}</h3>
             <div className="deal-value">
               <span className="mono">{won.value}</span>
-              <Badge kind="assumed" id={won.valueAssumed} label="BRIEF'S AVERAGE, NOT A QUOTE" />
+              <Badge kind="assumed" id={won.valueAssumed} label="Profile average, not a quote" />
             </div>
             <ol className="stages">
               {won.stages.map((st) => (

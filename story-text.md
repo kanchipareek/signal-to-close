@@ -43,7 +43,7 @@ timeline:
     date: 24 Jan 2027
     label: Window closes
     ASSUMED: 90-day window
-howTo: Scroll to follow the account. The line at the top shows where you are, and the left and right arrow keys jump between steps. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.
+howTo: Scroll, or use the left and right arrow keys. The route at the top shows where the account is and how much of the 90-day window is left. Every block is labeled: what runs for real, what is sample data, and what is a guess to check.
 strip:
   happened: Nothing yet. This is the outcome, shown first.
   acted: No one. You are about to follow the account from the start.
@@ -148,6 +148,7 @@ strip:
   happened: 
   acted: 
   next: Why it's worth doing: the same week, by hand and with a connected system.
+layout: stack
 
 
 ## Screen 2 · Why bother
@@ -623,7 +624,7 @@ touches:
         source: Grid Dynamics
       -
         text: "If store associate tools are on your list": a question, not a claim
-previewStamp: PREVIEW, NOT SENT
+previewStamp: Preview, not sent
 breakIt:
   button: Break it: bounce the 5 Nov email
   undo: Undo the bounce
@@ -820,7 +821,7 @@ title: What's real, simulated and assumed.
 body:
   - Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it.
 working:
-  - Progress line, deep links and arrow-key navigation
+  - The route, the 90-day clock, deep links, arrow keys and the light and dark themes
   - ICP filter checks, run against Tractor Supply's sourced facts
   - Signal score math, and the stale-signal flag
   - Signal clock countdown
@@ -855,6 +856,7 @@ strip:
   happened: You followed one account from the first signal to a deal, or a date to come back.
   acted: System, account executive, solution architect, marketing, and you as the buyer.
   next: Confirm the open questions, then build the real version on real data.
+layout: stack
 
 
 ## Glossary

@@ -31,26 +31,41 @@ function useHash() {
   return h;
 }
 
-// The only navigation: a 2px line fixed at the top that fills as you scroll.
-// Every section is an even step along the line, so the stage markers never collide.
-function Progress() {
-  const [state, setState] = useState({ fill: 0, active: 0 });
+const THEME_KEY = 'stc-theme';
+const sysTheme = () => (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+// Light or dark. Follows the system until the viewer flips it; the choice is remembered on this device only.
+function useTheme() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || sysTheme());
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mq) return;
+    const on = () => { if (!document.documentElement.dataset.theme) setTheme(sysTheme()); };
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  const toggle = useCallback(() => {
+    setTheme((cur) => {
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem(THEME_KEY, next); } catch { /* private window: still switches for this visit */ }
+      return next;
+    });
+  }, []);
+  return [theme, toggle];
+}
+
+// Which section is under the reading line (a third of the way down the screen).
+function useActive() {
+  const [active, setActive] = useState(0);
   useEffect(() => {
     let raf = 0;
     const measure = () => {
       raf = 0;
-      const els = screens.map((x) => document.getElementById(x.id));
-      if (els.some((e) => !e)) return;
-      const probe = window.scrollY + window.innerHeight * 0.35;
-      const tops = els.map((e) => e.getBoundingClientRect().top + window.scrollY);
-      const end = document.documentElement.scrollHeight - window.innerHeight * 0.65;
-      const n = tops.length;
-      let active = 0;
-      for (let k = 0; k < n; k++) if (probe >= tops[k]) active = k;
-      const segEnd = active + 1 < n ? tops[active + 1] : end;
-      const within = Math.min(1, Math.max(0, (probe - tops[active]) / Math.max(1, segEnd - tops[active])));
-      const fill = window.scrollY <= 0 ? 0 : Math.min(100, ((active + within) / n) * 100);
-      setState({ fill, active });
+      const probe = window.innerHeight * 0.35;
+      let a = 0;
+      screens.forEach((x, k) => { const el = document.getElementById(x.id); if (el && el.getBoundingClientRect().top <= probe) a = k; });
+      setActive(a);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(measure); };
     measure();
@@ -58,44 +73,86 @@ function Progress() {
     window.addEventListener('resize', on);
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
   }, []);
-  const n = screens.length;
-  const activeStage = screens[state.active]?.stage;
+  return active;
+}
+
+const firstOfStage = (id) => screens.find((x) => x.stage === id)?.id;
+const lastStageAt = screens.reduce((acc, x, k) => (x.stage ? k : acc), 0);
+
+// The account's route: eight stations, the token sits where the story is.
+function Route({ active }) {
+  const here = screens[active];
+  let cur = rail.findIndex((r) => r.id === here?.stage);
+  if (cur < 0) cur = active > lastStageAt ? rail.length : -1;
+  const n = rail.length;
+  const fill = cur < 0 ? 0 : Math.min(1, cur / (n - 1));
   return (
-    <nav className="progress" aria-label="Progress through the case file">
-      <div className="progress-fill" style={{ width: `${state.fill}%` }} />
-      <ol className="progress-marks">
-        {screens.map((x, k) => {
-          const r = rail.findIndex((st) => st.id === x.stage);
-          if (r < 0) return null;
-          return (
-            <li key={x.id} className={`progress-mark ${x.stage === activeStage ? 'on' : ''} ${k < state.active ? 'past' : ''}`}
-              style={{ left: `${(k / n) * 100}%` }}>
-              <a href={`#${x.id}`} aria-current={x.stage === activeStage ? 'step' : undefined}>
-                {String(r + 1).padStart(2, '0')} {rail[r].label}
-              </a>
-            </li>
-          );
-        })}
+    <nav className="route" aria-label="Steps of the journey">
+      <div className="route-track">
+      <span className="route-line" aria-hidden><i style={{ width: `${fill * 100}%` }} /></span>
+      <ol>
+        {rail.map((r, i) => (
+          <li key={r.id} className={i < cur ? 'past' : i === cur ? 'now' : ''}>
+            <a href={`#${firstOfStage(r.id)}`} aria-current={i === cur ? 'step' : undefined}>
+              <i aria-hidden /><span>{r.label}</span>
+            </a>
+          </li>
+        ))}
       </ol>
+      </div>
+      <span className="route-now" aria-hidden>{cur >= 0 && cur < n ? rail[cur].label : cur >= n ? "What's real" : 'Overview'}</span>
     </nav>
   );
 }
 
-function Clock({ asOf }) {
-  const c = clockState(asOf);
-  const label =
-    c.state === 'off' ? 'Signal clock · not started'
-    : c.state === 'pending' ? `Signal clock · starts 26 Oct, in ${c.startsIn} days`
-    : c.state === 'closed' ? 'Signal clock · window closed'
-    : `Signal clock · day ${c.used} of ${c.days} · ${c.left} left`;
+function Clock({ active }) {
+  const s = screens[active];
+  if (!s?.storyDate || s.noClock) {
+    return (
+      <div className="clock">
+        <span className="clock-main">90-day window</span>
+        <span className="clock-sub">26 Oct to 24 Jan</span>
+      </div>
+    );
+  }
+  const c = clockState(s.storyDate);
+  const main = c.state === 'pending' ? `Starts in ${c.startsIn} days` : c.state === 'closed' ? 'Window closed' : `Day ${c.used} of ${c.days}`;
   return (
-    <div className="clock">
-      <span className="mono">{label}</span>
-      <span className="clock-bar" role="img" aria-label={label}>
-        <i style={{ width: `${(c.left / c.days) * 100}%` }} />
-      </span>
-      {asOf && <span className="mono muted">Story date {fmt(asOf, true)}</span>}
+    <div className="clock" aria-label={`${main}. Story date ${fmt(s.storyDate, true)}`}>
+      <span className="clock-main">{main}</span>
+      <span className="clock-bar" aria-hidden><i style={{ width: `${(c.used / c.days) * 100}%` }} /></span>
+      <span className="clock-sub">{fmt(s.storyDate, true)}</span>
     </div>
+  );
+}
+
+function ThemeToggle({ theme, onToggle }) {
+  const dark = theme === 'dark';
+  return (
+    <button type="button" className="icon-btn" onClick={onToggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}>
+      {dark ? (
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden><circle cx="10" cy="10" r="3.6" fill="currentColor" /><g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">{[0, 45, 90, 135, 180, 225, 270, 315].map((d) => <line key={d} x1="10" y1="1.8" x2="10" y2="4" transform={`rotate(${d} 10 10)`} />)}</g></svg>
+      ) : (
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="currentColor" /></svg>
+      )}
+    </button>
+  );
+}
+
+function Masthead({ active, theme, onTheme, open }) {
+  return (
+    <header className="mast">
+      <div className="wrap mast-top">
+        <a className="brand" href="#start">{meta.product}<span>{meta.seller} × {meta.account}</span></a>
+        <Clock active={active} />
+        <div className="mast-actions">
+          <button className="btn band" onClick={() => open({ type: 'legend' })}>Labels</button>
+          <button className="btn band" onClick={() => open({ type: 'sources' })}>Sources</button>
+          <ThemeToggle theme={theme} onToggle={onTheme} />
+        </div>
+      </div>
+      <div className="wrap"><Route active={active} /></div>
+    </header>
   );
 }
 
@@ -116,7 +173,7 @@ function Drawer({ open, onClose }) {
         <button className="btn close" onClick={onClose}>Close</button>
         {focusAss && (
           <section className="focus assumed-focus">
-            <Badge kind="assumed" label="ASSUMED" />
+            <Badge kind="assumed" />
             <h3>{focusAss.label}</h3>
             <p><span className="mono k">To confirm</span> {focusAss.confirm}</p>
           </section>
@@ -173,7 +230,7 @@ function Drawer({ open, onClose }) {
         </section>
         {open.type !== 'source' && open.type !== 'term' && (
           <section>
-            <div className="eyebrow">Everything labeled ASSUMED</div>
+            <div className="eyebrow">Everything marked assumed</div>
             <ul className="src-list">
               {Object.entries(assumptions).map(([id, a]) => (
                 <li key={id} className={open.id === id ? 'on' : ''}><strong>{a.label}.</strong> {a.confirm}</li>
@@ -191,14 +248,14 @@ function TermTaps({ terms }) {
   const open = useDrawer();
   if (!terms?.length) return null;
   return (
-    <span className="term-taps">
+    <div className="term-taps"><span className="term-taps-k">Terms on this step</span>
       {terms.map((t) => (
         <button key={t} type="button" className="term-tap" onClick={() => open({ type: 'term', id: t })}
           aria-label={`What ${glossary[t].term} means`}>
           {glossary[t].term}<span className="q" aria-hidden>?</span>
         </button>
       ))}
-    </span>
+    </div>
   );
 }
 
@@ -232,15 +289,12 @@ function Section({ s }) {
   }
   const Art = BUILT[s.id];
   return (
-    <section className="wrap screen" id={s.id}>
+    <section className={`wrap screen ${s.layout === 'stack' ? 'stack' : 'split'}`} id={s.id}>
       <div className="story">
-        <div className="story-text">
-          {s.stage && !s.noClock && <Clock asOf={s.storyDate} />}
-          <div className="eyebrow">{s.eyebrow}{s.storyDateLabel ? ` · ${s.storyDateLabel}` : ''}<TermTaps terms={s.terms} /></div>
-          <h1>{s.title}</h1>
-          {s.lede && <p className="lede">{s.lede}</p>}
-          {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
-        </div>
+        <h1>{s.title}</h1>
+        {s.lede && <p className="lede">{s.lede}</p>}
+        {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
+        <TermTaps terms={s.terms} />
       </div>
       <div className="artifact">{Art ? <Art s={s} /> : <NotBuilt s={s} />}</div>
       <Strip s={s} />
@@ -253,6 +307,8 @@ export default function App() {
   const [drawer, setDrawer] = useState(null);
   const open = useCallback((d) => setDrawer(d), []);
   const close = useCallback(() => setDrawer(null), []);
+  const [theme, toggleTheme] = useTheme();
+  const active = useActive();
 
   // Deep links (#signal, #buying-group ...) scroll to that section on load.
   useEffect(() => {
@@ -281,17 +337,7 @@ export default function App() {
 
   return (
     <DrawerCtx.Provider value={open}>
-      <Progress />
-      <header className="top">
-        <div className="wrap">
-          <a className="brand" href="#start">{meta.product}<small>{meta.subtitle}</small></a>
-          <div className="top-actions">
-            <button className="btn ghost" onClick={() => open({ type: 'legend' })}>Labels</button>
-            <button className="btn ghost" onClick={() => open({ type: 'sources' })}>Sources</button>
-          </div>
-        </div>
-      </header>
-      <div className="disclaimer"><div className="wrap">{meta.disclaimer}</div></div>
+      <Masthead active={active} theme={theme} onTheme={toggleTheme} open={open} />
       <main className="article">
         {screens.map((s) => <Section key={s.id} s={s} />)}
       </main>

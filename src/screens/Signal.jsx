@@ -59,7 +59,7 @@ export default function Signal({ s }) {
       </div>
 
       <div className="panel">
-        <PanelHead title="Signal record"><Badge kind="simulated" label="RECORD SIMULATED" /></PanelHead>
+        <PanelHead title="Signal record"><Badge kind="simulated" label="Record simulated" /></PanelHead>
         <dl className="sig-row">
           <div><dt>Signal</dt><dd>{s.row.signal}</dd></div>
           <div><dt>Proof</dt><dd><Src id={s.row.proof}>press release</Src></dd></div>
@@ -71,15 +71,15 @@ export default function Signal({ s }) {
 
       <div className="panel">
         <PanelHead title="How strong is it?">
-          <Badge kind="working" label="MATH WORKING" />
-          <Badge kind="assumed" id="weights" label="WEIGHTS ASSUMED" />
+          <Badge kind="working" label="Math working" />
+          <Badge kind="assumed" id="weights" label="Weights assumed" />
         </PanelHead>
         <ScoreCard sig={cto} s={s} asOf={asOf} live />
         {broken && (
           <>
             <ScoreCard sig={sap} s={s} asOf={asOf} />
             <div className="alert" role="status">
-              <div className="stamp mono">FLAGGED</div>
+              <div className="stamp">Flagged</div>
               <strong>{s.breakIt.alertTitle}</strong>
               <p>{s.breakIt.alert}</p>
               <p className="mono small">{s.breakIt.fixer}</p>

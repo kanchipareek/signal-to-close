@@ -15,7 +15,7 @@ export default function BuyingGroup({ s }) {
     <div className="art-stack">
       <div className="panel">
         <PanelHead title="Buying group map · tap a seat">
-          <Badge kind="assumed" id="seats" label="SEATS ASSUMED" />
+          <Badge kind="assumed" id="seats" label="Seats assumed" />
         </PanelHead>
         <div className="bg-map">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
@@ -56,7 +56,7 @@ export default function BuyingGroup({ s }) {
         <h3>{seat.title}</h3>
         {seat.real && <p className="center-role">{seat.role}</p>}
         <dl className="record">
-          <div><dt>How involved</dt><dd>{seat.involvement} {seat.real && <Badge kind="assumed" id="seats" label="ROLE ASSUMED" />}</dd></div>
+          <div><dt>How involved</dt><dd>{seat.involvement} {seat.real && <Badge kind="assumed" id="seats" label="Role assumed" />}</dd></div>
           <div><dt>Cares about</dt><dd>{seat.cares}</dd></div>
           <div><dt>Needs to see</dt><dd>{seat.needs}</dd></div>
         </dl>

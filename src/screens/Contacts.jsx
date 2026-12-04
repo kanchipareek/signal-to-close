@@ -20,8 +20,8 @@ export default function Contacts({ s }) {
     <div className="art-stack">
       <div className="panel">
         <PanelHead title="Five checks before anything lands">
-          <Badge kind="working" label="CHECKS WORKING" />
-          <Badge kind="simulated" label="RECORDS SIMULATED" />
+          <Badge kind="working" label="Checks working" />
+          <Badge kind="simulated" label="Records simulated" />
         </PanelHead>
         <ol className="steps">
           {s.steps.map((st, i) => (
@@ -65,7 +65,7 @@ export default function Contacts({ s }) {
           </table>
           {broken && (
             <div className="alert" role="status">
-              <div className="stamp mono">BLOCKED</div>
+              <div className="stamp">Blocked</div>
               <strong>{s.breakIt.alertTitle}</strong>
               <p>{s.breakIt.alert}</p>
               <p className="mono small">{s.breakIt.fixer}</p>

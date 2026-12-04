@@ -20,8 +20,8 @@ export default function Icp({ s }) {
 
       <div className="panel">
         <PanelHead title="Filters, one at a time">
-          <Badge kind="simulated" label="COUNTS SIMULATED" />
-          <Badge kind="working" label="CHECKS WORKING" />
+          <Badge kind="simulated" label="Counts simulated" />
+          <Badge kind="working" label="Checks working" />
         </PanelHead>
 
         <div className="count-row" aria-live="polite">

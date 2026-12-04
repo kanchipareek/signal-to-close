@@ -22,9 +22,9 @@ export default function Engagement({ s }) {
     <div className="art-stack">
       <div className="panel">
         <PanelHead title="Account engagement score">
-          <Badge kind="working" label="RULES WORKING" />
-          <Badge kind="simulated" label="SCORES SIMULATED" />
-          <Badge kind="assumed" id="weights" label="WEIGHTS ASSUMED" />
+          <Badge kind="working" label="Rules working" />
+          <Badge kind="simulated" label="Scores simulated" />
+          <Badge kind="assumed" id="weights" label="Weights assumed" />
         </PanelHead>
         <div className="eng-top" aria-live="polite">
           <span className="mono eng-score">{score}</span>

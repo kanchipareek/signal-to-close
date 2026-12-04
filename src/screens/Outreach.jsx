@@ -36,7 +36,7 @@ export default function Outreach({ s }) {
     <div className="art-stack">
       <div className="panel">
         <PanelHead title="Sequence · 22 Oct to 3 Dec">
-          <Badge kind="simulated" label="DRAFTS SIMULATED" />
+          <Badge kind="simulated" label="Drafts simulated" />
         </PanelHead>
         <div className="seg" role="group" aria-label="Whose view">
           <button aria-pressed={view === 'seller'} onClick={() => setView('seller')}>Seller view</button>
