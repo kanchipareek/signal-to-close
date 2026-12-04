@@ -3,8 +3,8 @@
 ## Direction
 
 **A deal desk walking a founder through one account.** The page behaves like a transit line: the
-account is a token moving along eight stations inside a 90-day window. A sticky oxford-blue band at the
-top holds the brand, the 90-day clock and the route. Each step below is the story on the left (sticky)
+account is a token moving along eight stations inside a 90-day window. A sticky band at the top (white in
+light, oxford blue in dark) holds the brand, the 90-day clock and the route. Each step below is the story on the left (sticky)
 next to the live product screen on the right, so the interactive part is always on screen.
 
 Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
@@ -32,14 +32,16 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
 | Ink (headlines, strong)  | `#0B1430`   | `#F2F4FA`   |
 | Content text             | `#1B2337`   | `#DCE1EE`   |
 | Secondary (the only other level) | `#566079` | `#9BA6C0` |
-| Band (masthead)          | `#0B1F4B`   | `#0B1F4B`   |
+| Band (masthead)          | `#FFFFFF` + 1px line | `#0B1F4B` |
 | Magenta: "now" and the result number | `#C8175F` | `#FF6A9A` |
 | Blue: sources and selection | `#1F45B5` | `#93B2FF`   |
 | Primary button           | oxford fill, white text | near-white fill, oxford text |
 
 - Magenta means one thing: where the account is now, or the number that matters. Never decoration.
 - Every text pairing passes WCAG AA in both themes (checked by script).
-- Theme follows the viewer's system until they flip the switch in the band; the choice is remembered on that device.
+- The theme lives on our own attribute, `data-stc`, set before first paint. Colors never depend on `color-scheme`
+  or `data-theme`, because a host page (claude.ai) can set those. Until the viewer flips the switch it follows the
+  host's `data-theme`, else the system; once flipped, the choice is remembered on that device and wins.
 - Every screen has exactly one filled primary button. Once its point is made, it becomes "Next: …".
 - Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
@@ -57,8 +59,8 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
 - Content up to 1400px with `max(4vw, 16px)` gutters. Story column 380px, product screen takes the rest.
 - Below 1180px the story stacks above the screen. Below 760px the band slims: dots only, current step named.
 - The journey and the fine-print screens are wide tables, so they stack (story above, table full width).
-- "What happened / who acted / what each side sees next" runs as three columns under every step: it is
-  the brief's own sentence.
+- "What happens / who acts / what each side sees next" lives in the journey table, once, for every step.
+  Each step repeats only "Who acts", as one line under its story. The buyer view shows what the buyer sees.
 - The CRM change log is a dark terminal block in both themes.
 
 ## Three ways to drive it
@@ -72,6 +74,23 @@ every headline, `01 / 02 / 03` numbering, big soft shadows, cream with a serif, 
   The whole demo walks with the right arrow alone (34 presses, checked by script).
 - **The action to click**: on the step you are reading, the filled button carries a soft magenta ring.
   It stops on hover, and is a still ring under reduced motion.
+
+## Every click shows its result where you clicked
+
+- Contacts: the five steps, the Run button, a "Step N changed" note and the record it touched sit in one block.
+  The tab under it (Contacts / CRM record / Change log) switches to whatever the step just changed.
+- Outreach: a mail client. Touches on the left with "Next touch" under them, the message on the right.
+  Every sourced line in the draft is underlined; pointing at a line or its reason lights up both.
+- Signal: a slider scores the same news on any date. Marks for release day, today, the day it drops below 70,
+  and NRF. The trigger fires once, on day one; the slider shows why it would not fire on old news.
+- Buying group: the map and the seat you tapped, side by side.
+
+## Dates: real, read against today
+
+The dates are the real ones (the 21 Oct release is a public, dated fact). The page reads them against the
+viewer's own date: the start screen shows today's day of the 90, days left and days to NRF, and puts a Today
+line on the timeline. The clock in the band says how long ago, or how far ahead, each step is. Steps before
+today are "what the system would have done by now"; steps after are the plan.
 
 ## Motion
 

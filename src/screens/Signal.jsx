@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink } from '../lib.jsx';
+import { Badge, Src, PanelHead, scoreSignal, fmt, NextLink, addDays, daysBetween, todayISO } from '../lib.jsx';
 
 function ScoreCard({ sig, s, asOf, live }) {
   const r = scoreSignal(sig, asOf);
@@ -43,10 +43,47 @@ function ScoreCard({ sig, s, asOf, live }) {
   );
 }
 
+const MAX_AGE = 100;
+const NRF = '2027-01-11';
+
+// Drag the date the signal is scored on: the score falls as the news ages and stops triggering below the line.
+function AgeSlider({ sig, s, age, setAge }) {
+  const cross = Array.from({ length: MAX_AGE + 1 }, (_, d) => d).find((d) => scoreSignal(sig, addDays(sig.date, d)).total < s.threshold);
+  const today = daysBetween(sig.date, todayISO());
+  const marks = [
+    { d: 0, label: 'Release' },
+    today >= 0 && today <= MAX_AGE ? { d: today, label: 'Today', now: true } : null,
+    { d: cross, label: `Below ${s.threshold}` },
+    { d: daysBetween(sig.date, NRF), label: 'NRF' },
+  ].filter(Boolean);
+  return (
+    <div className="age">
+      <div className="age-top">
+        <label htmlFor="sig-age">Score it on <strong className="mono">{fmt(addDays(sig.date, age), true)}</strong></label>
+        <span className="muted">{age === 0 ? 'the day it was published' : `${age} days after the release`}</span>
+      </div>
+      <div className="age-track">
+        <input id="sig-age" type="range" min="0" max={MAX_AGE} value={age} onChange={(e) => setAge(Number(e.target.value))}
+          aria-valuetext={`${fmt(addDays(sig.date, age), true)}, ${age} days old`} />
+        <i className="age-cross" style={{ left: `${(cross / MAX_AGE) * 100}%` }} aria-hidden />
+      </div>
+      <div className="age-marks">
+        {marks.map((m) => (
+          <button key={m.label} type="button" className={`age-mark ${m.now ? 'now' : ''} ${age === m.d ? 'on' : ''}`}
+            style={{ left: `${(m.d / MAX_AGE) * 100}%` }} onClick={() => setAge(m.d)}>
+            {m.label}<span className="mono">{fmt(addDays(sig.date, m.d))}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Signal({ s }) {
   const [broken, setBroken] = useState(false);
+  const [age, setAge] = useState(0);
   const [cto, sap] = s.signals;
-  const asOf = s.storyDate;
+  const asOf = addDays(cto.date, age);
 
   return (
     <div className="art-stack">
@@ -56,15 +93,10 @@ export default function Signal({ s }) {
         <ul className="facts">
           {s.facts.map((f) => <li key={f}>{f}</li>)}
         </ul>
-      </div>
-
-      <div className="panel">
-        <PanelHead title="Signal record"><Badge kind="simulated" label="Record simulated" /></PanelHead>
         <dl className="sig-row">
-          <div><dt>Signal</dt><dd>{s.row.signal}</dd></div>
-          <div><dt>Proof</dt><dd><Src id={s.row.proof}>press release</Src></dd></div>
-          <div><dt>Expires</dt><dd>{s.row.expires} <Badge kind="assumed" id="window" /></dd></div>
+          <div><dt>Logged as</dt><dd>{s.row.signal} <Badge kind="simulated" label="Record simulated" /></dd></div>
           <div><dt>Owner</dt><dd>{s.row.owner}</dd></div>
+          <div><dt>Expires</dt><dd>{s.row.expires} <Badge kind="assumed" id="window" /></dd></div>
           <div><dt>Next step</dt><dd>{s.row.next}</dd></div>
         </dl>
       </div>
@@ -74,15 +106,16 @@ export default function Signal({ s }) {
           <Badge kind="working" label="Math working" />
           <Badge kind="assumed" id="weights" label="Weights assumed" />
         </PanelHead>
+        <AgeSlider sig={cto} s={s} age={age} setAge={setAge} />
         <ScoreCard sig={cto} s={s} asOf={asOf} live />
         {broken && (
           <>
-            <ScoreCard sig={sap} s={s} asOf={asOf} />
+            <ScoreCard sig={sap} s={s} asOf={s.storyDate} />
             <div className="alert" role="status">
               <div className="stamp">Flagged</div>
               <strong>{s.breakIt.alertTitle}</strong>
               <p>{s.breakIt.alert}</p>
-              <p className="mono small">{s.breakIt.fixer}</p>
+              <p className="small">{s.breakIt.fixer}</p>
             </div>
           </>
         )}

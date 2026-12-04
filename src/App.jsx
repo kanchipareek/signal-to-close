@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import story from './story.json';
-import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer } from './lib.jsx';
+import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer, daysBetween, todayISO } from './lib.jsx';
 import BuyerInbox from './screens/BuyerInbox.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
@@ -33,22 +33,31 @@ function useHash() {
 }
 
 const THEME_KEY = 'stc-theme';
-const sysTheme = () => (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const root = document.documentElement;
+// The theme lives on our own attribute (data-stc), never on color-scheme or data-theme, which a host page can set.
+// Until the viewer flips the switch it follows the host's theme if it states one, else the system.
+const hostTheme = () => {
+  const h = root.dataset.theme;
+  if (h === 'light' || h === 'dark') return h;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+const storedTheme = () => { try { const v = localStorage.getItem(THEME_KEY); return v === 'light' || v === 'dark' ? v : null; } catch { return null; } };
 
-// Light or dark. Follows the system until the viewer flips it; the choice is remembered on this device only.
 function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || sysTheme());
+  const [theme, setTheme] = useState(() => root.dataset.stc || storedTheme() || hostTheme());
+  useEffect(() => { root.dataset.stc = theme; }, [theme]);
   useEffect(() => {
+    const follow = () => { if (!storedTheme()) setTheme(hostTheme()); };
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mq) return;
-    const on = () => { if (!document.documentElement.dataset.theme) setTheme(sysTheme()); };
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    mq?.addEventListener('change', follow);
+    const mo = new MutationObserver(follow);
+    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { mq?.removeEventListener('change', follow); mo.disconnect(); };
   }, []);
   const toggle = useCallback(() => {
     setTheme((cur) => {
       const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
+      root.dataset.stc = next;
       try { localStorage.setItem(THEME_KEY, next); } catch { /* private window: still switches for this visit */ }
       return next;
     });
@@ -117,12 +126,14 @@ function Clock({ active }) {
     );
   }
   const c = clockState(s.storyDate);
+  const rel = daysBetween(todayISO(), s.storyDate);
+  const when = rel === 0 ? 'today' : rel < 0 ? `${-rel} day${rel === -1 ? '' : 's'} ago` : `in ${rel} day${rel === 1 ? '' : 's'}`;
   const main = c.state === 'pending' ? `Starts in ${c.startsIn} days` : c.state === 'closed' ? 'Window closed' : `Day ${c.used} of ${c.days}`;
   return (
     <div className="clock" aria-label={`${main}. Story date ${fmt(s.storyDate, true)}`}>
       <span className="clock-main">{main}</span>
       <span className="clock-bar" aria-hidden><i style={{ width: `${(c.used / c.days) * 100}%` }} /></span>
-      <span className="clock-sub">{fmt(s.storyDate, true)}</span>
+      <span className="clock-sub">{fmt(s.storyDate, true)} <span className={`clock-rel ${rel > 0 ? 'ahead' : ''}`}>· {when}</span></span>
     </div>
   );
 }
@@ -158,8 +169,7 @@ function Masthead({ active, theme, onTheme, open, lens, onLens, onPresent }) {
         <Clock active={active} />
         <div className="mast-actions">
           <LensSwitch lens={lens} onLens={onLens} />
-          <button className="btn band hide-sm" onClick={() => open({ type: 'legend' })}>Labels</button>
-          <button className="btn band hide-sm" onClick={() => open({ type: 'sources' })}>Sources</button>
+          <button className="btn band hide-sm" onClick={() => open({ type: 'sources' })}>Labels and sources</button>
           <button className="btn band hide-sm" onClick={onPresent} title="Presenter mode (P)">{ui.present}</button>
           <ThemeToggle theme={theme} onToggle={onTheme} />
         </div>
@@ -225,7 +235,7 @@ function Drawer({ open, onClose }) {
             <a className="btn primary" href={focusSrc.url} target="_blank" rel="noreferrer">Open the page</a>
           </section>
         )}
-        {open.type === 'legend' && (
+        {(open.type === 'legend' || open.type === 'sources') && (
           <section className="focus">
             <h3>{ui.legendTitle}</h3>
             <ul className="legend">
@@ -281,14 +291,10 @@ function TermTaps({ terms }) {
   );
 }
 
-function Strip({ s }) {
-  return (
-    <div className="strip">
-      {['happened', 'acted', 'next'].map((k) => (
-        s.strip[k] ? <div key={k}><b>{ui.stripLabels[k]}</b>{s.strip[k]}</div> : null
-      ))}
-    </div>
-  );
+// Who acts at this step, one line under the story. The full what / who / what's seen next is the journey table.
+function WhoActs({ s }) {
+  if (!s.strip?.acted || !s.stage) return null;
+  return <p className="who-acts"><span>{ui.stripLabels.acted}</span>{s.strip.acted}</p>;
 }
 
 function NotBuilt({ s }) {
@@ -305,7 +311,6 @@ function Section({ s, isActive, lens }) {
     return (
       <section className={`wrap screen full ${isActive ? 'is-active' : ''}`} id={s.id}>
         {React.createElement(FULL[s.id], { s })}
-        <Strip s={s} />
       </section>
     );
   }
@@ -318,13 +323,13 @@ function Section({ s, isActive, lens }) {
         <h1>{s.title}</h1>
         {s.lede && <p className="lede">{s.lede}</p>}
         {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
+        <WhoActs s={s} />
         <TermTaps terms={s.terms} />
       </div>
       <div className="artifact">
         {lens === 'buyer' && s.id === 'engagement' && <p className="lens-note">{buyerLens.engagementNote}</p>}
         {buyerSide ? <BuyerInbox s={s} /> : Art ? <Art s={s} /> : <NotBuilt s={s} />}
       </div>
-      <Strip s={s} />
     </section>
   );
 }

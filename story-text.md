@@ -48,6 +48,9 @@ strip:
   happened: Nothing yet. This is the outcome, shown first.
   acted: No one. You are about to follow the account from the start.
   next: The whole journey on one page: eight steps, who acts at each, and what each side sees.
+nrf: 2027-01-11
+todayNote: Above this line: what the system would have done by now. Below: the plan, still ahead.
+scaleNote: Drawn to scale. The bar under the axis is the 90-day window after the new CTDO starts. The window is still open today.
 
 
 ## Screen 1 · The whole journey
@@ -368,7 +371,7 @@ eyebrow: 04 · Contacts
 title: Source, check, clean. Then it lands in the CRM.
 body:
   - The CRM is only useful if what goes in is right. So every contact passes the same checks before it lands.
-  - Run the steps. Watch the change log below: new lines are highlighted.
+  - Run each step. What it changed shows right under the button, and the tab below opens on the record it touched.
 terms:
   - crm
 steps:
@@ -418,6 +421,11 @@ log:
     action: Owner set
     detail: Account executive, retail
     by: Territory rule
+  -
+    t: 10:03
+    action: First seats set
+    detail: VP, Store Operations (problem owner), then the CTDO (approver)
+    by: Account executive
   -
     t: 10:04
     action: Added
@@ -469,6 +477,9 @@ record:
     k: Owner
     v: Account executive, retail
   -
+    k: First seats
+    v: VP, Store Operations, then the CTDO
+  -
     k: Why now
     v: New CTDO named 21 Oct 2026
     source: Tractor Supply newsroom
@@ -507,7 +518,7 @@ eyebrow: 05 · Outreach
 title: Four touches. Each one has a reason.
 body:
   - This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.
-  - Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Switch between what the seller sees and what lands with the buyer.
+  - Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Point at a reason to see the line it backs.
 terms:
   - sequence
 sender: Account executive, Grid Dynamics
@@ -531,12 +542,15 @@ touches:
       -
         text: Named EVP, CTDO on 21 Oct, started 26 Oct
         source: Tractor Supply newsroom
+        match: Congratulations on joining Tractor Supply
       -
         text: EVP and CIO at The Home Depot, 2022 to 2025
         source: Tractor Supply newsroom
+        match: your Home Depot run
       -
         text: Specialty retailers: Grid Dynamics' retail growth is "driven by increased demand from specialty retailers"
         source: SEC EDGAR
+        match: specialty retailers
   -
     date: Thu 5 Nov
     day: 10
@@ -559,15 +573,19 @@ touches:
       -
         text: "friendly, responsive and seasoned advice"
         source: SEC EDGAR
+        match: "friendly, responsive and seasoned advice"
       -
         text: 2,602 stores
         source: SEC EDGAR
+        match: 2,602 stores
       -
         text: SleepExpert.AI, 6,000+ Sleep Experts, 2,200+ stores
         source: Grid Dynamics
+        match: 6,000+ Sleep Experts instant answers across 2,200+ stores
       -
         text: "Products, promos and policies change every week" is our framing, not their words
         ASSUMED: Associate pain point
+        match: when products, promos and policies change every week
   -
     date: Thu 12 Nov
     day: 17
@@ -588,8 +606,10 @@ touches:
       -
         text: Built on Vertex AI and Gemini
         source: Grid Dynamics
+        match: Vertex AI and Gemini
       -
         text: Technical seat gets the how, not the why
+        match: how it's put together
   -
     date: Thu 19 Nov
     day: 24
@@ -616,14 +636,18 @@ touches:
       -
         text: NRF 2027, 10–12 Jan, Javits Center
         source: National Retail Federation
+        match: NRF in New York, 10 to 12 January
       -
         text: Grid Dynamics at NRF 2027
         ASSUMED: Grid Dynamics at NRF 2027
+        match: We'll be at NRF
       -
         text: What we built with Mattress Firm: SleepExpert.AI
         source: Grid Dynamics
+        match: what we built with Mattress Firm
       -
         text: "If store associate tools are on your list": a question, not a claim
+        match: If store associate tools are on your list for the year
 previewStamp: Preview, not sent
 breakIt:
   button: Break it: bounce the 5 Nov email
@@ -823,11 +847,11 @@ body:
 working:
   - The route, the 90-day clock, deep links, arrow keys, presenter mode, the buyer view and the light and dark themes
   - ICP filter checks, run against Tractor Supply's sourced facts
-  - Signal score math, and the stale-signal flag
-  - Signal clock countdown
+  - Signal score math, the age slider and the stale-signal flag
+  - The 90-day clock, read against today's date
   - Buying-group map: tap any seat
   - Contact checks: duplicate merge, the no-source block, the change log
-  - Seller and buyer views of every draft
+  - Seller and buyer views of every draft, each line tied to its source
   - Engagement score rules and bands
   - Days from signal to first meeting
 simulated:
@@ -922,7 +946,7 @@ sourcesTitle: Sources
 sourcesNote: Every real fact in this demo comes from one of these public pages.
 stripLabels:
   happened: What just happened
-  acted: Who acted
+  acted: Who acts
   next: What the buyer or seller sees next
 prev: Back
 next: Next

@@ -12,6 +12,12 @@ const DAY = 86400000;
 export const toDate = (iso) => new Date(iso + 'T12:00:00Z');
 export const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const addDays = (iso, n) => new Date(toDate(iso).getTime() + n * DAY).toISOString().slice(0, 10);
+// The viewer's own date, read from the local clock (not UTC), so "today" is today wherever the demo is opened.
+export const todayISO = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 export const fmt = (iso, year = false) => {
   const d = toDate(iso);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}${year ? ' ' + d.getUTCFullYear() : ''}`;

@@ -104,7 +104,10 @@
         "from": "2026-10-21",
         "to": "2027-01-24"
       },
-      "short": "Start"
+      "short": "Start",
+      "nrf": "2027-01-11",
+      "todayNote": "Above this line: what the system would have done by now. Below: the plan, still ahead.",
+      "scaleNote": "Drawn to scale. The bar under the axis is the 90-day window after the new CTDO starts. The window is still open today."
     },
     {
       "id": "journey",
@@ -557,7 +560,7 @@
       "title": "Source, check, clean. Then it lands in the CRM.",
       "body": [
         "The CRM is only useful if what goes in is right. So every contact passes the same checks before it lands.",
-        "Run the steps. Watch the change log below: new lines are highlighted."
+        "Run each step. What it changed shows right under the button, and the tab below opens on the record it touched."
       ],
       "terms": [
         "crm"
@@ -632,55 +635,62 @@
         },
         {
           "step": 1,
+          "t": "10:03",
+          "action": "First seats set",
+          "detail": "VP, Store Operations (problem owner), then the CTDO (approver)",
+          "by": "Account executive"
+        },
+        {
+          "step": 2,
           "t": "10:04",
           "action": "Added",
           "detail": "Fahim Siddiqui · EVP, CTDO · source linked",
           "by": "Account executive"
         },
         {
-          "step": 1,
+          "step": 2,
           "t": "10:05",
           "action": "Added",
           "detail": "VP, Store Operations · name withheld",
           "by": "List import"
         },
         {
-          "step": 1,
+          "step": 2,
           "t": "10:05",
           "action": "Added",
           "detail": "Vice President Store Ops · name withheld",
           "by": "Second list import"
         },
         {
-          "step": 2,
+          "step": 3,
           "t": "10:06",
           "action": "Verified",
           "detail": "2 valid · 1 risky",
           "by": "System"
         },
         {
-          "step": 3,
+          "step": 4,
           "t": "10:06",
           "action": "Merged duplicate",
           "detail": "\"Vice President Store Ops\" into \"VP, Store Operations\" · kept the valid address",
           "by": "System, approved by AE"
         },
         {
-          "step": 4,
+          "step": 5,
           "t": "10:07",
           "action": "Field set",
           "detail": "Why now: new CTDO named 21 Oct 2026",
           "by": "System"
         },
         {
-          "step": 4,
+          "step": 5,
           "t": "10:07",
           "action": "Field set",
           "detail": "Signal expires: 24 Jan 2027",
           "by": "System"
         },
         {
-          "step": 4,
+          "step": 5,
           "t": "10:07",
           "action": "Field set",
           "detail": "Next step: first touch on Tue 3 Nov",
@@ -701,18 +711,26 @@
           "v": "Account executive, retail"
         },
         {
+          "k": "First seats",
+          "v": "VP, Store Operations, then the CTDO",
+          "from": 1
+        },
+        {
           "k": "Why now",
           "v": "New CTDO named 21 Oct 2026",
-          "src": "tsco-pr"
+          "src": "tsco-pr",
+          "from": 5
         },
         {
           "k": "Signal strength",
-          "v": "score"
+          "v": "score",
+          "from": 5
         },
         {
           "k": "Signal expires",
           "v": "24 Jan 2027",
-          "assumed": "window"
+          "assumed": "window",
+          "from": 5
         },
         {
           "k": "Stage",
@@ -720,7 +738,8 @@
         },
         {
           "k": "Next step",
-          "v": "First touch, Tue 3 Nov"
+          "v": "First touch, Tue 3 Nov",
+          "from": 5
         }
       ],
       "breakIt": {
@@ -750,7 +769,7 @@
       "title": "Four touches. Each one has a reason.",
       "body": [
         "This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.",
-        "Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Switch between what the seller sees and what lands with the buyer."
+        "Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Point at a reason to see the line it backs."
       ],
       "terms": [
         "sequence"
@@ -782,15 +801,18 @@
             },
             {
               "text": "Named EVP, CTDO on 21 Oct, started 26 Oct",
-              "src": "tsco-pr"
+              "src": "tsco-pr",
+              "match": "Congratulations on joining Tractor Supply"
             },
             {
               "text": "EVP and CIO at The Home Depot, 2022 to 2025",
-              "src": "tsco-pr"
+              "src": "tsco-pr",
+              "match": "your Home Depot run"
             },
             {
               "text": "Specialty retailers: Grid Dynamics' retail growth is \"driven by increased demand from specialty retailers\"",
-              "src": "grid-q3"
+              "src": "grid-q3",
+              "match": "specialty retailers"
             }
           ]
         },
@@ -807,19 +829,23 @@
           "why": [
             {
               "text": "\"friendly, responsive and seasoned advice\"",
-              "src": "tsco-10k"
+              "src": "tsco-10k",
+              "match": "\"friendly, responsive and seasoned advice\""
             },
             {
               "text": "2,602 stores",
-              "src": "tsco-10k"
+              "src": "tsco-10k",
+              "match": "2,602 stores"
             },
             {
               "text": "SleepExpert.AI, 6,000+ Sleep Experts, 2,200+ stores",
-              "src": "grid-sleep"
+              "src": "grid-sleep",
+              "match": "6,000+ Sleep Experts instant answers across 2,200+ stores"
             },
             {
               "text": "\"Products, promos and policies change every week\" is our framing, not their words",
-              "assumed": "associate-pain"
+              "assumed": "associate-pain",
+              "match": "when products, promos and policies change every week"
             }
           ]
         },
@@ -835,11 +861,13 @@
           "why": [
             {
               "text": "Built on Vertex AI and Gemini",
-              "src": "grid-sleep"
+              "src": "grid-sleep",
+              "match": "Vertex AI and Gemini"
             },
             {
               "text": "Technical seat gets the how, not the why",
-              "kind": "rule"
+              "kind": "rule",
+              "match": "how it's put together"
             }
           ]
         },
@@ -864,19 +892,23 @@
           "why": [
             {
               "text": "NRF 2027, 10–12 Jan, Javits Center",
-              "src": "nrf27"
+              "src": "nrf27",
+              "match": "NRF in New York, 10 to 12 January"
             },
             {
               "text": "Grid Dynamics at NRF 2027",
-              "assumed": "gd-nrf27"
+              "assumed": "gd-nrf27",
+              "match": "We'll be at NRF"
             },
             {
               "text": "What we built with Mattress Firm: SleepExpert.AI",
-              "src": "grid-sleep"
+              "src": "grid-sleep",
+              "match": "what we built with Mattress Firm"
             },
             {
               "text": "\"If store associate tools are on your list\": a question, not a claim",
-              "kind": "rule"
+              "kind": "rule",
+              "match": "If store associate tools are on your list for the year"
             }
           ]
         }
@@ -1132,11 +1164,11 @@
       "working": [
         "The route, the 90-day clock, deep links, arrow keys, presenter mode, the buyer view and the light and dark themes",
         "ICP filter checks, run against Tractor Supply's sourced facts",
-        "Signal score math, and the stale-signal flag",
-        "Signal clock countdown",
+        "Signal score math, the age slider and the stale-signal flag",
+        "The 90-day clock, read against today's date",
         "Buying-group map: tap any seat",
         "Contact checks: duplicate merge, the no-source block, the change log",
-        "Seller and buyer views of every draft",
+        "Seller and buyer views of every draft, each line tied to its source",
         "Engagement score rules and bands",
         "Days from signal to first meeting"
       ],
@@ -1321,7 +1353,7 @@
     "sourcesNote": "Every real fact in this demo comes from one of these public pages.",
     "stripLabels": {
       "happened": "What just happened",
-      "acted": "Who acted",
+      "acted": "Who acts",
       "next": "What the buyer or seller sees next"
     },
     "prev": "Back",

@@ -12,7 +12,7 @@ export default function BuyingGroup({ s }) {
   const nextSeat = all[idx + 1];
 
   return (
-    <div className="art-stack">
+    <div className="art-stack bg-duo">
       <div className="panel">
         <PanelHead title="Buying group map · tap a seat">
           <Badge kind="assumed" id="seats" label="Seats assumed" />
