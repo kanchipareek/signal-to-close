@@ -45,7 +45,7 @@ export default function Final({ s }) {
             </li>
           ))}
         </ol>
-        <div className="actions"><a className="btn primary" href="#start">{story.ui.backToStart} ↑</a></div>
+        <div className="actions"><a className="btn primary" href="#start">{story.ui.backToStart} ↗</a></div>
       </div>
     </div>
   );

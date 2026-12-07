@@ -100,7 +100,7 @@ export function Title({ text }) {
 export function PanelHead({ title, children }) {
   return (
     <div className="panel-head">
-      <span className="eyebrow">{title}</span>
+      <span className="panel-title">{title}</span>
       <span className="panel-badges">{children}</span>
     </div>
   );
@@ -114,7 +114,7 @@ export function NextLink({ from }) {
   const i = story.screens.findIndex((x) => x.id === from);
   const n = story.screens[i + 1];
   if (!n) return null;
-  return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {screenName(n)} ↓</a>;
+  return <a className="btn primary" href={`#${n.id}`}>{story.ui.next}: {screenName(n)} ↗</a>;
 }
 
 // ---------- motion ----------

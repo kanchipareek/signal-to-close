@@ -44,7 +44,7 @@ export default function BuyingGroup({ s }) {
         </ul>
         <div className="actions">
           {nextSeat
-            ? <button className="btn primary" onClick={() => setSel(nextSeat.id)}>{story.ui.nextSeat}: {nextSeat.title} →</button>
+            ? <button className="btn primary" onClick={() => setSel(nextSeat.id)}>{story.ui.nextSeat}: {nextSeat.title} ↗</button>
             : <NextLink from={s.id} />}
         </div>
       </div>

@@ -29,6 +29,7 @@ export default function Start({ s }) {
   return (
     <div className="start">
       <div className="start-copy">
+        {s.eyebrow && <div className="eyebrow signal">{s.eyebrow}</div>}
         <h1 className="start-title"><Title text={s.title} /></h1>
         <p className="lede">{s.lede}</p>
         {c.state === 'running' && (
@@ -40,7 +41,7 @@ export default function Start({ s }) {
           </dl>
         )}
         <div className="start-cta">
-          <a className="btn primary cta" href={`#${next.id}`}>{s.cta} ↓</a>
+          <a className="btn primary cta" href={`#${next.id}`}>{s.cta} ↗</a>
           <Badge kind="simulated" label="Meeting simulated" />
         </div>
         <p className="howto">{s.howTo}</p>

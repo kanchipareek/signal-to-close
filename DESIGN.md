@@ -8,48 +8,46 @@ next to the live product screen on the right, so the interactive part is always 
 
 Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logic lives in the components.
 
-## The rule (house style, 7 Dec)
+## Source of truth: Motive GTM brand book v1.0 (Sept 2026)
 
-- **Colour:** one accent only, olive `#A3C420`, in tiny amounts (about 5-10% of a screen): logo dot, main
-  button, link hover, the Today marker, and one serif phrase per title. Never body text, big backgrounds or
-  gradients. No second accent. Base is dark navy (`#0A1530` family) or cream (`#FAF8F2`). No pure white page,
-  no pure black, no purple.
-- **Fonts:** Geist for text, Geist Mono for numbers and labels, Instrument Serif italic for ONE olive phrase per
-  screen (wrap it in `_underscores_` in a title in `story.json`; `Title` in `lib.jsx` renders it).
-- **Words:** plain, short, sharp, sentence case, digits, numbers first. No emoji. Banned: empower, holistic,
-  leverage, synergy, journey, unlock, transform, world-class, cutting-edge.
-- **Look:** flat ground, 1px borders instead of shadows, no glass, blur or blobs. Buttons are 8px rectangles, one
-  main (olive) button per screen, badges are pills. Motion: gentle fades only, no bounces, no pulsing.
-- The hatch on "Assumed" labels is the one pattern allowed: it carries meaning.
+The demo follows Amit's Motive GTM brand book. Where this file and the brand book disagree, the brand book wins.
+The PDF itself stays out of the repo.
 
-## Type
+- **Logo:** "motive." in Geist 700 lowercase, -4% tracking, with a **square** olive stop. In the header at 22px as
+  the wordmark alone (the full lockup with the GTM superscript needs 28px; p.9). The current mark is a STAND-IN set
+  in CSS to p.6 and p.8 until the supplied SVG files arrive; the brand book says to place the supplied file.
+- **Colour:** olive `#A3C420` is the only accent (hover `#BFE335`): logo stop, primary button fill, link hover and
+  underline, focus ring (2px, 2px offset), the italic phrase on dark, the eyebrow dot. Never body text, never a
+  large fill, never text on bone. Today and the current step are ink, not olive.
+- **Neutrals:** dark canvas ink-900 `#0A1530`, panels ink-800 `#0F2349`, selection ink-700 `#18305E`, secondary
+  text fog-300 `#B0BACB`, strong lines fog-600 `#3E4A63`, ink text bone-100 `#FAF8F2`. Light canvas bone-100
+  `#FAF8F2`, sunken bone-200 `#F5F1E8`, secondary text fog-600, ink-900 text. No pure white or black.
+- **Type:** Geist 400 body (1.55), 500 headlines and labels, 600 buttons, 700 the wordmark only; no bold body copy.
+  Geist Mono for data, dates, badges and eyebrows (12px, uppercase, +18% tracking, olive dot). Instrument Serif
+  italic for ONE phrase per screen: olive on dark, ink on light (`_phrase_` in a title in `story.json`).
+- **Shapes:** 8px buttons and cards, 12px large surfaces, 4px inputs, pill badges. Hairlines, no shadows, no glass
+  or blur. One primary button per screen, with the ↗ velocity arrow on primary only.
+- **Motion:** easing `cubic-bezier(.2, .7, .1, 1)`; 120ms state change, 200ms component, 320ms page reveal with a
+  12px upward fade. Press: 92% scale. No springs or bounces, no loops.
+- **Voice:** plain, sharp, sentence case (caps only in eyebrows), numbers first in digits, "we" and "you", no emoji.
+  Banned: empower, holistic, leverage, synergy, journey, partner (verb), unlock, transform, world-class,
+  cutting-edge, next-generation.
+- The hatch on "Assumed" labels stays: it carries meaning.
 
-| Style       | Face                          | Used for                                              |
-|-------------|-------------------------------|-------------------------------------------------------|
-| Headlines   | **Geist** 700                 | 38px steps, 52px start, -0.02em                       |
-| One phrase  | **Instrument Serif** italic, olive | One phrase per screen title, nothing else        |
-| Text        | **Geist** 400/500/600         | Body 16.5px / 1.6, product screens 14px               |
-| Figures, labels | **Geist Mono** 400/500    | Dates, scores, counts, panel labels, badges           |
-
-## Color
+## Color tokens
 
 | Role                     | Dark (default) | Light     |
 |--------------------------|----------------|-----------|
-| Ground and panels        | `#0A1530`      | `#FAF8F2` |
-| Sunken areas             | `#0E1B3B`      | `#F2EFE5` |
-| Selected row or column   | `#132347`      | `#EBE7DA` |
-| Ink (headlines, strong)  | `#FAF8F2`      | `#0A1530` |
-| Content text             | `#D9DCE4`      | `#1F2A44` |
-| Secondary                | `#939CB3`      | `#5B6479` |
-| Hairline / strong line   | `#1D2A4C` / `#2E3C62` | `#E3DED0` / `#C9C3B2` |
-| Links                    | ink, underlined; olive on hover | same |
-| Olive accent (fills)     | `#A3C420`      | `#A3C420` |
-| Olive as text or a thin line | `#A3C420`  | `#5D7210` (the bright olive is unreadable on cream) |
-| Main button              | olive fill, navy text | olive fill, navy text |
+| Canvas                   | `#0A1530` ink-900 | `#FAF8F2` bone-100 |
+| Panels                   | `#0F2349` ink-800 | `#FDFCF8` |
+| Sunken areas             | `#0A1530`      | `#F5F1E8` bone-200 |
+| Selected row or column   | `#18305E` ink-700 | `#EEE9DC` |
+| Ink                      | `#FAF8F2`      | `#0A1530` |
+| Content text             | `#DDE2EA`      | `#1E2944` |
+| Secondary                | `#B0BACB` fog-300 | `#3E4A63` fog-600 |
+| Hairline / strong line   | `#1B3264` / `#3E4A63` | `#E6E0D2` / `#CEC7B6` |
 
-- Every text pairing passes WCAG AA in both themes (checked by script).
-- The theme lives on our own attribute, `data-stc`, set before first paint (saved under `stc-theme-2`). Dark until
-  the viewer flips the switch; the choice is remembered on that device.
+- The theme lives on our own attribute, `data-stc`, saved under `stc-theme-2`. Dark until the viewer flips it.
 - Never borrow Tractor Supply's or Grid Dynamics' brand colors or logos.
 
 ## Labels: told apart by shape, sentence case

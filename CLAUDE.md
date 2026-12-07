@@ -2,7 +2,10 @@
 
 Read `DESIGN.md` before touching any code. Words live in `src/story.json`, visuals in `src/styles.css`.
 
-## House style
+## House style: Motive GTM brand book v1.0 (see DESIGN.md; the brand book wins)
+
+- The header mark is a CSS stand-in for the Motive lockup until Amit sends the SVGs. Replace it with the supplied file; never redraw it.
+- Olive is never text on bone (light mode): the italic phrase turns ink there. Geist 700 is for the wordmark only.
 
 - Colour: one accent only, olive `#A3C420`, tiny amounts (about 5-10% of the screen): logo dot, main button, link hover (plus the Today marker and one serif phrase per title). Never for body text, big backgrounds or gradients. No second accent.
 - Base is dark navy (`#0A1530` family, the default) and cream (`#FAF8F2`). No pure white page, no pure black, no purple gradients.

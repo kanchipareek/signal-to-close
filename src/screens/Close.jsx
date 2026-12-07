@@ -70,7 +70,7 @@ export default function Close({ s }) {
         )}
         <div className="actions">
           {path === 'won'
-            ? <button className="btn primary" onClick={() => setPath('notnow')}>{story.ui.otherPath}: {notnow.label} →</button>
+            ? <button className="btn primary" onClick={() => setPath('notnow')}>{story.ui.otherPath}: {notnow.label} ↗</button>
             : <NextLink from={s.id} />}
         </div>
       </div>

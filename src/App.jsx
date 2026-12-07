@@ -152,7 +152,11 @@ function Masthead({ active, theme, onTheme, open, lens, onLens, onPresent }) {
   return (
     <header className="mast">
       <div className="wrap mast-top">
-        <a className="brand" href="#start">{meta.product}<span>{meta.seller} × {meta.account}</span></a>
+        <div className="brand-row">
+          {/* Motive GTM lockup: stand-in to brand book p.6 until the supplied SVG is placed */}
+          <a className="lockup" href="#start" aria-label="Motive GTM, back to start">motive<i className="stop" aria-hidden="true" /></a>
+          <a className="brand" href="#start">{meta.product}<span>{meta.seller} × {meta.account}</span></a>
+        </div>
         <Clock active={active} />
         <div className="mast-actions">
           <LensSwitch lens={lens} onLens={onLens} />
@@ -307,6 +311,7 @@ function Section({ s, isActive, lens }) {
   return (
     <section className={`wrap screen ${s.layout === 'stack' ? 'stack' : 'split'} ${isActive ? 'is-active' : ''}`} id={s.id}>
       <div className="story">
+        {s.eyebrow && <div className="eyebrow signal">{s.eyebrow}</div>}
         <h1><Title text={s.title} /></h1>
         {s.lede && <p className="lede">{s.lede}</p>}
         {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}

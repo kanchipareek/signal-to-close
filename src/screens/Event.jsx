@@ -49,7 +49,7 @@ export default function Event({ s }) {
         </dl>
         <div className="actions">
           {b === keys[0]
-            ? <button className="btn primary" onClick={() => setB(keys[1])}>{story.ui.otherPath}: {s.branches[keys[1]].label} →</button>
+            ? <button className="btn primary" onClick={() => setB(keys[1])}>{story.ui.otherPath}: {s.branches[keys[1]].label} ↗</button>
             : <NextLink from={s.id} />}
         </div>
       </div>

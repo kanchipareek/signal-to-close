@@ -76,7 +76,7 @@ export default function Outreach({ s }) {
           </ol>
           <div className="actions">
             {nextT
-              ? <button className="btn primary" onClick={() => pick(nextT.id)}>{story.ui.nextTouch} →</button>
+              ? <button className="btn primary" onClick={() => pick(nextT.id)}>{story.ui.nextTouch} ↗</button>
               : <NextLink from={s.id} />}
           </div>
         </div>

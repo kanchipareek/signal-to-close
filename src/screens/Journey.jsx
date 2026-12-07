@@ -77,7 +77,7 @@ export default function Journey({ s }) {
 
         <div className="actions">
           {sel < s.steps.length - 1
-            ? <button className="btn primary" onClick={() => setSel(sel + 1)}>{s.nextStep}: {label(s.steps[sel + 1].to)} →</button>
+            ? <button className="btn primary" onClick={() => setSel(sel + 1)}>{s.nextStep}: {label(s.steps[sel + 1].to)} ↗</button>
             : <NextLink from={s.id} />}
           {sel > 0 && <button className="btn ghost" onClick={() => setSel(0)}>Back to step 1</button>}
         </div>
