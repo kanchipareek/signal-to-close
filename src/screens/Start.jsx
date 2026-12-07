@@ -1,6 +1,6 @@
 import React from 'react';
 import story from '../story.json';
-import { Badge, Src, PanelHead, daysBetween, fmt, todayISO, clockState } from '../lib.jsx';
+import { Badge, Src, PanelHead, daysBetween, fmt, todayISO, clockState, Title } from '../lib.jsx';
 
 // Screen 0: outcome first. Full width. The timeline is drawn to scale by date.
 function Label({ t }) {
@@ -29,7 +29,7 @@ export default function Start({ s }) {
   return (
     <div className="start">
       <div className="start-copy">
-        <h1 className="start-title">{s.title}</h1>
+        <h1 className="start-title"><Title text={s.title} /></h1>
         <p className="lede">{s.lede}</p>
         {c.state === 'running' && (
           <dl className="today-strip" aria-label="Where the account is today">

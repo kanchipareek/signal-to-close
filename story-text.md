@@ -47,15 +47,15 @@ howTo: Scroll, or use the left and right arrow keys. The route at the top shows 
 strip:
   happened: Nothing yet. This is the outcome, shown first.
   acted: No one. You are about to follow the account from the start.
-  next: The whole journey on one page: eight steps, who acts at each, and what each side sees.
+  next: All eight steps on one page: eight steps, who acts at each, and what each side sees.
 nrf: 2027-01-11
 todayNote: Above this line: what the system would have done by now. Below: the plan, still ahead.
 scaleNote: Drawn to scale. The bar under the axis is the 90-day window after the new CTDO starts. The window is still open today.
 
 
-## Screen 1 · The whole journey
+## Screen 1 · All eight steps
 
-eyebrow: The whole journey
+eyebrow: All eight steps
 title: Eight steps, one account. Who acts at each.
 body:
   - Steps run across, the people who act run down. Pick a step to see what the seller and the buyer each see. The buyer's lane stays empty for the first four steps: the work happens before the first message.

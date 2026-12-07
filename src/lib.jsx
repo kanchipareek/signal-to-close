@@ -89,6 +89,13 @@ export function Rich({ text }) {
   });
 }
 
+// A screen title. The one phrase wrapped in _underscores_ is set in olive serif italic: one per screen.
+export function Title({ text }) {
+  return text.split(/(_[^_]+_)/g).filter(Boolean).map((p, i) => (
+    p.startsWith('_') && p.endsWith('_') ? <em key={i} className="olive">{p.slice(1, -1)}</em> : <React.Fragment key={i}>{p}</React.Fragment>
+  ));
+}
+
 // Small helper for a panel heading with its label(s)
 export function PanelHead({ title, children }) {
   return (

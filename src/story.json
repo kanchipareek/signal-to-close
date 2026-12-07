@@ -52,7 +52,7 @@
       "kind": "start",
       "stage": null,
       "eyebrow": "Case file · Grid Dynamics × Tractor Supply",
-      "title": "Tractor Supply, from a press release on 21 Oct to a meeting at NRF on 11 Jan.",
+      "title": "Tractor Supply, from a press release on 21 Oct to _a meeting at NRF_ on 11 Jan.",
       "titleBadge": "nrf-meeting",
       "lede": "A new CTDO sets priorities early. Arrive after that and you're pitching against a plan already made.",
       "cta": "See how it got here",
@@ -98,7 +98,7 @@
       "strip": {
         "happened": "Nothing yet. This is the outcome, shown first.",
         "acted": "No one. You are about to follow the account from the start.",
-        "next": "The whole journey on one page: eight steps, who acts at each, and what each side sees."
+        "next": "All eight steps on one page: eight steps, who acts at each, and what each side sees."
       },
       "axis": {
         "from": "2026-10-21",
@@ -113,8 +113,8 @@
       "id": "journey",
       "kind": "journey",
       "stage": null,
-      "eyebrow": "The whole journey",
-      "title": "Eight steps, one account. Who acts at each.",
+      "eyebrow": "All eight steps",
+      "title": "Eight steps, one account. _Who acts at each._",
       "body": [
         "Steps run across, the people who act run down. Pick a step to see what the seller and the buyer each see. The buyer's lane stays empty for the first four steps: the work happens before the first message."
       ],
@@ -233,7 +233,7 @@
         "acted": "",
         "next": "Why it's worth doing: the same week, by hand and with a connected system."
       },
-      "short": "Journey",
+      "short": "Overview",
       "layout": "stack",
       "lanes": [
         "Marketing",
@@ -253,7 +253,7 @@
       "kind": "before-after",
       "stage": null,
       "eyebrow": "Why bother",
-      "title": "The same week, two ways.",
+      "title": "The same week, _two ways._",
       "body": [
         "Deals average about $250,000 and are won through relationships, not clicks. The hard part is not writing emails. It is noticing the right moment and knowing who to talk to."
       ],
@@ -296,7 +296,7 @@
       "storyDate": null,
       "storyDateLabel": "Set before any signal",
       "eyebrow": "01 · ICP",
-      "title": "Who is worth chasing at all.",
+      "title": "Who is _worth chasing_ at all.",
       "body": [
         "**One segment, one service, one trigger.**",
         "Add the filters one at a time. Each one has a reason you can check."
@@ -363,7 +363,7 @@
       "stage": "signal",
       "storyDate": "2026-10-21",
       "eyebrow": "02 · Signal",
-      "title": "21 Oct. The signal fires.",
+      "title": "21 Oct. _The signal fires._",
       "body": [
         "This one is a press release from Tractor Supply itself, so the source is as good as it gets.",
         "The system scores it with four plain rules, sets an owner, and starts a clock. The new CTDO starts on 26 Oct. The window runs 90 days from then {assumed:window}."
@@ -459,7 +459,7 @@
       "stage": "buying-group",
       "storyDate": "2026-10-27",
       "eyebrow": "03 · Buying group",
-      "title": "One name is public. The rest are seats.",
+      "title": "One name is public. _The rest are seats._",
       "body": [
         "A deal this size is never one person's decision.",
         "Only the center seat has a real, public name. Every other seat is a job title, a guess about who would be in the room {assumed:seats}. No invented names.",
@@ -569,7 +569,7 @@
       "stage": "contacts",
       "storyDate": "2026-10-29",
       "eyebrow": "04 · Contacts",
-      "title": "Source, check, clean. Then it lands in the CRM.",
+      "title": "Source, check, clean. Then it _lands in the CRM._",
       "body": [
         "The CRM is only useful if what goes in is right. So every contact passes the same checks before it lands.",
         "Run each step. What it changed shows right under the button, and the tab below opens on the record it touched."
@@ -778,7 +778,7 @@
       "stage": "outreach",
       "storyDate": "2026-12-03",
       "eyebrow": "05 · Outreach",
-      "title": "Four touches. Each one has a reason.",
+      "title": "Four touches. _Each one has a reason._",
       "body": [
         "This one waits until the new CTDO has started, opens with no pitch, and gives each seat something specific to them.",
         "Personal means sourced: Tractor Supply's own words from its annual report, next to what Grid Dynamics built for Mattress Firm. Point at a reason to see the line it backs."
@@ -956,7 +956,7 @@
       "stage": "event",
       "storyDate": "2027-01-13",
       "eyebrow": "06 · Event",
-      "title": "NRF, 11 Jan. Inside the window.",
+      "title": "NRF, 11 Jan. _Inside the window._",
       "body": [
         "NRF's Retail's Big Show runs 10 to 12 January 2027 at the Javits Center in New York {src:nrf27}. Grid Dynamics exhibited in 2026 {src:grid-nrf26}. Whether it will be there in 2027 is not confirmed {assumed:gd-nrf27}.",
         "Two paths: the buyer comes, or doesn't."
@@ -1012,7 +1012,7 @@
       "stage": "engagement",
       "storyDate": "2027-01-12",
       "eyebrow": "07 · Engagement",
-      "title": "You are the buyer. React.",
+      "title": "You are the buyer. _React._",
       "body": [
         "Every reaction changes the account's score, and every score change tells the seller what to do next. The rules are written in plain words so anyone can argue with them {assumed:weights}.",
         "Try them in any order."
@@ -1079,7 +1079,7 @@
       "stage": "close",
       "storyDate": "2027-01-21",
       "eyebrow": "08 · Close or retarget",
-      "title": "Won, or not now. Both are handled.",
+      "title": "Won, or _not now._ Both are handled.",
       "body": [
         "Most accounts don't close on the first pass. A good system treats \"not now\" as a date, not a dead end."
       ],
@@ -1180,7 +1180,7 @@
       "kind": "final",
       "stage": null,
       "eyebrow": "The fine print, up front",
-      "title": "What's real, simulated and assumed.",
+      "title": "What's real, simulated and _assumed._",
       "body": [
         "Every element of this demo, sorted. Then what a real version would need to check with Tractor Supply before anyone acts on it."
       ],

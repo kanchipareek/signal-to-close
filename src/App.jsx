@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import story from './story.json';
-import { DrawerCtx, LensCtx, Badge, Rich, clockState, fmt, useDrawer, daysBetween, todayISO, reducedMotion } from './lib.jsx';
+import { DrawerCtx, LensCtx, Badge, Rich, Title, clockState, fmt, useDrawer, daysBetween, todayISO, reducedMotion } from './lib.jsx';
 import BuyerInbox from './screens/BuyerInbox.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
@@ -84,7 +84,7 @@ function Route({ active }) {
   const n = rail.length;
   const fill = cur < 0 ? 0 : Math.min(1, cur / (n - 1));
   return (
-    <nav className="route" aria-label="Steps of the journey">
+    <nav className="route" aria-label="Steps of the account">
       <div className="route-track">
       <span className="route-line" aria-hidden><i style={{ width: `${fill * 100}%` }} /></span>
       <ol>
@@ -307,7 +307,7 @@ function Section({ s, isActive, lens }) {
   return (
     <section className={`wrap screen ${s.layout === 'stack' ? 'stack' : 'split'} ${isActive ? 'is-active' : ''}`} id={s.id}>
       <div className="story">
-        <h1>{s.title}</h1>
+        <h1><Title text={s.title} /></h1>
         {s.lede && <p className="lede">{s.lede}</p>}
         {(s.body || []).map((b, j) => <p key={j}><Rich text={b} /></p>)}
         <WhoActs s={s} />
