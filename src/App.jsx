@@ -15,6 +15,8 @@ import Engagement from './screens/Engagement.jsx';
 import Close from './screens/Close.jsx';
 import Final from './screens/Final.jsx';
 import Journey from './screens/Journey.jsx';
+import logoDark from './assets/logo-lockup-dark.svg?raw';
+import logoLight from './assets/logo-lockup-light.svg?raw';
 
 const FULL = { start: Start };
 const BUILT = { journey: Journey, 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts,
@@ -153,8 +155,11 @@ function Masthead({ active, theme, onTheme, open, lens, onLens, onPresent }) {
     <header className="mast">
       <div className="wrap mast-top">
         <div className="brand-row">
-          {/* Motive GTM lockup: stand-in to brand book p.6 until the supplied SVG is placed */}
-          <a className="lockup" href="#start" aria-label="Motive GTM, back to start">motive<i className="stop" aria-hidden="true" /></a>
+          {/* Motive GTM lockup: Amit's supplied SVGs, inlined unchanged so they use the page's Geist (an <img> would fall back to Arial) */}
+          <a className="lockup" href="#start" title="Back to start">
+            <span className="logo-dark" dangerouslySetInnerHTML={{ __html: logoDark }} />
+            <span className="logo-light" dangerouslySetInnerHTML={{ __html: logoLight }} />
+          </a>
           <a className="brand" href="#start">{meta.product}<span>{meta.seller} × {meta.account}</span></a>
         </div>
         <Clock active={active} />

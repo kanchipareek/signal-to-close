@@ -13,9 +13,11 @@ Visuals live only in `src/styles.css`. Words live only in `src/story.json`. Logi
 The demo follows Amit's Motive GTM brand book. Where this file and the brand book disagree, the brand book wins.
 The PDF itself stays out of the repo.
 
-- **Logo:** "motive." in Geist 700 lowercase, -4% tracking, with a **square** olive stop. In the header at 22px as
-  the wordmark alone (the full lockup with the GTM superscript needs 28px; p.9). The current mark is a STAND-IN set
-  in CSS to p.6 and p.8 until the supplied SVG files arrive; the brand book says to place the supplied file.
+- **Logo:** Amit's supplied SVGs, unchanged: `src/assets/logo-lockup-dark.svg` and `-light.svg` in the header (full
+  lockup at a 28px wordmark, the p.9 minimum; the product name hides on phones), `public/favicon.svg` (dark
+  monogram) as the tab icon. The lockups are inlined into the page so their `<text>` uses the page's Geist; loaded
+  as an `<img>` they would fall back to Arial. The favicon cannot use web fonts, so it draws in the fallback font
+  until the files are outlined (brand book p.19).
 - **Colour:** olive `#A3C420` is the only accent (hover `#BFE335`): logo stop, primary button fill, link hover and
   underline, focus ring (2px, 2px offset), the italic phrase on dark, the eyebrow dot. Never body text, never a
   large fill, never text on bone. Today and the current step are ink, not olive.

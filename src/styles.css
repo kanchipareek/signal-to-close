@@ -729,16 +729,19 @@ em.olive { font-family: var(--serif); font-style: italic; font-weight: 400; lett
 .count, .score-total .big, .eng-score, .deal-value .mono, .lens-n { font-family: var(--sans); font-weight: 400; letter-spacing: -0.03em; }
 .badge, .rule-tag, .stamp-inline, .jr-piece { border-radius: 999px; }
 
-/* ---------- Motive GTM lockup. STAND-IN until Amit's SVG files arrive: built to brand book p.6 and p.8 ---------- */
-.brand-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.lockup { display: inline-flex; align-items: baseline; color: var(--band-text); text-decoration: none; font-family: var(--display);
-  font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -0.04em; }
-.lockup:hover { text-decoration: none; color: var(--band-text); }
-.lockup .stop { display: inline-block; width: .19em; height: .19em; margin-left: .03em; background: var(--olive); }
-.brand-row .brand { padding-left: 14px; border-left: 1px solid var(--band-line); }
+/* ---------- Motive GTM lockup: the supplied SVGs (brand book p.6), full lockup at a 28px wordmark (p.9 minimum) ---------- */
+.brand-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.lockup { display: inline-flex; flex: none; text-decoration: none; }
+.lockup:hover { text-decoration: none; }
+.lockup svg { display: block; width: auto; height: 37px; }   /* 132-unit box at 0.28 scale: wordmark size 28px */
+.logo-light { display: none; }
+:root[data-stc="light"] .logo-dark { display: none; }
+:root[data-stc="light"] .logo-light { display: inline-flex; }
+.brand-row .brand { padding-left: 16px; border-left: 1px solid var(--band-line); }
 /* ---------- Links and states (brand book p.16) ---------- */
 a, .src { text-decoration-thickness: 1px; transition: color var(--t) var(--ease), text-decoration-color var(--t) var(--ease); }
 a:hover, .src:hover { color: var(--olive-text); text-decoration-color: var(--olive); text-decoration-thickness: 2px; }
-.brand:hover, .route a:hover, .lockup:hover { color: var(--band-text); }
+.brand:hover, .route a:hover { color: var(--band-text); }
 .btn:hover { color: inherit; }
 .btn.primary:hover { color: var(--on-primary); }
+@media (max-width: 760px) { .brand-row .brand { display: none; } }
