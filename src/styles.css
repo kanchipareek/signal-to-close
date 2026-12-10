@@ -745,3 +745,61 @@ a:hover, .src:hover { color: var(--olive-text); text-decoration-color: var(--oli
 .btn:hover { color: inherit; }
 .btn.primary:hover { color: var(--on-primary); }
 @media (max-width: 760px) { .brand-row .brand { display: none; } }
+
+/* ---------- V2: Amit's 14 points ---------- */
+/* inline tag used outside the contacts table: a pill */
+.record .tag, .pri-track, .raci .tag, .contacts td .tag { display: inline-block; margin: 0 0 0 4px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap; vertical-align: 1px; }
+.record .exclude { border-top: 1px dashed var(--line-strong); }
+.record .exclude dt { color: var(--ink); font-weight: 500; }
+
+/* priorities 2x2 */
+.pri { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.pri-plot { position: relative; aspect-ratio: 1 / 1; margin: 6px 0 26px 22px; border-left: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.pri-pick { position: absolute; right: 0; top: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--tint); }
+.pri-pick span { position: absolute; right: 8px; top: 6px; color: var(--ink); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.pri-mid { position: absolute; background: var(--line); }
+.pri-mid.x { top: 0; bottom: 0; width: 1px; }
+.pri-mid.y { left: 0; right: 0; height: 1px; }
+.pri-dot { position: absolute; transform: translate(-50%, 50%); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--panel); border: 1px solid var(--text-2); color: var(--text); font-size: 12px; transition: border-color var(--t) ease, transform var(--t) var(--ease); }
+.pri-dot:hover { border-color: var(--ink); }
+.pri-dot.in { background: var(--olive); border-color: var(--olive); color: var(--on-olive); }
+.pri-dot.drop { border-style: dashed; color: var(--text-2); }
+.pri-dot.sel { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pri-ax { position: absolute; color: var(--text-2); font-size: 12px; white-space: nowrap; }
+.pri-ax.x { right: 0; bottom: -22px; }
+.pri-ax.y { left: -22px; bottom: 0; transform: rotate(-90deg); transform-origin: left bottom; translate: 16px 0; }
+.pri-list { list-style: none; margin: 0; padding: 0; }
+.pri-list li + li { border-top: 1px solid var(--line); }
+.pri-list button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.pri-list button:hover, .pri-list button.sel { background: var(--tint); color: var(--ink); }
+.pri-list .n { color: var(--text-2); font-size: 12px; }
+.pri-track { margin: 0; }
+.pri-track.in { border-color: var(--olive); color: var(--ink); }
+.pri-detail { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pri-verdict { margin-top: 12px; }
+@media (max-width: 760px) { .pri { grid-template-columns: 1fr; } .pri-plot { margin-right: 6px; } }
+
+/* contacts: before any outreach */
+.pre-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.pre-grid .record > div { grid-template-columns: 150px 1fr; }
+.pre-k { margin-bottom: 6px; color: var(--ink); font-size: 14px; font-weight: 500; }
+@media (max-width: 980px) { .pre-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pre-grid .record > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* outreach: sender line in the touch list */
+.touch-from { display: block; color: var(--text-2); font-size: 12px; line-height: 16px; }
+
+/* engagement */
+.eng-flag { margin: 10px 0 0; color: var(--ink); font-size: 13px; font-weight: 500; }
+.eng-top.held .eng-band-label { color: var(--text-2); }
+.btn.sys { border-style: dashed; }
+.stages-table td { vertical-align: top; }
+.stages-table td:nth-child(5), .stages-table td:nth-child(6) { white-space: nowrap; }
+
+/* journey RACI */
+.raci td { vertical-align: top; font-size: 13px; }
+.raci th { white-space: nowrap; }
+.raci tr { cursor: pointer; }
+.raci tr.on td { background: var(--tint); }
+.raci-k { color: var(--ink); font-weight: 500; }
+.raci .swim-n { margin-right: 4px; color: var(--text-2); }

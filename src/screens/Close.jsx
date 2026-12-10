@@ -83,6 +83,23 @@ export default function Close({ s }) {
           ))}
         </dl>
       </div>
+
+      {s.feedback && (
+        <div className="panel">
+          <PanelHead title={s.feedback.title}><Badge kind="simulated" label="Reasons simulated" /></PanelHead>
+          <div className="table-scroll">
+            <table className="contacts">
+              <thead><tr>{s.feedback.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+              <tbody>
+                {s.feedback.rows.map((r) => (
+                  <tr key={r.reason}><td><strong>{r.reason}</strong></td><td>{r.change}</td><td><span className="tag">{r.where}</span></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">{s.feedback.note}</p>
+        </div>
+      )}
     </div>
   );
 }

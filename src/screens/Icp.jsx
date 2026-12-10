@@ -15,6 +15,7 @@ export default function Icp({ s }) {
           {s.profile.map((p) => (
             <div key={p.k}><dt>{p.k}</dt><dd>{p.v}</dd></div>
           ))}
+          {s.exclude && <div className="exclude"><dt>{s.exclude.k}</dt><dd><Rich text={s.exclude.v} /></dd></div>}
         </dl>
       </div>
 

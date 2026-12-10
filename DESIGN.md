@@ -93,6 +93,11 @@ The PDF itself stays out of the repo.
 - Signal: a slider scores the same news on any date. Marks for release day, today, the day it drops below 70,
   and NRF. The trigger fires once, on day one; the slider shows why it would not fire on old news.
 - Buying group: the map and the seat you tapped, side by side.
+- Priorities: a 2x2 of his likely need against Grid's strength, with the overlap corner marked. Tap a dot for
+  the evidence on both axes; the inputs used (and the ones not found) sit under it.
+- Contacts: before any outreach, a simulated CRM check and the warm paths, with the no-scraping rule.
+- Engagement: clicks, visits and replies score; opens do not. A booked meeting overrides to sales-ready.
+  "Not now" holds routing until a dated nurture day; a new signal or a meeting lifts the hold.
 
 ## Dates: real, read against today
 

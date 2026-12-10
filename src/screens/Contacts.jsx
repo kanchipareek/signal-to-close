@@ -30,8 +30,35 @@ export default function Contacts({ s }) {
     { id: 'log', label: 'Change log', n: logShown.length + (broken ? 1 : 0) },
   ];
 
+  const pc = s.precheck;
+
   return (
     <div className="art-stack">
+      {pc && (
+        <div className="panel">
+          <PanelHead title={pc.title}>
+            <Badge kind="simulated" label="Results simulated" />
+          </PanelHead>
+          <div className="pre-grid">
+            <section>
+              <div className="pre-k">{pc.crmTitle}</div>
+              <dl className="record">
+                {pc.crm.map((x) => <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>)}
+              </dl>
+            </section>
+            <section>
+              <div className="pre-k">{pc.warmTitle}</div>
+              <dl className="record">
+                {pc.warm.map((x) => (
+                  <div key={x.k}><dt>{x.k}</dt><dd>{x.v} <span className="tag">{x.state}</span>{x.assumed && <> <Badge kind="assumed" id={x.assumed} /></>}</dd></div>
+                ))}
+              </dl>
+            </section>
+          </div>
+          <p className="fine"><span className="rule-tag">Rule</span> {pc.rule}</p>
+          <p className="task-text">{pc.result}</p>
+        </div>
+      )}
       <div className="panel">
         <PanelHead title="Five checks before anything lands">
           <Badge kind="working" label="Checks working" />

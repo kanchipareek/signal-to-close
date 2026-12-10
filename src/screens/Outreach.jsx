@@ -41,7 +41,7 @@ export default function Outreach({ s }) {
   const nextT = s.touches[s.touches.findIndex((x) => x.id === sel) + 1];
   const bounceTouch = s.touches.find((x) => x.bounceable);
   const isBounced = (x) => bounced && x.id === bounceTouch.id;
-  const status = (x) => (isBounced(x) ? 'Bounce' : x.sellerOnly ? 'Task' : x.channel);
+  const status = (x) => (isBounced(x) ? 'Bounce' : x.sellerOnly ? 'Task' : x.program ? `Program · ${x.channel}` : x.channel);
   const pick = (id) => { setSel(id); setHover(null); setPin(null); };
   const point = (i) => ({
     onMouseEnter: () => setHover(i), onMouseLeave: () => setHover(null),
@@ -52,7 +52,7 @@ export default function Outreach({ s }) {
   return (
     <div className="art-stack">
       <div className="panel mail-top">
-        <PanelHead title="Sequence · 22 Oct to 3 Dec">
+        <PanelHead title="Messages and programs · 22 Oct to 3 Dec">
           <Badge kind="simulated" label="Drafts simulated" />
         </PanelHead>
         <div className="seg" role="group" aria-label="Whose view">
@@ -70,6 +70,7 @@ export default function Outreach({ s }) {
                   onClick={() => pick(x.id)} aria-pressed={sel === x.id}>
                   <span className="touch-l1"><span className="mono">{x.date}</span><span className="touch-status">{status(x)}</span></span>
                   <span className="touch-to">{x.to}</span>
+                  {x.from && <span className="touch-from">from {x.from.replace(', Grid Dynamics', '')}</span>}
                 </button>
               </li>
             ))}
@@ -97,12 +98,15 @@ export default function Outreach({ s }) {
           ) : (
             <>
               <div className="pane-head">
-                <strong>{view === 'seller' ? `${t.channel} draft` : t.channel === 'LinkedIn' ? 'LinkedIn connection request' : 'In their inbox'}</strong>
+                <strong>{t.program ? (view === 'seller' ? `Program: ${t.channel.toLowerCase()}` : t.channel === 'Ads' ? 'In their LinkedIn feed' : t.channel === 'Page' ? 'A page made for them' : 'In their inbox') : view === 'seller' ? `${t.channel} draft` : t.channel === 'LinkedIn' ? 'LinkedIn connection request' : 'In their inbox'}</strong>
                 <span className="stamp-inline">{s.previewStamp}</span>
               </div>
               <dl className="msg-meta">
-                <div><dt>{view === 'seller' ? 'To' : 'From'}</dt><dd>{view === 'seller' ? <>{t.to}{t.toRole && <span className="muted"> · {t.toRole}</span>}</> : s.sender}</dd></div>
-                {t.subject && <div><dt>Subject</dt><dd className="subj">{t.subject}</dd></div>}
+                {view === 'seller' && <div><dt>From</dt><dd>{t.from || s.sender}{t.draftedBy && !(t.from || '').startsWith(t.draftedBy) && <span className="muted"> · drafted by {t.draftedBy.charAt(0).toLowerCase() + t.draftedBy.slice(1)}</span>}</dd></div>}
+                <div><dt>{view === 'seller' ? 'To' : 'From'}</dt><dd>{view === 'seller' ? <>{t.to}{t.toRole && <span className="muted"> · {t.toRole}</span>}</> : (t.from || s.sender)}</dd></div>
+                {view === 'seller' && t.program && <div><dt>Owner</dt><dd>{t.owner}</dd></div>}
+                {view === 'seller' && t.program && <div><dt>Audience</dt><dd>{t.audience}</dd></div>}
+                {t.subject && <div><dt>{t.program ? 'What' : 'Subject'}</dt><dd className="subj">{t.subject}</dd></div>}
               </dl>
               <div className="msg-body">
                 {view === 'seller'
@@ -146,6 +150,19 @@ export default function Outreach({ s }) {
           </div>
         </div>
       </div>
+
+      {s.senders && (
+        <div className="panel">
+          <PanelHead title={s.senders.title}><Badge kind="assumed" id="roles" label="Grid roles assumed" /></PanelHead>
+          <div className="table-scroll">
+            <table className="contacts">
+              <thead><tr>{s.senders.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+              <tbody>{s.senders.rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="fine"><span className="rule-tag">Rule</span> {s.senders.rule}</p>
+        </div>
+      )}
     </div>
   );
 }

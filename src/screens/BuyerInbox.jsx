@@ -14,7 +14,7 @@ const addDays = (iso, n) => { const d = toDate(iso); d.setUTCDate(d.getUTCDate()
 const messages = [
   ...outreach.touches.filter((t) => !t.sellerOnly).map((t) => ({
     id: t.id, iso: addDays(story.meta.clock.start, t.day), kind: t.channel, to: t.to,
-    subject: t.subject || 'Connection request', body: t.body, from: L.from,
+    subject: t.subject || 'Connection request', body: t.body, from: t.from || L.from,
   })),
   ...L.extras.map((x, i) => (x.ref === 'event-recap'
     ? { id: `x${i}`, ...x, subject: recap.subject, body: recap.body, from: L.from }

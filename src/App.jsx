@@ -4,6 +4,7 @@ import { DrawerCtx, LensCtx, Badge, Rich, Title, clockState, fmt, useDrawer, day
 import BuyerInbox from './screens/BuyerInbox.jsx';
 import Icp from './screens/Icp.jsx';
 import Signal from './screens/Signal.jsx';
+import Priorities from './screens/Priorities.jsx';
 import BuyingGroup from './screens/BuyingGroup.jsx';
 import Contacts from './screens/Contacts.jsx';
 import Storyboard from './screens/Storyboard.jsx';
@@ -19,7 +20,7 @@ import logoDark from './assets/logo-lockup-dark.svg?raw';
 import logoLight from './assets/logo-lockup-light.svg?raw';
 
 const FULL = { start: Start };
-const BUILT = { journey: Journey, 'before-after': BeforeAfter, icp: Icp, signal: Signal, 'buying-group': BuyingGroup, contacts: Contacts,
+const BUILT = { journey: Journey, 'before-after': BeforeAfter, icp: Icp, signal: Signal, priorities: Priorities, 'buying-group': BuyingGroup, contacts: Contacts,
   outreach: Outreach, event: Event, engagement: Engagement, close: Close, 'whats-real': Final };
 const { meta, rail, screens, ui, glossary, sources, assumptions, buyerLens } = story;
 const readHash = () => (window.location.hash || '').replace('#', '');

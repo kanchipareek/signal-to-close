@@ -28,7 +28,7 @@ export default function BuyingGroup({ s }) {
             <button key={x.id} className={`seat ${lineClass(x.involvement)} ${sel === x.id ? 'sel' : ''}`}
               style={{ left: `${x.x}%`, top: `${x.y}%` }} onClick={() => setSel(x.id)} aria-pressed={sel === x.id}>
               <span className="seat-title">{x.title}</span>
-              <span className="seat-inv mono">{x.involvement}</span>
+              <span className="seat-inv mono">{x.real ? `${x.short} · ` : ''}{x.involvement}</span>
             </button>
           ))}
           <button className={`seat center ${sel === 'ctdo' ? 'sel' : ''}`} style={{ left: '50%', top: '50%' }}

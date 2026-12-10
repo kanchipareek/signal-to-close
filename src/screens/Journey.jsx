@@ -83,6 +83,28 @@ export default function Journey({ s }) {
         </div>
         <p className="fine"><Rich text={s.note} /></p>
       </div>
+
+      {s.raciTitle && (
+        <div className="panel">
+          <PanelHead title={s.raciTitle}><Badge kind="assumed" id="roles" label="Grid roles assumed" /></PanelHead>
+          <div className="table-scroll">
+            <table className="contacts raci">
+              <thead>
+                <tr><th>Step</th>{s.raciKey.map(([k, v]) => <th key={k}><span className="mono raci-k">{k}</span> {v}</th>)}</tr>
+              </thead>
+              <tbody>
+                {s.steps.map((x, i) => (
+                  <tr key={x.to} className={sel === i ? 'on' : ''} onClick={() => setSel(i)}>
+                    <td><span className="mono swim-n">{i + 1}</span> {label(x.to)}</td>
+                    {s.raciKey.map(([k]) => <td key={k}>{x.raci?.[k]}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine"><Rich text={s.raciNote} /></p>
+        </div>
+      )}
     </div>
   );
 }
