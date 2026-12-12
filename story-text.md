@@ -383,7 +383,7 @@ strip:
 eyebrow: 02 · Signal · His priorities
 title: What he likely needs, against what Grid does best. Pick the overlap.
 body:
-  - His priorities are not public, so we triangulate: what he owned at Home Depot, his appointment scope, Tractor Supply's earnings call and the postings under his org.
+  - His priorities are not public, so we triangulate: what he owned at Home Depot and Staples, his one interview, his appointment scope, Tractor Supply's earnings call and the postings under his org.
   - Each item sits on two axes. The evidence is sourced. Where it sits is our judgement  [ASSUMED: Where each item sits on the 2x2]
 terms:
 axes:
@@ -396,12 +396,12 @@ items:
   -
     label: Digital search and conversion
     track: Lead track
-    needWhy: Digital growth credited to "personalization and conversion"  [source: The Motley Fool]. Digital commerce named in his remit  [source: Mass Market Retailers].
+    needWhy: Digital growth credited to "personalization and conversion"  [source: The Motley Fool]. Digital commerce named in his remit  [source: Mass Market Retailers]. He ran e-commerce and digital at Staples  [source: IE University].
     strengthWhy: 3 public search cases: 17.5% conversion lift  [source: Grid Dynamics], 7% revenue lift  [source: Grid Dynamics], 86% fewer zero-result searches  [source: Grid Dynamics]. Grid's own figures.
   -
     label: Hey GURA answer quality and LLMOps
     track: Second track
-    needWhy: Already in every store  [source: CIO.com], and they tie its use to sales  [source: Retail Brew]. The next question is answer quality.
+    needWhy: Already in every store  [source: CIO.com], and they tie its use to sales  [source: Retail Brew]. The next question is answer quality. He has warned of AI's "risk of bias" and misinformation  [source: Thoughtworks].
     strengthWhy: Observability for a 6,000-associate assistant: 79.8% live answer rate, gaps turned into a content plan  [source: Grid Dynamics].
   -
     label: Final mile and delivery
@@ -443,10 +443,12 @@ inputs:
     source: The Motley Fool
   -
     k: His time at Staples
-    v: Only "senior leadership roles". No detail found
+    v: SVP and CIO, e-commerce and digital. Led the software teams behind the company's digital overhaul
+    source: IE University
   -
-    k: His interviews
-    v: None found since the appointment
+    k: His interview
+    v: One, from his Home Depot years: online and store on the same core services; AI is real but needs guardrails. None since the appointment
+    source: Thoughtworks
   -
     k: Postings under his org
     v: One SAP platforms director posting, about 10 months old
@@ -725,6 +727,9 @@ precheck:
       k: Sales Navigator TeamLink
       v: Shows who at Grid is connected to each seat. Needs a seat licence
     -
+      k: Mutual connections
+      v: People he knows who also know someone at Grid. Checked by hand on LinkedIn
+    -
       k: His appointment post
       v: Who in Grid's network liked or commented on it
     -
@@ -939,7 +944,7 @@ touches:
         text: Sender: Grid's retail sales head writes to the Chief Stores Officer
         match: Hi John
       -
-        text: Title from the leadership page, not re-checked
+        text: Title from the leadership page, confirmed by search on 12 Dec 2026
         source: Tractor Supply
         match: your stores
   -
@@ -1021,7 +1026,7 @@ senders:
   title: Who sends what
   rows:
       - CEO, Hal Lawton
-      - Grid CEO, only after a first meeting
+      - Grid CEO
       - EVP, CTDO, Fahim Siddiqui
       - Grid CTO or retail practice head
       - EVP, Chief Stores Officer, John Ordus
@@ -1412,8 +1417,12 @@ layout: stack
   Backs: Grid reports, for a foodservice distributor: "+86% reduction in zero-result searches, +11% increase in add-to-cart rate".
 - AI agent observability catches mistakes before they hit the sales floor. Grid Dynamics, 20 Aug 2026. https://www.griddynamics.com/blog/ai-agent-observability-case-study
   Backs: An assistant used by 6,000+ store associates. Grid reports "93.9% evaluator accuracy" and a "79.8% live answer rate", with the other 20.2% feeding a content roadmap.
-- John Ordus, leadership page. Tractor Supply, Not re-checked. https://corporate.tractorsupply.com/company-overview/leadership/john-ordus/default.aspx
-  Backs: EVP, Chief Stores Officer. The page blocks automated reads, so the title is from Amit's note and search results. Open it to confirm.
+- John Ordus, leadership page. Tractor Supply, Checked by search, 12 Dec 2026. https://corporate.tractorsupply.com/company-overview/leadership/john-ordus/default.aspx
+  Backs: EVP, Chief Stores Officer since February 2020, per search results for this page and the FY2025 10-K. The page itself blocks automated reads.
+- Fahim Siddiqui, alumni story. IE University, Not dated (written while he was Home Depot's CIO). https://www.ie.edu/alumni/we-are-alumni/alumni-stories/fahim-siddiqui/
+  Backs: Before Home Depot he was "senior vice president and CIO – e-commerce & digital at Staples", leading the software teams behind its digital overhaul.
+- A conversation with Fahim Siddiqui, EVP and CIO at Home Depot. Thoughtworks, Not dated (from his Home Depot years). https://www.thoughtworks.com/en-ca/about-us/events/webinars/dto-transformed-series/a-conversation-with-fahim-siddiqui-evp-cio-home-depot
+  Backs: His one public interview found. Online and store run on "the same common microservices"; half of online orders are bought, shipped or delivered from a store. On AI: "very real", with "a risk of bias, a risk of creating misinformation".
 
 
 ## UI labels

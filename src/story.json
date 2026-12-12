@@ -551,7 +551,7 @@
       "eyebrow": "02 · Signal · His priorities",
       "title": "What he likely needs, against what Grid does best. _Pick the overlap._",
       "body": [
-        "His priorities are not public, so we triangulate: what he owned at Home Depot, his appointment scope, Tractor Supply's earnings call and the postings under his org.",
+        "His priorities are not public, so we triangulate: what he owned at Home Depot and Staples, his one interview, his appointment scope, Tractor Supply's earnings call and the postings under his org.",
         "Each item sits on two axes. The evidence is sourced. Where it sits is our judgement {assumed:placement}"
       ],
       "terms": [],
@@ -569,7 +569,7 @@
           "need": 84,
           "strength": 86,
           "track": "Lead track",
-          "needWhy": "Digital growth credited to \"personalization and conversion\" {src:fool-q4}. Digital commerce named in his remit {src:mmr-fahim}.",
+          "needWhy": "Digital growth credited to \"personalization and conversion\" {src:fool-q4}. Digital commerce named in his remit {src:mmr-fahim}. He ran e-commerce and digital at Staples {src:ie-fahim}.",
           "strengthWhy": "3 public search cases: 17.5% conversion lift {src:grid-search}, 7% revenue lift {src:grid-galeries}, 86% fewer zero-result searches {src:grid-catalog}. Grid's own figures."
         },
         {
@@ -578,7 +578,7 @@
           "need": 62,
           "strength": 76,
           "track": "Second track",
-          "needWhy": "Already in every store {src:cio-gura}, and they tie its use to sales {src:retailbrew-ai}. The next question is answer quality.",
+          "needWhy": "Already in every store {src:cio-gura}, and they tie its use to sales {src:retailbrew-ai}. The next question is answer quality. He has warned of AI's \"risk of bias\" and misinformation {src:tw-fahim}.",
           "strengthWhy": "Observability for a 6,000-associate assistant: 79.8% live answer rate, gaps turned into a content plan {src:grid-obs}."
         },
         {
@@ -648,13 +648,15 @@
         },
         {
           "k": "His time at Staples",
-          "v": "Only \"senior leadership roles\". No detail found",
-          "found": false
+          "v": "SVP and CIO, e-commerce and digital. Led the software teams behind the company's digital overhaul",
+          "found": true,
+          "src": "ie-fahim"
         },
         {
-          "k": "His interviews",
-          "v": "None found since the appointment",
-          "found": false
+          "k": "His interview",
+          "v": "One, from his Home Depot years: online and store on the same core services; AI is real but needs guardrails. None since the appointment",
+          "found": true,
+          "src": "tw-fahim"
         },
         {
           "k": "Postings under his org",
@@ -1066,6 +1068,11 @@
             "state": "Open"
           },
           {
+            "k": "Mutual connections",
+            "v": "People he knows who also know someone at Grid. Checked by hand on LinkedIn",
+            "state": "To check"
+          },
+          {
             "k": "His appointment post",
             "v": "Who in Grid's network liked or commented on it",
             "state": "To check"
@@ -1321,7 +1328,7 @@
               "match": "Hi John"
             },
             {
-              "text": "Title from the leadership page, not re-checked",
+              "text": "Title from the leadership page, confirmed by search on 12 Dec 2026",
               "src": "tsco-ordus",
               "match": "your stores"
             }
@@ -1424,7 +1431,7 @@
         "rows": [
           [
             "CEO, Hal Lawton",
-            "Grid CEO, only after a first meeting"
+            "Grid CEO"
           ],
           [
             "EVP, CTDO, Fahim Siddiqui",
@@ -2072,9 +2079,23 @@
     "tsco-ordus": {
       "title": "John Ordus, leadership page",
       "publisher": "Tractor Supply",
-      "date": "Not re-checked",
-      "backs": "EVP, Chief Stores Officer. The page blocks automated reads, so the title is from Amit's note and search results. Open it to confirm.",
+      "date": "Checked by search, 12 Dec 2026",
+      "backs": "EVP, Chief Stores Officer since February 2020, per search results for this page and the FY2025 10-K. The page itself blocks automated reads.",
       "url": "https://corporate.tractorsupply.com/company-overview/leadership/john-ordus/default.aspx"
+    },
+    "ie-fahim": {
+      "title": "Fahim Siddiqui, alumni story",
+      "publisher": "IE University",
+      "date": "Not dated (written while he was Home Depot's CIO)",
+      "backs": "Before Home Depot he was \"senior vice president and CIO – e-commerce & digital at Staples\", leading the software teams behind its digital overhaul.",
+      "url": "https://www.ie.edu/alumni/we-are-alumni/alumni-stories/fahim-siddiqui/"
+    },
+    "tw-fahim": {
+      "title": "A conversation with Fahim Siddiqui, EVP and CIO at Home Depot",
+      "publisher": "Thoughtworks",
+      "date": "Not dated (from his Home Depot years)",
+      "backs": "His one public interview found. Online and store run on \"the same common microservices\"; half of online orders are bought, shipped or delivered from a store. On AI: \"very real\", with \"a risk of bias, a risk of creating misinformation\".",
+      "url": "https://www.thoughtworks.com/en-ca/about-us/events/webinars/dto-transformed-series/a-conversation-with-fahim-siddiqui-evp-cio-home-depot"
     }
   },
   "ui": {

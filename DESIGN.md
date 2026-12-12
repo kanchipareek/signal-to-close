@@ -23,9 +23,11 @@ The PDF itself stays out of the repo.
   large fill, never text on bone. Today and the current step are ink, not olive.
 - **Neutrals:** dark canvas ink-900 `#0A1530`, panels ink-800 `#0F2349`, selection ink-700 `#18305E`, secondary
   text fog-300 `#B0BACB`, strong lines fog-600 `#3E4A63`, ink text bone-100 `#FAF8F2`. Light canvas bone-100
-  `#FAF8F2`, sunken bone-200 `#F5F1E8`, secondary text fog-600, ink-900 text. No pure white or black.
-- **Type:** Geist 400 body (1.55), 500 headlines and labels, 600 buttons, 700 the wordmark only; no bold body copy.
-  Geist Mono for data, dates, badges and eyebrows (12px, uppercase, +18% tracking, olive dot). Instrument Serif
+  `#FAF8F2`, sunken bone-200 `#F5F1E8`, secondary text an ink tint `#4A5266` (no fog greys on bone: one neutral
+  family per canvas, brand book p.12), ink-900 text. No pure white or black.
+- **Type:** Geist 400 body (1.55), 500 headlines and labels, 600 buttons only, 700 the wordmark only; no bold body copy.
+  Sizes from the brand scale only: 12, 14, 16, 18, 36, 48, 64 (the phone story title steps down to 30).
+  Geist Mono for data, dates, table figures, badges and eyebrows (12px, uppercase, +18% tracking, olive dot). Instrument Serif
   italic for ONE phrase per screen: olive on dark, ink on light (`_phrase_` in a title in `story.json`).
 - **Shapes:** 8px buttons and cards, 12px large surfaces, 4px inputs, pill badges. Hairlines, no shadows, no glass
   or blur. One primary button per screen, with the ↗ velocity arrow on primary only.
@@ -34,7 +36,8 @@ The PDF itself stays out of the repo.
 - **Voice:** plain, sharp, sentence case (caps only in eyebrows), numbers first in digits, "we" and "you", no emoji.
   Banned: empower, holistic, leverage, synergy, journey, partner (verb), unlock, transform, world-class,
   cutting-edge, next-generation.
-- The hatch on "Assumed" labels stays: it carries meaning.
+- The hatch on "Assumed" labels stays: it carries meaning. It is the one exception to the brand book's "no repeating
+  patterns" (p.15), pending Amit's OK.
 
 ## Color tokens
 
@@ -63,7 +66,8 @@ The PDF itself stays out of the repo.
 
 ## Layout
 
-- Content up to 1400px with `max(4vw, 16px)` gutters. Story column 380px, product screen takes the rest.
+- Content up to 1440px (a wide product surface) with `clamp(20px, 4vw, 80px)` gutters. The brand row is 64px so the
+  logo keeps its clear space (about 20px, its cap height) on all sides. Story column 380px, product screen takes the rest.
 - Below 1180px the story stacks above the screen. Below 760px the band slims: dots only, current step named.
 - The journey and the fine-print screens are wide tables, so they stack (story above, table full width).
 - "What happens / who acts / what each side sees next" lives in the journey swimlanes, once, for every step:
